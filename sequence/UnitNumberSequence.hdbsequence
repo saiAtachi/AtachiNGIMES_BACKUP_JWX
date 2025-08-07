@@ -1,0 +1,8 @@
+schema= "AtachiNGIMES";
+start_with= 100000001;
+maxvalue= 999999999;
+nomaxvalue=false;
+minvalue= 1;
+nominvalue=true;
+cycles= true;
+depends_on_table= "AtachiNGIMES::CDSAtachiNGIMES.Unit"; 

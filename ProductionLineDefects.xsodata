@@ -1,0 +1,5 @@
+service {
+	"AtachiNGIMES::CA_PRODUCTIONLINEDEFECTS" as "PRODUCTIONLINEDEFECTS"
+	keys generate local "ID";
+					
+}

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Calculation:scenario xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" schemaVersion="2.3" id="CA_KEPWAREDATALINE" applyPrivilegeType="ANALYTIC_PRIVILEGE" checkAnalyticPrivileges="true" defaultClient="$$client$$" defaultLanguage="$$language$$" hierarchiesSQLEnabled="false" translationRelevant="true" visibility="internal" calculationScenarioType="SCRIPT_BASED" dataCategory="DEFAULT" enforceSqlExecution="false" executionSemantic="UNDEFINED" scriptParametersCaseSensitive="true">
+  <origin/>
+  <descriptions defaultDescription="CA_KEPWAREDATALINE"/>
+  <localVariables>
+    <variable id="TAGNAME" parameter="true">
+      <descriptions defaultDescription="TAGNAME"/>
+      <variableProperties datatype="NVARCHAR" length="5000" mandatory="true">
+        <valueDomain type="AttributeValue">
+          <attribute name="TagName"/>
+        </valueDomain>
+        <selection multiLine="false" type="SingleValue"/>
+        <defaultRange/>
+      </variableProperties>
+    </variable>
+  </localVariables>
+  <variableMappings/>
+  <informationModelLayout relativeWidthScenario="27"/>
+  <dataSources/>
+  <calculationViews>
+    <calculationView xsi:type="Calculation:SqlScriptView" id="Script_View">
+      <descriptions/>
+      <viewAttributes>
+        <viewAttribute datatype="NVARCHAR" id="TagName" length="5000"/>
+        <viewAttribute datatype="DECIMAL" id="LowerLimit" length="10" scale="3"/>
+        <viewAttribute datatype="DECIMAL" id="UpperLimit" length="10" scale="3"/>
+        <viewAttribute datatype="NVARCHAR" id="TagValue" length="32"/>
+      </viewAttributes>
+      <calculatedViewAttributes/>
+      <localVariable>#TAGNAME</localVariable>
+      <definition> 
+ /********* Begin Procedure Script ************/ 
+ BEGIN 
+ 	 var_join= CE_JOIN_VIEW(&quot;_SYS_BIC&quot;.&quot;AtachiNGIMES/AT_KEPWAREDATA&quot;,[&quot;TagName&quot;,&quot;LowerLimit&quot;,&quot;UpperLimit&quot;,&quot;TagValue&quot;]);
+	 var_out = CE_PROJECTION(:var_join,[&quot;TagName&quot;,&quot;LowerLimit&quot;,&quot;UpperLimit&quot;,&quot;TagValue&quot;],'&quot;TagName&quot;=''$$TAGNAME$$''');
+END /********* End Procedure Script ************/ </definition>
+    </calculationView>
+  </calculationViews>
+  <logicalModel id="Script_View">
+    <descriptions/>
+    <attributes>
+      <attribute id="TagName" order="1">
+        <descriptions/>
+        <keyMapping columnObjectName="Script_View" columnName="TagName"/>
+      </attribute>
+      <attribute id="TagValue" order="4">
+        <descriptions/>
+        <keyMapping columnObjectName="Script_View" columnName="TagValue"/>
+      </attribute>
+    </attributes>
+    <calculatedAttributes/>
+    <privateDataFoundation>
+      <tableProxies/>
+      <joins/>
+      <layout>
+        <shapes/>
+      </layout>
+    </privateDataFoundation>
+    <baseMeasures>
+      <measure id="LowerLimit" order="2" aggregationType="sum" measureType="simple">
+        <descriptions/>
+        <measureMapping columnObjectName="Script_View" columnName="LowerLimit"/>
+      </measure>
+      <measure id="UpperLimit" order="3" aggregationType="sum" measureType="simple">
+        <descriptions/>
+        <measureMapping columnObjectName="Script_View" columnName="UpperLimit"/>
+      </measure>
+    </baseMeasures>
+    <calculatedMeasures/>
+    <restrictedMeasures/>
+    <localDimensions/>
+  </logicalModel>
+  <layout>
+    <shapes>
+      <shape modelObjectName="Output" modelObjectNameSpace="MeasureGroup">
+        <upperLeftCorner x="40" y="85"/>
+      </shape>
+    </shapes>
+  </layout>
+</Calculation:scenario>

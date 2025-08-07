@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Calculation:scenario xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" schemaVersion="2.3" id="CA_EQUIPMENTDEFECTSSTATUS" applyPrivilegeType="ANALYTIC_PRIVILEGE" checkAnalyticPrivileges="true" defaultClient="$$client$$" defaultLanguage="$$language$$" hierarchiesSQLEnabled="false" translationRelevant="true" visibility="internal" calculationScenarioType="SCRIPT_BASED" dataCategory="DEFAULT" enforceSqlExecution="false" executionSemantic="UNDEFINED" scriptParametersCaseSensitive="true">
+  <origin/>
+  <descriptions defaultDescription="CA_RUNTIMEUNITSTATUS"/>
+  <localVariables/>
+  <variableMappings/>
+  <informationModelLayout relativeWidthScenario="27"/>
+  <dataSources/>
+  <calculationViews>
+    <calculationView xsi:type="Calculation:SqlScriptView" id="Script_View">
+      <descriptions/>
+      <viewAttributes>
+        <viewAttribute datatype="INTEGER" id="StatusCount"/>
+        <viewAttribute datatype="NVARCHAR" id="EquipmentName" length="32"/>
+        <viewAttribute datatype="NVARCHAR" id="ReasonCodeName" length="32"/>
+        <viewAttribute datatype="NVARCHAR" id="ReasonCodeDesc" length="32"/>
+        <viewAttribute datatype="NVARCHAR" id="Status" length="15"/>
+      </viewAttributes>
+      <calculatedViewAttributes/>
+      <definition>   
+ /********* Begin Procedure Script ************/ 
+ BEGIN 
+ 	 var_unitStatus = CE_JOIN_VIEW(&quot;_SYS_BIC&quot;.&quot;AtachiNGIMES/AT_EQUIPMENTDEFECTS&quot;,[&quot;EquipmentName&quot;,&quot;ReasonCodeName&quot;,&quot;ReasonCodeDesc&quot;,&quot;Status&quot;,&quot;LogID&quot;]);
+	
+	var_out = CE_AGGREGATION(:var_unitStatus, [COUNT(*) AS &quot;StatusCount&quot;],[&quot;EquipmentName&quot;,&quot;ReasonCodeName&quot;,&quot;ReasonCodeDesc&quot;,&quot;Status&quot;]); 
+	
+	
+END /********* End Procedure Script ************/</definition>
+    </calculationView>
+  </calculationViews>
+  <logicalModel id="Script_View">
+    <descriptions/>
+    <attributes>
+      <attribute id="EquipmentName" order="2">
+        <descriptions/>
+        <keyMapping columnObjectName="Script_View" columnName="EquipmentName"/>
+      </attribute>
+      <attribute id="ReasonCodeName" order="3">
+        <descriptions/>
+        <keyMapping columnObjectName="Script_View" columnName="ReasonCodeName"/>
+      </attribute>
+      <attribute id="ReasonCodeDesc" order="4">
+        <descriptions/>
+        <keyMapping columnObjectName="Script_View" columnName="ReasonCodeDesc"/>
+      </attribute>
+      <attribute id="Status" order="5">
+        <descriptions/>
+        <keyMapping columnObjectName="Script_View" columnName="Status"/>
+      </attribute>
+    </attributes>
+    <calculatedAttributes/>
+    <privateDataFoundation>
+      <tableProxies/>
+      <joins/>
+      <layout>
+        <shapes/>
+      </layout>
+    </privateDataFoundation>
+    <baseMeasures>
+      <measure id="StatusCount" order="1" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="StatusCount"/>
+        <measureMapping columnObjectName="Script_View" columnName="StatusCount"/>
+      </measure>
+    </baseMeasures>
+    <calculatedMeasures/>
+    <restrictedMeasures/>
+    <localDimensions/>
+  </logicalModel>
+  <layout>
+    <shapes>
+      <shape modelObjectName="Output" modelObjectNameSpace="MeasureGroup">
+        <upperLeftCorner x="40" y="85"/>
+      </shape>
+    </shapes>
+  </layout>
+</Calculation:scenario>

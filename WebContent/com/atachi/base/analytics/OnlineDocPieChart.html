@@ -1,0 +1,113 @@
+<!DOCTYPE HTML>
+<html>
+
+<head>
+    <script src="/sap/ui5/1/resources/sap-ui-core.js" id="sap-ui-bootstrap" data-sap-ui-libs="sap.ui.commons,sap.viz" data-sap-ui-theme="sap_platinum" data-sap-ui-modules="sap.ui.commons.MessageBox">
+    </script>
+    <script>
+        var schemaPackName = '';
+        var cdsName = '';
+        var packName = window.location.pathname.split("/");
+        schemaPackName = packName[1];
+        cdsName = 'CDS' + schemaPackName + '.';
+        var protocol = '';
+        var parts = (document.URL.substring()).split("://");
+        if (parts.length == 2) {
+            protocol = parts[0] + "://";
+            rest = parts[1].split("/");
+        } else {
+            protocol = "";
+            rest = parts[0].split("/");
+        }
+        xsOdataService = protocol + rest[0] + "/" + schemaPackName;
+        var oModelData = new sap.ui.model.json.JSONModel();
+        var oFlatDataSet = new sap.viz.ui5.data.FlattenedDataset({
+            dimensions: [{
+                axis: 1, // must be one for the x-axis, 2 for y-axis
+                name: "Action",
+                value: '{Action}'
+            }],
+            measures: [
+                {
+                    name: 'HCCNT', // 'name' is used as label in the Legend 
+                    value: '{HCCNT}' // 'value' defines the binding for the displayed value   
+                }
+            ],
+            data: {
+                path: "/objectRows"
+            }
+        });
+        var oVizContainer = new sap.viz.ui5.Pie({
+            'width': '78%',
+            dataset: oFlatDataSet
+        });
+      
+        oVizContainer.attachSelectData(oFlatDataSet);
+        oVizContainer.attachDeselectData(oFlatDataSet);
+        oVizContainer.attachInitialized(function() {});
+        oVizContainer.setModel(oModelData);
+        var url = location.search
+        console.log(url);
+        var finalres = url.split("=");
+        var docidonload = decodeURIComponent(finalres[1]);
+        console.log('docidonload', docidonload);
+        var schemaPackName = '';
+        var cdsName = '';
+        var packName = window.location.pathname.split("/");
+        console.log('packName-->' + packName[1]);
+        schemaPackName = packName[1];
+        cdsName = 'CDS' + schemaPackName + '.';
+        var viewData = {};
+        if (docidonload == "null") viewData.docid = "";
+        else viewData.docid = docidonload;
+        viewData.schemaName = schemaPackName;
+        viewData.cdsName = cdsName;
+        $.ajax({
+            type: "POST",
+            url: "/" + schemaPackName + "/xsds/DMS/OnlineDocHistoryCountBy.xsjs",
+            contentType: "application/json",
+            data: JSON.stringify(viewData),
+            dataType: "json",
+            async: false,
+            success: function(pieattachData) {
+                if (pieattachData != null) {
+                    var returnValue = pieattachData;
+                    var dataArray = [
+                        [{
+                            "name": "Action",
+                            "type": "Dimension"
+                        }, {
+                            "name": "HCCNT",
+                            "type": "Measure"
+                        }]
+                    ];
+                    
+                    oModelData.setData({
+                        objectRows: returnValue
+                    });
+                  
+                }
+            },
+            error: function(response) {
+                console.log("Request Failed==>", response);
+            }
+        });
+        var oLayoutAHT = new sap.ui.commons.layout.MatrixLayout({
+            layoutFixed: true,
+            columns: 1,
+            width: "60%"
+        });
+        var oCell = new sap.ui.commons.layout.MatrixLayoutCell();
+        oCell.setColSpan(2);
+        oCell.addContent(oVizContainer)
+        oLayoutAHT.createRow(oCell);
+        //refreshData();
+        oLayoutAHT.placeAt("content");
+    </script>
+</head>
+
+<body class="sapUiBody" role="application" id="content3">
+    <div id="content"></div>
+</body>
+
+</html>

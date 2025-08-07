@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Calculation:scenario xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" schemaVersion="2.3" id="CA_SPCCHART" applyPrivilegeType="ANALYTIC_PRIVILEGE" checkAnalyticPrivileges="true" defaultClient="$$client$$" defaultLanguage="$$language$$" visibility="internal" calculationScenarioType="SCRIPT_BASED" dataCategory="DEFAULT" enforceSqlExecution="false" executionSemantic="UNDEFINED" scriptParametersCaseSensitive="true">
+  <origin/>
+  <descriptions defaultDescription="CA_SPCCHART"/>
+  <metadata changedAt="2016-01-19 17:49:21.713"/>
+  <localVariables>
+    <variable id="DCSNAME" parameter="true">
+      <descriptions defaultDescription="DCSNAME"/>
+      <variableProperties datatype="VARCHAR" length="32" mandatory="true">
+        <valueDomain type="AttributeValue">
+          <attribute name="DcsName"/>
+        </valueDomain>
+        <selection multiLine="false" type="SingleValue"/>
+      </variableProperties>
+    </variable>
+  </localVariables>
+  <variableMappings/>
+  <dataSources/>
+  <calculationViews>
+    <calculationView xsi:type="Calculation:SqlScriptView" id="Script_View">
+      <viewAttributes>
+        <viewAttribute datatype="VARCHAR" id="AttributeName" length="32"/>
+        <viewAttribute datatype="VARCHAR" id="AttributeType" length="32"/>
+        <viewAttribute datatype="VARCHAR" id="DcsName" length="32"/>
+        <viewAttribute datatype="DECIMAL" id="LowerLimit"/>
+        <viewAttribute datatype="DECIMAL" id="UpperLimit"/>
+      </viewAttributes>
+      <calculatedViewAttributes/>
+      <localVariable>#DCSNAME</localVariable>
+      <definition> 
+ /********* Begin Procedure Script ************/ 
+ BEGIN 
+ 	 var_join= CE_JOIN_VIEW(&quot;_SYS_BIC&quot;.&quot;AtachiNGIMES/AT_SPCCHART&quot;,[&quot;AttributeName&quot;,&quot;AttributeType&quot;,&quot;DcsName&quot;,&quot;LowerLimit&quot;,&quot;UpperLimit&quot;]);
+	 var_proj = CE_PROJECTION(:var_join,[&quot;AttributeName&quot;,&quot;AttributeType&quot;,&quot;DcsName&quot;,&quot;LowerLimit&quot;,&quot;UpperLimit&quot;],'&quot;AttributeType&quot;=''Integer''');
+ 	 var_proj1 = CE_PROJECTION(:var_join,[&quot;AttributeName&quot;,&quot;AttributeType&quot;,&quot;DcsName&quot;,&quot;LowerLimit&quot;,&quot;UpperLimit&quot;],'&quot;AttributeType&quot;=''DecimalFloat''');
+	 var_final = CE_UNION_ALL (:var_proj, :var_proj1);
+	 var_out = CE_PROJECTION(:var_final,[&quot;AttributeName&quot;,&quot;AttributeType&quot;,&quot;DcsName&quot;,&quot;LowerLimit&quot;,&quot;UpperLimit&quot;],'&quot;DcsName&quot;=''$$DCSNAME$$''');
+END /********* End Procedure Script ************/</definition>
+    </calculationView>
+  </calculationViews>
+  <logicalModel id="Script_View">
+    <attributes>
+      <attribute id="AttributeName" order="1">
+        <descriptions defaultDescription="AttributeName"/>
+        <keyMapping columnObjectName="Script_View" columnName="AttributeName"/>
+      </attribute>
+      <attribute id="AttributeType" order="2">
+        <descriptions defaultDescription="AttributeType"/>
+        <keyMapping columnObjectName="Script_View" columnName="AttributeType"/>
+      </attribute>
+      <attribute id="DcsName" order="3">
+        <descriptions defaultDescription="DcsName"/>
+        <keyMapping columnObjectName="Script_View" columnName="DcsName"/>
+      </attribute>
+      <attribute id="LowerLimit" order="4">
+        <descriptions defaultDescription="LowerLimit"/>
+        <keyMapping columnObjectName="Script_View" columnName="LowerLimit"/>
+      </attribute>
+      <attribute id="UpperLimit" order="5">
+        <descriptions defaultDescription="UpperLimit"/>
+        <keyMapping columnObjectName="Script_View" columnName="UpperLimit"/>
+      </attribute>
+    </attributes>
+    <calculatedAttributes/>
+    <privateDataFoundation>
+      <tableProxies/>
+      <joins/>
+      <layout>
+        <shapes/>
+      </layout>
+    </privateDataFoundation>
+    <baseMeasures/>
+    <calculatedMeasures/>
+    <restrictedMeasures/>
+    <localDimensions/>
+  </logicalModel>
+  <layout>
+    <shapes>
+      <shape modelObjectName="Output" modelObjectNameSpace="MeasureGroup">
+        <upperLeftCorner x="40" y="85"/>
+      </shape>
+    </shapes>
+  </layout>
+</Calculation:scenario>

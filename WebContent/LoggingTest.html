@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+	<head>
+		<title>log4javascript example from  manual</title>
+		<script type="text/javascript" src="js/log4javascript.js"></script>
+		<script type="text/javascript">
+			//<![CDATA[
+			var log = log4javascript.getLogger();
+			var popUpAppender = new log4javascript.PopUpAppender();
+			var popUpLayout = new log4javascript.PatternLayout("%d{HH:mm:ss} %-5p - %m%n");
+			popUpAppender.setLayout(popUpLayout);
+			log.addAppender(popUpAppender);
+			var ajaxAppender = new log4javascript.AjaxAppender("/AtachiNGIMES/xsds/configuration/LogTesting.xsjs");
+			ajaxAppender.setThreshold(log4javascript.Level.DEBUG);
+			log.addAppender(ajaxAppender);
+			log.error("NGIMES Logging: Error message ");
+			log.debug("NGIMES Logging: Debug message ");
+			log.info("NGIMES Logging: Info message ");
+			log.warn("NGIMES Logging: Warning message ");
+			log.fatal("NGIMES Logging: Fatal message ");
+			//]]>
+		</script>
+	</head>
+	<body>
+		<h1>log4javascript example from  manual</h1>
+
+
+	</body>
+</html>

@@ -1,0 +1,16 @@
+<html>
+<head>
+<script src="/sap/ui5/1/resources/sap-ui-core.js" id="sap-ui-bootstrap">
+	
+</script>
+<script type="text/javascript">
+var runningOnDesktop = sap.ui.Device.system.desktop;
+      
+      if(runningOnDesktop)
+           location.replace("WebContent/index.html");
+      else
+    	  location.replace("WebContent/mobile/ui/index.html");
+      
+   </script>
+</head>
+</html>

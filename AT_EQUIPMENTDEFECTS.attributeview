@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Dimension:dimension xmlns:Dimension="http://www.sap.com/ndb/BiModelDimension.ecore" schemaVersion="1.2" id="AT_EQUIPMENTDEFECTS" applyPrivilegeType="ANALYTIC_PRIVILEGE" checkAnalyticPrivileges="true" defaultClient="$$client$$" defaultLanguage="$$language$$" hierarchiesSQLEnabled="false" translationRelevant="true" visibility="internal" dimensionType="Standard">
+  <origin/>
+  <descriptions defaultDescription="AT_THROUGHPUT"/>
+  <informationModelLayout relativeWidthScenario="27"/>
+  <attributes>
+    <attribute id="LogID" order="1" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="LogID"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.EquipmentDefects" columnName="LogID"/>
+    </attribute>
+    <attribute id="EquipmentName" order="2" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="EquipmentName"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.EquipmentDefects" columnName="EquipmentName"/>
+    </attribute>
+    <attribute id="ReasonCodeName" order="3" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="ReasonCodeName"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.EquipmentDefects" columnName="ReasonCodeName"/>
+    </attribute>
+    <attribute id="ReasonCodeDesc" order="4" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="ReasonCodeDesc"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.EquipmentDefects" columnName="ReasonCodeDesc"/>
+    </attribute>
+    <attribute id="Status" order="5" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="Status"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.EquipmentDefects" columnName="Status"/>
+    </attribute>
+  </attributes>
+  <calculatedAttributes/>
+  <privateDataFoundation>
+    <tableProxies>
+      <tableProxy>
+        <table schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.EquipmentDefects"/>
+      </tableProxy>
+    </tableProxies>
+    <joins/>
+    <layout>
+      <shapes>
+        <shape modelObjectName="AtachiNGIMES::CDSAtachiNGIMES.EquipmentDefects" modelObjectNameSpace="AtachiNGIMES" modelObjectType="catalog">
+          <upperLeftCorner x="70" y="30"/>
+        </shape>
+        <shape modelObjectName="DataFoundation" modelObjectNameSpace="DataFoundation" modelObjectType="repository">
+          <upperLeftCorner x="40" y="85"/>
+          <rectangleSize height="0" width="0"/>
+        </shape>
+      </shapes>
+    </layout>
+  </privateDataFoundation>
+  <hierarchies/>
+</Dimension:dimension>

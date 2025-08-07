@@ -1,0 +1,5 @@
+service {
+	"DevelopersPack::CA_KEPWAREDATALINE" as "TAGNAME"
+	keys generate local "ID"
+	parameters via entity;
+} 

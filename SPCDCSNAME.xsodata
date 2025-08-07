@@ -1,0 +1,5 @@
+service {
+	"AtachiNGIMES::CA_SPCCHART" as "DCSNAME"
+	keys generate local "ID"
+	parameters via entity;
+}

@@ -1,0 +1,438 @@
+@font-face {
+	font-family: 'Helvetica Neue LT Std 45 Light';
+	font-style: normal;
+	font-weight: bold;
+	src: local('Helvetica Neue LT Std 45 Light'),
+		url('HelveticaNeueLTStd Lt.woff') format('woff');
+}
+
+.loginButton {
+	font-weight: bold;
+	font-size: 2.5em;
+}
+
+.tableColumnHeader {
+	font-size: 0.9rem;
+	color: red;
+}
+
+.headerText {
+	font-size: 17px;
+	color: white;
+}
+
+.sapMSLITitleOnly {
+  font-size: 0.90rem;
+  color: #333333;
+}
+
+.sapMList {
+        border: 1px solid #ccc;
+    }
+ 
+.ui-sortable {
+        min-height: 40px;
+    }
+ 
+.ui-sortable>li{
+        cursor: pointer;
+    }
+    
+.sapMBtnIcon {
+    color: orange;
+}
+.sapMLabel {
+	color: white;
+	font-size: 1em;
+	font-weight: normal;
+}
+
+.sapMListTbl .sapMText {
+	font-size: 0.59rem;
+	font-weight: normal;
+}
+
+.sapMListTbl .sapMLabel {
+	font-size: 0.8em;
+	font-weight: bold;
+}
+
+.buttonStyle {
+	width: 150px;
+	font-weight: bold;
+}.buttonStylem {
+	width: 200px;
+	font-weight: bold;
+	height: 100%;
+	color:#E31B7F;
+    padding: 10px;
+    border-radius: 50%;
+}
+​
+.buttonStyle1 {
+	width: 70px;
+	
+
+}
+#Oilsub-inner{
+	color: white;
+	background: #ff0080;
+	//text-shadow:1px 1px 2px white;
+	border-radius: 50px;
+    box-shadow: 0 5px #400040;
+}
+#Airsub1-inner{
+	color: white;
+	background: #ff8000;
+	//text-shadow:1px 1px 2px white;
+	border-radius: 50px;
+    box-shadow: 0 5px #400040;
+}
+#Airsub2-inner{
+	color: white;
+	background: #ff8000;
+	//text-shadow:1px 1px 2px white;
+	border-radius: 50px;
+    box-shadow: 0 5px #400040;
+}
+#Airsub3-inner{
+	color: white;
+	background: #ff8000;
+	//text-shadow:1px 1px 2px white;
+	border-radius: 50px;
+    box-shadow: 0 5px #400040;
+}
+#Airsub4-inner{
+	color: white;
+	background: #ff8000;
+	//text-shadow:1px 1px 2px white;
+	border-radius: 50px;
+    box-shadow: 0 5px #400040;
+}
+#Airsub5-inner{
+	color: white;
+	background: #ff8000;
+	//text-shadow:1px 1px 2px white;
+	border-radius: 50px;
+    box-shadow: 0 5px #400040;
+}
+#Airsub6-inner{
+	color: white;
+	background: #ff8000;
+	//text-shadow:1px 1px 2px white;
+	border-radius: 50px;
+    box-shadow: 0 5px #400040;
+}
+#Airsub7-inner{
+	color: white;
+	background: #ff8000;
+	//text-shadow:1px 1px 2px white;
+	border-radius: 50px;
+    box-shadow: 0 5px #400040;
+}
+#Airsub8-inner{
+	color: white;
+	background: #ff8000;
+	//text-shadow:1px 1px 2px white;
+	border-radius: 50px;
+    box-shadow: 0 5px #400040;
+}
+#gassub1-inner{
+	color: white;
+	background: #008000;
+	//text-shadow:1px 1px 2px white;
+	border-radius: 50px;
+    box-shadow: 0 5px #400040;
+}
+#gassub2-inner{
+	color: white;
+	background: #008000;
+	//text-shadow:1px 1px 2px white;
+	border-radius: 50px;
+    box-shadow: 0 5px #400040;
+}
+#gassub3-inner{
+	color: white;
+	background: #008000;
+	//text-shadow:1px 1px 2px white;
+	border-radius: 50px;
+    box-shadow: 0 5px #400040;
+}
+#gassub4-inner{
+	color: white;
+	background: #008000;
+	//text-shadow:1px 1px 2px white;
+	border-radius: 50px;
+    box-shadow: 0 5px #400040;
+}
+#gassub5-inner{
+	color: white;
+	background: #008000;
+	//text-shadow:1px 1px 2px white;
+	border-radius: 50px;
+    box-shadow: 0 5px #400040;
+}
+#gassub6-inner{
+	color: white;
+	background: #008000;
+	//text-shadow:1px 1px 2px white;
+	border-radius: 50px;
+    box-shadow: 0 5px #400040;
+}
+#gassub7-inner{
+	color: white;
+	background: #008000;
+	//text-shadow:1px 1px 2px white;
+	border-radius: 50px;
+    box-shadow: 0 5px #400040;
+}
+#gassub8-inner{
+	color: white;
+	background: #008000;
+	//text-shadow:1px 1px 2px white;
+	border-radius: 50px;
+    box-shadow: 0 5px #400040;
+}
+#gassub9-inner{
+	color: white;
+	background: #008000;
+	//text-shadow:1px 1px 2px white;
+	border-radius: 50px;
+    box-shadow: 0 5px #400040;
+}
+#gassub10-inner{
+	color: white;
+	background: #008000;
+	//text-shadow:1px 1px 2px white;
+	border-radius: 50px;
+    box-shadow: 0 5px #400040;
+}
+#gassub11-inner{
+	color: white;
+	background: #008000;
+	//text-shadow:1px 1px 2px white;
+	border-radius: 50px;
+    box-shadow: 0 5px #400040;
+}
+#gassub12-inner{
+	color: white;
+	background: #008000;
+	//text-shadow:1px 1px 2px white;
+	border-radius: 50px;
+    box-shadow: 0 5px #400040;
+}
+#countsub1-inner{
+	color: white;
+	background: blue;
+	//text-shadow:1px 1px 2px white;
+	border-radius: 50px;
+    box-shadow: 0 5px #400040;
+}
+#countsub2-inner{
+	color: white;
+	background: blue;
+	//text-shadow:1px 1px 2px white;
+	border-radius: 50px;
+    box-shadow: 0 5px #400040;
+}
+#countsub3-inner{
+	color: white;
+	background: blue;
+	//text-shadow:1px 1px 2px white;
+	border-radius: 50px;
+    box-shadow: 0 5px #400040;
+}
+#Powersub1-inner{
+	color: white;
+	background: red;
+	//text-shadow:1px 1px 2px white;
+	border-radius: 50px;
+    box-shadow: 0 5px #400040;
+}
+#Powersub2-inner{
+	color: white;
+	background: red;
+	//text-shadow:1px 1px 2px white;
+	border-radius: 50px;
+    box-shadow: 0 5px #400040;
+}
+#Powersub3-inner{
+	color: white;
+	background: red;
+	//text-shadow:1px 1px 2px white;
+	border-radius: 50px;
+    box-shadow: 0 5px #400040;
+}
+#Powersub4-inner{
+	color: white;
+	background: red;
+	//text-shadow:1px 1px 2px white;
+	border-radius: 50px;
+    box-shadow: 0 5px #400040;
+}
+#Powersub5-inner{
+	color: white;
+	background: red;
+	//text-shadow:1px 1px 2px white;
+	border-radius: 50px;
+    box-shadow: 0 5px #400040;
+}
+#Powersub6-inner{
+	color: white;
+	background: red;
+	//text-shadow:1px 1px 2px white;
+	border-radius: 50px;
+    box-shadow: 0 5px #400040;
+}
+#Powersub7-inner{
+	color: white;
+	background: red;
+	//text-shadow:1px 1px 2px white;
+	border-radius: 50px;
+    box-shadow: 0 5px #400040;
+}
+#oButton-inner{
+	color: white;
+	background: red;
+	//text-shadow:1px 1px 2px white;
+	border-radius: 25px;
+    box-shadow: 0 5px #400040;
+   
+    
+}
+#count-inner{
+	color: white;
+	background: blue;
+	//text-shadow:1px 1px 2px white;
+	border-radius: 15px;
+    box-shadow: 0 5px #400040;
+}
+#Gas-inner{
+	color: white;
+	background: #008000;
+	//text-shadow:1px 1px 2px white;
+	border-radius: 15px;
+    box-shadow: 0 5px #400040;
+}
+#Oil-inner{
+	color: white;
+	background: #ff0080;
+	//text-shadow:1px 1px 2px white;
+	border-radius: 15px;
+    box-shadow: 0 5px #400040;
+}
+#Air-inner{
+	color: white;
+	background: #ff8000;
+	//text-shadow:1px 1px 2px white;
+	border-radius: 15px;
+    box-shadow: 0 5px #400040;
+}.label1 {
+	font-size: 1em;
+	color: #333333;
+	font-weight: normal;
+	
+}
+.labelcolor {
+	font-weight : 'bold';
+	/*font-style: oblique; */
+	font-size: 25px;
+	color: #ff0080;
+	/*text-shadow: 2px 2px 5px #ff0080;*/
+}
+.label11 {
+	
+	font-weight : 'bold';
+	/*font-style: oblique; */
+	font-size: 35px;
+	color: red;
+	text-shadow: 2px 2px 5px yellow;
+}
+
+
+.tableText {
+	font-size: 0.59rem;
+	font-weight: bold;
+}
+
+.label1 {
+	font-size: 1em;
+	color: #333333;
+	font-weight: normal;
+}
+
+.label2 {
+	font-size: 0.9em;
+	color: #81851b;
+	font-weight: bold;
+}
+
+.label3 {
+	font-size: 0.9em;
+	color: #333333;
+	font-weight: normal;
+}
+
+.label4 {
+	font-size: 0.9em;
+	color: white;
+	font-weight: normal;
+}
+.mobile-list-item {
+	padding: 0.5em;
+}
+
+.sapMComboBoxBaseArrow{
+	border-radius: 6px 6px;
+}
+.sapMSFF{
+	border-radius: 6px 6px;
+}
+.paddingAll {
+	padding: 5px;
+}
+
+.paddingTop{
+	padding-top: 40px;
+}
+.textError {
+	color: red;
+}
+.logoTop{
+	padding:5px;
+}
+.leftAlignment {
+	font-family: 'Helvetica Neue LT Std 45 Light';
+	font-size: 42px;
+	margin-right: 2.5em;
+}
+
+.sapMSlt{
+	border-radius: 6px;
+}
+.sapMInputBaseInner{
+	border-radius: 6px;
+}
+.BackgroundStyle {
+	background-image: url('../img/content.jpg');
+	background-size: cover;
+	background-repeat: no-repeat;
+	background-position: center center;
+}
+
+.BackgroundStyleLogin {
+	background-image: url('../img/bg_mobile1.jpg');
+	background-size: cover;
+	background-repeat: no-repeat;
+	background-position: center center;
+}
+
+.centerAlign{
+	text-align: center;
+}
+.scrollx{
+	overflow-x: scroll;
+}
+.scrolly{
+	overflow-y: scroll;
+}

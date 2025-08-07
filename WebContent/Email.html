@@ -1,0 +1,75 @@
+<html>
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<script src="/sap/ui5/1/resources/sap-ui-core.js" id="sap-ui-bootstrap"
+	data-sap-ui-theme="sap_goldreflection"
+	data-sap-ui-libs="sap.ui.commons">
+	
+</script>
+ 
+
+
+<script>
+	login_loginButton = new sap.ui.commons.Button({
+		text : "sendEmail",
+		press : sendEmail
+	});
+	function addURLParams(url, paranName, paramValue) {
+		url = url + paranName + '=' + paramValue + '&';
+
+		return url;
+	}
+	function sendEmail() {
+		var aUrl1 = 'https://smtpb58cb6644.us1.hana.ondemand.com/SendEmailModule/Mail?';
+		
+		aUrl1 = addURLParams(aUrl1, 'fromaddress',
+				"varumugam@atachisystems.com");
+		aUrl1 = addURLParams(aUrl1, 'mailtext',
+		"Hoooooooooooo");
+		aUrl1 = addURLParams(aUrl1, 'subjecttext',
+		"Works");
+		aUrl1 = addURLParams(aUrl1, 'toaddress',
+		"varumugam@atachisystems.com");
+		
+		var testdata={Test:"Hello"};
+		$.ajax({	
+			url : aUrl1,
+			method : 'POST',
+			data:JSON.stringify(testdata),
+			
+			success : function(myTxt) {
+
+				if (myTxt == undefined) {
+					console.log('undefined value from server');
+				} else {
+
+					console.log(myTxt);
+					
+				}
+			},
+			error : function(jqXHR, textStatus, errorThrown) {
+				if (jqXHR.responseText == undefined) {
+					console.log('undefined value from server');
+				} else {
+
+					console.log(jqXHR.responseText);
+				}
+			}
+		});
+	}
+	var objTV = new sap.ui.commons.TextArea({
+		width : "500px"
+	});
+	objTV.placeAt("response");
+	login_loginButton.placeAt("content");
+</script>
+
+
+
+</head>
+<body id="body" class="sapUiBody">
+	<div id="content"></div>
+	<div id="response"></div>
+
+</body>
+</html>

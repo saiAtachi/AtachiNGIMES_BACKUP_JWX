@@ -1,0 +1,5 @@
+service {
+	"AtachiNGIMES::CA_MOLDUSAGETIME" as "MOLDUSAGETIME"
+	keys generate local "ID";
+					
+}

@@ -1,0 +1,78 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<title>NGIMES Mobile</title>
+	<!-- src Location of SAP UI5 libraries need to be changed to refer to right location -->
+		<!--	src='/sap/ui5/1/resources/sap-ui-core.js'-->
+	<script
+
+	
+	    src="https://sapui5.hana.ondemand.com/resources/sap-ui-core.js"
+		id="sap-ui-bootstrap"
+		type="text/javascript"
+		data-sap-ui-theme="sap_bluecrystal"
+		data-sap-ui-xx-fakeOS="ios"
+		data-sap-ui-xx-bindingSyntax="complex" 
+		data-sap-ui-libs="sap.m,sap.makit,sap.ui.commons,sap.suite.ui.commons,sap.ui.unified"
+		 >
+	</script>
+	
+	<link rel="stylesheet" href="app/css/MobileStyles.css">
+	<script>
+    	jQuery.sap.registerModulePath('Application', 'Application');
+    	
+    	// launch application
+    	jQuery.sap.require("Application");
+    
+    	new Application({
+    		root : "content"
+    	});
+    	//***********************************
+    	var schemaPackName = '';
+    	var cdsName ='';
+    	var packName=window.location.pathname.split("/");
+    	//console.log('packName-->'+packName[1]);
+    	schemaPackName = packName[1];
+    	cdsName = 'CDS'+schemaPackName+'.';
+    	console.log("schemaPackName-->"+schemaPackName);
+      //***********************************
+  
+   /*  	// this function is use to logout the application.
+    	function logoutAndRefresh() {
+    		
+    		 var createJSONData = {};
+    		console.log("sessionId-", sessionId);
+    		if(sessionId!=""){
+    		createJSONData.userName = sessionUserId;
+    		createJSONData.SessionId = sessionId;
+    			$.ajax({
+    			type : "POST",
+    			url : "/AtachiNGIMES/xsds/login/LogoutService.xsjs",
+
+    			contentType : "application/json",
+    			data : JSON.stringify(createJSONData),
+    			dataType : "json",
+
+    			success : function(response) {
+    				console.log("Result==>", response);
+    					sap.ui.getCore().applyChanges();
+    				
+    			}
+    		}); 
+    		}
+    		else{
+    			console.log("NGIMES Application Refreshed !");
+    		}
+    		
+    	};
+    	 */
+    	
+    	
+	</script>
+
+</head>
+<body class="sapUiBody" role="application">
+	<div id="content"></div>
+</body>
+</html>

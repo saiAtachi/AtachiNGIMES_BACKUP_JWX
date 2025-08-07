@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Dimension:dimension xmlns:Dimension="http://www.sap.com/ndb/BiModelDimension.ecore" schemaVersion="1.2" id="AT_THROUGHPUT" applyPrivilegeType="ANALYTIC_PRIVILEGE" checkAnalyticPrivileges="true" defaultClient="$$client$$" defaultLanguage="$$language$$" visibility="internal" dimensionType="Standard">
+  <origin/>
+  <descriptions defaultDescription="AT_THROUGHPUT"/>
+  <metadata changedAt="2015-04-08 20:48:41.633"/>
+  <attributes>
+    <attribute id="ProductionLine" order="1" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="ProductionLine"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.Transaction" columnName="ProductionLine"/>
+    </attribute>
+    <attribute id="UnitStatusKey" key="true" order="2" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="UnitStatusKey"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.RuntimeUnitStatus" columnName="UnitStatusKey"/>
+    </attribute>
+    <attribute id="LastModifiedTime" order="3" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="LastModifiedTime"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.RuntimeUnitStatus" columnName="LastModifiedTime"/>
+    </attribute>
+    <attribute id="CreationTime" order="4" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="CreationTime"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.RuntimeUnitStatus" columnName="CreationTime"/>
+    </attribute>
+    <attribute id="NextOperationName" order="5" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="NextOperationName"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.RuntimeUnitStatus" columnName="NextOperationName"/>
+    </attribute>
+  </attributes>
+  <calculatedAttributes>
+    <calculatedAttribute id="ProcessTime" hidden="false" order="6" semanticType="empty" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="ProcessTime"/>
+      <keyCalculation datatype="DOUBLE">
+        <formula>secondsbetween(&quot;CreationTime&quot;,&quot;LastModifiedTime&quot;)</formula>
+      </keyCalculation>
+    </calculatedAttribute>
+  </calculatedAttributes>
+  <privateDataFoundation>
+    <tableProxies>
+      <tableProxy>
+        <table schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.RuntimeUnitStatus"/>
+      </tableProxy>
+      <tableProxy>
+        <table schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.Transaction"/>
+      </tableProxy>
+    </tableProxies>
+    <joins>
+      <join>
+        <leftTable schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.RuntimeUnitStatus"/>
+        <rightTable schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.Transaction"/>
+        <leftColumns>
+          <columnName>Transactions.TransactionId</columnName>
+        </leftColumns>
+        <rightColumns>
+          <columnName>TransactionId</columnName>
+        </rightColumns>
+        <properties joinOperator="Equal" joinType="referential"/>
+      </join>
+    </joins>
+    <layout>
+      <shapes>
+        <shape modelObjectName="AtachiNGIMES::CDSAtachiNGIMES.RuntimeUnitStatus" modelObjectNameSpace="AtachiNGIMES" modelObjectType="catalog">
+          <upperLeftCorner x="70" y="30"/>
+        </shape>
+        <shape modelObjectName="AtachiNGIMES::CDSAtachiNGIMES.Transaction" modelObjectNameSpace="AtachiNGIMES" modelObjectType="catalog">
+          <upperLeftCorner x="461" y="30"/>
+        </shape>
+        <shape modelObjectName="DataFoundation" modelObjectNameSpace="DataFoundation" modelObjectType="repository">
+          <upperLeftCorner x="40" y="85"/>
+          <rectangleSize/>
+        </shape>
+      </shapes>
+    </layout>
+  </privateDataFoundation>
+  <hierarchies/>
+</Dimension:dimension>

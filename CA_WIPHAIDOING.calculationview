@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Calculation:scenario xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" schemaVersion="2.3" id="CA_WIPHAIDOING" applyPrivilegeType="ANALYTIC_PRIVILEGE" checkAnalyticPrivileges="true" defaultClient="$$client$$" defaultLanguage="$$language$$" visibility="internal" calculationScenarioType="SCRIPT_BASED" dataCategory="DEFAULT" enforceSqlExecution="false" executionSemantic="UNDEFINED" scriptParametersCaseSensitive="true">
+  <origin/>
+  <descriptions defaultDescription="CA_WIPHAIDOING"/>
+  <metadata changedAt="2015-04-23 19:53:24.141"/>
+  <localVariables>
+    <variable id="OPERATION" parameter="true">
+      <descriptions defaultDescription="OPERATION"/>
+      <variableProperties datatype="VARCHAR" length="40" mandatory="true">
+        <valueDomain type="AttributeValue">
+          <attribute name="CurrentOperationName"/>
+        </valueDomain>
+        <selection multiLine="false" type="SingleValue"/>
+      </variableProperties>
+    </variable>
+  </localVariables>
+  <variableMappings/>
+  <dataSources/>
+  <calculationViews>
+    <calculationView xsi:type="Calculation:SqlScriptView" id="Script_View">
+      <viewAttributes>
+        <viewAttribute datatype="INTEGER" id="UnitCount"/>
+        <viewAttribute datatype="VARCHAR" id="EmployeeId" length="40"/>
+        <viewAttribute datatype="VARCHAR" id="CurrentOperationName" length="40"/>
+      </viewAttributes>
+      <calculatedViewAttributes/>
+      <localVariable>#OPERATION</localVariable>
+      <definition> /********* Begin Procedure Script ************/ 
+ BEGIN 
+ 	 	var_WIPHAID= CE_JOIN_VIEW(&quot;_SYS_BIC&quot;.&quot;AtachiNGIMES/AT_WIPHAID&quot;,[&quot;UnitStatusKey&quot;,&quot;CurrentOperationName&quot;,&quot;EmployeeId&quot;]);
+		var_final = CE_AGGREGATION(:var_WIPHAID, [COUNT(&quot;UnitStatusKey&quot;) AS &quot;UnitCount&quot;],[&quot;EmployeeId&quot;,&quot;CurrentOperationName&quot;]); 
+		var_out = CE_PROJECTION(:var_final,[&quot;UnitCount&quot;,&quot;EmployeeId&quot;,&quot;CurrentOperationName&quot;],'&quot;CurrentOperationName&quot;=''$$OPERATION$$''');
+END /********* End Procedure Script ************/</definition>
+    </calculationView>
+  </calculationViews>
+  <logicalModel id="Script_View">
+    <attributes>
+      <attribute id="UnitCount" order="1">
+        <descriptions defaultDescription="UnitCount"/>
+        <keyMapping columnObjectName="Script_View" columnName="UnitCount"/>
+      </attribute>
+      <attribute id="EmployeeId" order="2">
+        <descriptions defaultDescription="EmployeeId"/>
+        <keyMapping columnObjectName="Script_View" columnName="EmployeeId"/>
+      </attribute>
+      <attribute id="CurrentOperationName" order="3">
+        <descriptions defaultDescription="CurrentOperationName"/>
+        <keyMapping columnObjectName="Script_View" columnName="CurrentOperationName"/>
+      </attribute>
+    </attributes>
+    <calculatedAttributes/>
+    <privateDataFoundation>
+      <tableProxies/>
+      <joins/>
+      <layout>
+        <shapes/>
+      </layout>
+    </privateDataFoundation>
+    <baseMeasures/>
+    <calculatedMeasures/>
+    <restrictedMeasures/>
+    <localDimensions/>
+  </logicalModel>
+  <layout>
+    <shapes>
+      <shape modelObjectName="Output" modelObjectNameSpace="MeasureGroup">
+        <upperLeftCorner x="40" y="85"/>
+      </shape>
+    </shapes>
+  </layout>
+</Calculation:scenario>

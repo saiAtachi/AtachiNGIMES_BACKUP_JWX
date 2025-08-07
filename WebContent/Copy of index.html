@@ -1,0 +1,66 @@
+
+<!DOCTYPE HTML>
+<html>
+<head>
+<title>NGIMES</title>
+<link rel="shortcut icon" href="images/logo.png" />
+<meta content="text/html;charset=utf-8" http-equiv="Content-Type">
+<meta content="utf-8" http-equiv="encoding">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<script src="/sap/ui5/1/resources/sap-ui-core.js" id="sap-ui-bootstrap"
+	data-sap-ui-libs="sap.ui.commons,sap.ui.table,sap.viz,sap.ui.ux3"
+	data-sap-ui-theme="sap_platinum"
+	data-sap-ui-modules="sap.ui.commons.MessageBox">
+	
+</script>
+
+<script src="com/atachi/base/designer/properties/validation_messages.js"></script>
+<script src="com/atachi/base/designer/properties/constants.js"></script>
+
+
+
+
+<script src="com/atachi/base/designer/properties/validation_messages.js"></script>
+<script src="com/atachi/base/designer/properties/constants.js"></script>
+<script src="com/atachi/base/shopfloor/datetimepicker.js"></script>
+<link rel="stylesheet" href="css/CustomStyle.css">
+<!-- <link href="css/bootstrap.min.css">
+<link href="css/bootstrap-datetimepicker.css">
+<script type="text/javascript" src="js/log4javascript.js"></script> -->
+<script>
+
+
+sap.ui.localResources("com.atachi.base");
+objectKeyGlobal="Formula";
+var loginView = sap.ui.view({
+	id : "login",
+	viewName : "com.atachi.base.designer.formula.formula_modification",
+	type : sap.ui.core.mvc.ViewType.JS
+});
+
+/* Creating Panel and adding login page to the Panel */
+var container = new sap.ui.commons.Panel("idContainer");
+
+container.addContent(loginView);
+container.placeAt("content");
+
+</script>
+
+
+
+</head>
+<body class="sapUiBody" role="application">
+	<div id="uiApplicationHeader"></div>
+	<div id="content"></div>
+	<div id="content1"
+		style="left: 500px; top: 100px; position: absolute; height: 100px; width: 300px; text-align: center"></div>
+
+	<!--  <div class="input-group date form_datetime col-md-5" data-date="2015-09-16T05:25:07Z" data-date-format="dd MM yyyy - HH:ii p" data-link-field="dtp_input1">
+                    <input class="form-control" size="16" type="text" value="" readonly>
+					<span class="input-group-addon"><span class="glyphicon glyphicon-th"></span></span>
+                </div> -->
+</body>
+
+
+
+</html>

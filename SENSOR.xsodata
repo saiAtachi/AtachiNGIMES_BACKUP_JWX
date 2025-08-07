@@ -1,0 +1,5 @@
+service {
+	"AtachiNGIMES::CA_SENSOR" as "SENSOR"
+	keys generate local "ID";
+					
+}

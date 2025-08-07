@@ -1,0 +1,281 @@
+<!DOCTYPE HTML>
+<html>
+
+<head>
+    <script src="/sap/ui5/1/resources/sap-ui-core.js" id="sap-ui-bootstrap" data-sap-ui-libs="sap.ui.commons,sap.viz" data-sap-ui-theme="sap_platinum" data-sap-ui-modules="sap.ui.commons.MessageBox">
+    </script>
+    <script>
+        var schemaPackName = '';
+        var cdsName = '';
+        var packName = window.location.pathname.split("/");
+        schemaPackName = packName[1];
+        cdsName = 'CDS' + schemaPackName + '.';
+        var protocol = '';
+        var parts = (document.URL.substring()).split("://");
+        if (parts.length == 2) {
+            protocol = parts[0] + "://";
+            rest = parts[1].split("/");
+        } else {
+            protocol = "";
+            rest = parts[0].split("/");
+        }
+        xsOdataService = protocol + rest[0] + "/" + schemaPackName;
+       
+        ut = {};
+        ut.du = {
+            cd: {},
+            vizContainer: null,
+        };
+        ut.du.createAnalysisObjectsForDataPicker = function(e) {
+            var d = e;
+            ut.du.cd.dataset = d;
+            ut.du.cd.category = {};
+            var b = d[0];
+            var c = b.length;
+            var j = [];
+            for (var f = 0; f < c; f++) {
+                var g = b[f].type;
+                var a = b[f].name;
+                var h = new sap.viz.ui5.controls.common.feeds.AnalysisObject({
+                    uid: a + "_id",
+                    name: a,
+                    type: g
+                });
+                j.push(h);
+                ut.du.cd.category[a] = f
+            }
+            return j
+        };
+        ut.du.onFeedsChange = function(b, d) {
+            ut.du.resetFeeding(b);
+            var c = new sap.viz.ui5.data.FlattenedDataset({
+                dimensions: ut.du.cd.dimensions,
+                measures: ut.du.cd.measures,
+                data: {
+                    path: "/rawData"
+                }
+            });
+            d.vizUpdate({
+                data: c,
+                feeds: b
+            });
+            var a = new sap.ui.model.json.JSONModel();
+            a.setData({
+                rawData: ut.du.rebuildDataset(),
+            });
+            d.setModel(a)
+        };
+        ut.du.resetFeeding = function(f) {
+            var e = f.length;
+            var h = 0;
+            var b = 0;
+            ut.du.cleanDataset();
+            for (var d = 0; d < e; d++) {
+                var l = f[d];
+                var g = l.getType();
+                var k = l.getValues();
+                var a = k.length;
+                if (g == "Dimension" && a) {
+                    h++
+                } else {
+                    if (g == "Measure" && a) {
+                        b++
+                    }
+                }
+                for (var c = 0; c < a; c++) {
+                    if (g == "Measure") {
+                        ut.du.addMeasure(k[c].getName(), b)
+                    } else {
+                        if (g == "Dimension") {
+                            if (k[c].getName() == "" && k[c].getType() == "mnd") {
+                                h--;
+                                continue
+                            } else {
+                                ut.du.addDimension(k[c].getName(), h)
+                            }
+                        }
+                    }
+                }
+            }
+        };
+        ut.du.cleanDataset = function() {
+            ut.du.cd.dimensions = [];
+            ut.du.cd.dn = [];
+            ut.du.cd.measures = [];
+            ut.du.cd.measureNames = []
+        };
+        ut.du.addMeasure = function(c, b) {
+            var a = {
+                group: b,
+                name: c,
+                value: "{" + c + "}"
+            };
+            ut.du.cd.measures.push(a);
+            ut.du.cd.measureNames.push(c)
+        };
+        ut.du.addDimension = function(a, b) {
+            var c = {
+                axis: b,
+                name: a,
+                value: "{" + a + "}"
+            };
+            ut.du.cd.dimensions.push(c);
+            ut.du.cd.dn.push(a)
+        };
+        ut.du.rebuildDataset = function() {
+            var g = [];
+            var f = ut.du.cd.dataset;
+            var e = ut.du.cd.category;
+            for (var a = 1; a < f.length; a++) {
+                var c = {};
+                var d = f[a];
+                for (var b = 0; b < ut.du.cd.measureNames.length; b++) {
+                    c[ut.du.cd.measureNames[b]] = d[e[ut.du.cd.measureNames[b]]]
+                }
+                for (var b = 0; b < ut.du.cd.dn.length; b++) {
+                    c[ut.du.cd.dn[b]] = d[e[ut.du.cd.dn[b]]]
+                }
+                g.push(c)
+            }
+            if (ut.du.cd.dn.length == 0) {
+                g = [ut.du.aggregateMeasures(g)]
+            }
+            return g
+        };
+        var oModel = new sap.ui.model.json.JSONModel();
+        var oDataset = new sap.viz.ui5.data.FlattenedDataset({
+            dimensions: [{
+                axis: 1,
+                name: 'EquipmentName',
+                value: "{EquipmentName}"
+            }, {
+                axis: 1,
+                name: 'ReasonCodeName',
+                value: "{ReasonCodeName}"
+            }, {
+                axis: 1,
+                name: 'ReasonCodeDesc',
+                value: "{ReasonCodeDesc}"
+            }, {
+                axis: 1,
+                name: 'Status',
+                value: "{Status}"
+            }],
+            measures: [{
+                name: 'StatusCount',
+                value: '{StatusCount}'
+            }],
+            data: {
+                path: "/businessDataequipmentdefectsRuntimeUnitStatus"
+            }
+        });
+        var oVizContainer = new sap.viz.ui5.VizContainer({
+            'uiConfig': {
+                'layout': 'horizontal',
+                'enableMorphing': true
+            },
+            'width': '100%',
+            'height': '100%',
+        });
+        oVizContainer.setVizData(oDataset)
+        oVizContainer.setModel(oModel);
+       
+        var aobjStatus = new sap.viz.ui5.controls.common.feeds.AnalysisObject({
+                uid: "EquipmentName_id",
+                name: "EquipmentName",
+                type: "Dimension"
+            }, {
+                uid: "ReasonCodeName_id",
+                name: "ReasonCodeName",
+                type: "Dimension"
+            }, {
+                uid: "ReasonCodeDesc_id",
+                name: "ReasonCodeDesc",
+                type: "Dimension"
+            }, {
+                uid: "Status_id",
+                name: "Status",
+                type: "Dimension"
+            }),
+            aobjUnitCount = new sap.viz.ui5.controls.common.feeds.AnalysisObject({
+                uid: "StatusCount_id",
+                name: "StatusCount",
+                type: "Measure"
+            });
+        var feedPrimaryValues = new sap.viz.ui5.controls.common.feeds.FeedItem({
+                uid: "primaryValues",
+                type: "Measure",
+                values: [aobjUnitCount]
+            }),
+            feedAxisLabels = new sap.viz.ui5.controls.common.feeds.FeedItem({
+                uid: "axisLabels",
+                type: "Dimension",
+                values: [aobjStatus]
+            });
+        oVizContainer.addFeed(feedPrimaryValues);
+        oVizContainer.addFeed(feedAxisLabels);
+        oVizContainer.addAnalysisObjectsForPicker(aobjStatus);
+        oVizContainer.addAnalysisObjectsForPicker(aobjUnitCount);
+       
+        var loadDataSet = function(dataset) {
+            var anaObjs = ut.du.createAnalysisObjectsForDataPicker(dataset);
+            oVizContainer.destroyAnalysisObjectsForPicker();
+            for (var i = 0; i < anaObjs.length; i++) {
+                oVizContainer.addAnalysisObjectsForPicker(anaObjs[i]);
+            }
+        };
+        $.ajax({
+            type: "GET",
+            url: xsOdataService + "/EQUIPMENTDEFECTSRUNTIMESTATUS.xsodata/EQUIPMENTDEFECTSRUNTIMESTATUS?$format=json",
+            dataType: "json",
+            success: function(data) {
+                var returnValue = data.d.results;
+                console.log('DataReturnValue:', returnValue);
+                oModel.setData({
+                    businessDataequipmentdefectsRuntimeUnitStatus: returnValue
+                });
+                var dataArray = [
+                    [{
+                            "name": "EquipmentName",
+                            "type": "Dimension"
+                        }, {
+                            "name": "ReasonCodeName",
+                            "type": "Dimension"
+                        }, {
+                            "name": "ReasonCodeDesc",
+                            "type": "Dimension"
+                        }, {
+                            "name": "Status",
+                            "type": "Dimension"
+                        }, {
+                            "name": "StatusCount",
+                            "type": "Measure"
+                        }
+                       
+                    ]
+                ];
+                for (var index = 0; index < data.d.results.length; index++) {
+                    dataArray[dataArray.length] = [
+                        data.d.results[index].EquipmentName,
+                        data.d.results[index].ReasonCodeName,
+                        data.d.results[index].ReasonCodeDesc,
+                        data.d.results[index].Status,
+                        data.d.results[index].StatusCount
+                    ];
+                }
+                loadDataSet(dataArray);
+            }
+        });
+        oVizContainer.attachEvent('feedsChanged', function(e) {
+            jQuery('#horizontal_sample').height(oVizContainer.$().height() + 'px').width(oVizContainer.$().width() + 'px');
+            ut.du.onFeedsChange(e.mParameters.feeds, oVizContainer);
+        });
+        oVizContainer.placeAt("content");
+    </script>
+</head>
+
+<body class="sapUiBody" role="application" id="content3">
+    <div id="content"></div>
+</body>
+
+</html>

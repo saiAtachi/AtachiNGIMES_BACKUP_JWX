@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Dimension:dimension xmlns:Dimension="http://www.sap.com/ndb/BiModelDimension.ecore" schemaVersion="1.2" id="AT_WIPHAID" applyPrivilegeType="ANALYTIC_PRIVILEGE" checkAnalyticPrivileges="true" defaultClient="$$client$$" defaultLanguage="$$language$$" visibility="internal" dimensionType="Standard">
+  <origin/>
+  <descriptions defaultDescription="AT_WIPHAID"/>
+  <metadata changedAt="2015-04-08 20:56:31.619"/>
+  <attributes>
+    <attribute id="UnitStatusKey" key="true" order="1" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="UnitStatusKey"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.RuntimeUnitStatus" columnName="UnitStatusKey"/>
+    </attribute>
+    <attribute id="CurrentOperationName" order="2" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="CurrentOperationName"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.RuntimeUnitStatus" columnName="CurrentOperationName"/>
+    </attribute>
+    <attribute id="Status" order="3" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="Status"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.RuntimeUnitStatus" columnName="Status"/>
+    </attribute>
+    <attribute id="EmployeeId" order="4" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="EmployeeId"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.Transaction" columnName="EmployeeId"/>
+    </attribute>
+  </attributes>
+  <calculatedAttributes/>
+  <privateDataFoundation>
+    <tableProxies>
+      <tableProxy>
+        <table schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.RuntimeUnitStatus"/>
+      </tableProxy>
+      <tableProxy>
+        <table schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.Transaction"/>
+      </tableProxy>
+    </tableProxies>
+    <joins>
+      <join>
+        <leftTable schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.RuntimeUnitStatus"/>
+        <rightTable schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.Transaction"/>
+        <leftColumns>
+          <columnName>Transactions.TransactionId</columnName>
+        </leftColumns>
+        <rightColumns>
+          <columnName>TransactionId</columnName>
+        </rightColumns>
+        <properties joinOperator="Equal" joinType="referential"/>
+      </join>
+    </joins>
+    <layout>
+      <shapes>
+        <shape modelObjectName="AtachiNGIMES::CDSAtachiNGIMES.RuntimeUnitStatus" modelObjectNameSpace="AtachiNGIMES" modelObjectType="catalog">
+          <upperLeftCorner x="70" y="30"/>
+        </shape>
+        <shape modelObjectName="AtachiNGIMES::CDSAtachiNGIMES.Transaction" modelObjectNameSpace="AtachiNGIMES" modelObjectType="catalog">
+          <upperLeftCorner x="461" y="30"/>
+        </shape>
+        <shape modelObjectName="DataFoundation" modelObjectNameSpace="DataFoundation" modelObjectType="repository">
+          <upperLeftCorner x="40" y="85"/>
+          <rectangleSize/>
+        </shape>
+      </shapes>
+    </layout>
+  </privateDataFoundation>
+  <hierarchies/>
+</Dimension:dimension>

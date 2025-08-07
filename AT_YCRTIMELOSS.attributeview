@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Dimension:dimension xmlns:Dimension="http://www.sap.com/ndb/BiModelDimension.ecore" schemaVersion="1.2" id="AT_YCRTIMELOSS" applyPrivilegeType="ANALYTIC_PRIVILEGE" checkAnalyticPrivileges="true" defaultClient="$$client$$" defaultLanguage="$$language$$" visibility="internal" dimensionType="Standard">
+  <origin/>
+  <descriptions defaultDescription="AT_YCRTIMELOSS"/>
+  <metadata changedAt="2016-02-18 11:08:54.062"/>
+  <attributes>
+    <attribute id="ProcessStep" key="true" order="1" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="ProcessStep"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.YCRBMR" columnName="ProcessStep"/>
+    </attribute>
+    <attribute id="SetName" key="true" order="2" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="SetName"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.YCRBMR" columnName="SetName"/>
+    </attribute>
+    <attribute id="YcrName" key="true" order="3" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="YcrName"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.YCRBMR" columnName="YcrName"/>
+    </attribute>
+    <attribute id="UnitNumber" key="true" order="4" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="UnitNumber"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.YCRBMR" columnName="UnitNumber"/>
+    </attribute>
+    <attribute id="CreatedBy" order="5" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="CreatedBy"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.YCRBMR" columnName="CreatedBy"/>
+    </attribute>
+    <attribute id="CreatedTimeStamp" order="6" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="CreatedTimeStamp"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.YCRBMR" columnName="CreatedTimeStamp"/>
+    </attribute>
+    <attribute id="CheckedBy" order="7" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="CheckedBy"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.YCRBMR" columnName="CheckedBy"/>
+    </attribute>
+    <attribute id="FinishTimeStamp" order="8" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="FinishTimeStamp"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.YCRBMR" columnName="FinishTimeStamp"/>
+    </attribute>
+    <attribute id="StartTimeStamp" order="9" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="StartTimeStamp"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.YCRBMR" columnName="StartTimeStamp"/>
+    </attribute>
+    <attribute id="ObsoleteData" order="10" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="ObsoleteData"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.YCRBMR" columnName="ObsoleteData"/>
+    </attribute>
+    <attribute id="ObsoletedTimeStamp" order="11" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="ObsoletedTimeStamp"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.YCRBMR" columnName="ObsoletedTimeStamp"/>
+    </attribute>
+    <attribute id="PDSObjectID" order="12" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="PDSObjectID"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.YCRBMR" columnName="PDSObjectID"/>
+    </attribute>
+    <attribute id="Shift" key="true" order="13" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="Shift"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.YCRBMR" columnName="Shift"/>
+    </attribute>
+    <attribute id="Equipment" order="14" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="Equipment"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.YCRBMR" columnName="Equipment"/>
+    </attribute>
+    <attribute id="PDSObjectID_1" order="15" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="PDSObjectID_1"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.YCRMapping" columnName="PDSObjectID"/>
+    </attribute>
+    <attribute id="BomKey_BomName" order="16" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="BomKey_BomName"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.OrderItem" columnName="BomKey.BomName"/>
+    </attribute>
+    <attribute id="BomKey_BomRevision" order="17" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="BomKey_BomRevision"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.OrderItem" columnName="BomKey.BomRevision"/>
+    </attribute>
+    <attribute id="Value" order="18" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="Value"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.YCRMapping" columnName="Value"/>
+    </attribute>
+    <attribute id="Key" order="19" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="Key"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.YCRMapping" columnName="Key"/>
+    </attribute>
+    <attribute id="PartDescription" order="20" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="PartDescription"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.Part" columnName="PartDescription"/>
+    </attribute>
+    <attribute id="UOM" order="21" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="UOM"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.Part" columnName="UOM"/>
+    </attribute>
+    <attribute id="ExpirationDate" order="22" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="ExpirationDate"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.Part" columnName="ExpirationDate"/>
+    </attribute>
+    <attribute id="PartRevision" order="23" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="PartRevision"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.Part" columnName="PartRevision"/>
+    </attribute>
+    <attribute id="PartName" order="24" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="PartName"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.Part" columnName="PartName"/>
+    </attribute>
+    <attribute id="UnitNumber_1" order="25" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="UnitNumber_1"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.Unit" columnName="UnitNumber"/>
+    </attribute>
+    <attribute id="PartType" order="26" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="PartType"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.Part" columnName="PartType"/>
+    </attribute>
+  </attributes>
+  <calculatedAttributes/>
+  <privateDataFoundation>
+    <tableProxies>
+      <tableProxy>
+        <table schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.YCRBMR"/>
+      </tableProxy>
+      <tableProxy>
+        <table schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.YCRMapping"/>
+      </tableProxy>
+      <tableProxy>
+        <table schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.Unit"/>
+      </tableProxy>
+      <tableProxy>
+        <table schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.OrderItem"/>
+      </tableProxy>
+      <tableProxy>
+        <table schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.Part"/>
+      </tableProxy>
+    </tableProxies>
+    <joins>
+      <join>
+        <leftTable schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.YCRMapping"/>
+        <rightTable schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.YCRBMR"/>
+        <leftColumns>
+          <columnName>PDSObjectID</columnName>
+        </leftColumns>
+        <rightColumns>
+          <columnName>PDSObjectID</columnName>
+        </rightColumns>
+        <properties joinOperator="Equal" joinType="referential"/>
+      </join>
+      <join>
+        <leftTable schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.YCRBMR"/>
+        <rightTable schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.Unit"/>
+        <leftColumns>
+          <columnName>BatchNumber.UnitKey</columnName>
+        </leftColumns>
+        <rightColumns>
+          <columnName>UnitKey</columnName>
+        </rightColumns>
+        <properties joinOperator="Equal" joinType="referential"/>
+      </join>
+      <join>
+        <leftTable schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.Unit"/>
+        <rightTable schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.OrderItem"/>
+        <leftColumns>
+          <columnName>OrderItemObj.OrderItemKey</columnName>
+        </leftColumns>
+        <rightColumns>
+          <columnName>OrderItemKey</columnName>
+        </rightColumns>
+        <properties joinOperator="Equal" joinType="referential"/>
+      </join>
+      <join>
+        <leftTable schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.Part"/>
+        <rightTable schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.Unit"/>
+        <leftColumns>
+          <columnName>PartName</columnName>
+          <columnName>PartRevision</columnName>
+        </leftColumns>
+        <rightColumns>
+          <columnName>PartKey.PartName</columnName>
+          <columnName>PartKey.PartRevision</columnName>
+        </rightColumns>
+        <properties joinOperator="Equal" joinType="referential"/>
+      </join>
+    </joins>
+    <layout>
+      <shapes>
+        <shape modelObjectName="AtachiNGIMES::CDSAtachiNGIMES.YCRBMR" modelObjectNameSpace="AtachiNGIMES" modelObjectType="catalog">
+          <upperLeftCorner x="29" y="78"/>
+        </shape>
+        <shape modelObjectName="AtachiNGIMES::CDSAtachiNGIMES.YCRMapping" modelObjectNameSpace="AtachiNGIMES" modelObjectType="catalog">
+          <upperLeftCorner x="353" y="468"/>
+        </shape>
+        <shape modelObjectName="AtachiNGIMES::CDSAtachiNGIMES.Unit" modelObjectNameSpace="AtachiNGIMES" modelObjectType="catalog">
+          <upperLeftCorner x="478" y="90"/>
+        </shape>
+        <shape modelObjectName="AtachiNGIMES::CDSAtachiNGIMES.OrderItem" modelObjectNameSpace="AtachiNGIMES" modelObjectType="catalog">
+          <upperLeftCorner x="436" y="251"/>
+        </shape>
+        <shape modelObjectName="AtachiNGIMES::CDSAtachiNGIMES.Part" modelObjectNameSpace="AtachiNGIMES" modelObjectType="catalog">
+          <upperLeftCorner x="881" y="121"/>
+        </shape>
+        <shape modelObjectName="DataFoundation" modelObjectNameSpace="DataFoundation" modelObjectType="repository">
+          <upperLeftCorner x="40" y="85"/>
+          <rectangleSize/>
+        </shape>
+      </shapes>
+    </layout>
+  </privateDataFoundation>
+  <hierarchies/>
+</Dimension:dimension>

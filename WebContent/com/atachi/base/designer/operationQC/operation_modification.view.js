@@ -1,0 +1,293 @@
+sap.ui.jsview("com.atachi.base.designer.operationQC.operation_modification", {
+    getControllerName: function() {
+        return "com.atachi.base.designer.operationQC.operation_modification";
+    },
+    createContent: function(oController) {
+        var operationNameCombo = null;
+        var operationNameComboLebel = null;
+        var operationDescLabel = null;
+        var operationDescTF = null;
+        var createOperationButton = null;
+        var deleteOperationButton = null;
+        operationNameFlag = true;
+        operationDescTFFlag = true;
+        createOperationComponents();
+        setLayouts();
+        if (objectKeyGlobal != 'Operation') {
+            operationNameValue = objectKeyGlobal;
+            operationNameCombo.setValue(operationNameValue);
+            try {
+                operationNameCombo.fireChange();
+            } catch (exception) {
+                console.log("Ignore this Message=" + exception.message);
+            }
+            ENTITY_BASED_KEY = {
+                OperationName: objectKeyGlobal
+            };
+        }
+        function createOperationComponents() {
+            operationNameCombo = new sap.ui.commons.ComboBox({
+                change: function() {
+                    operationNameFlag = false;
+                    var currentValue = this.getValue();
+                    this.setValueState(sap.ui.core.ValueState.Error);
+                    if (currentValue == '') mbox("ERROR", "OperationQC Name", ValidationMessages.ATA_0016_EMPTY);
+                    else if (!currentValue.match(ValidationRegex.ATA_201_ALPHA_NUMERIC)) mbox("ERROR", "OperationQC Name", ValidationMessages.ATA_008_ALPHA_NUMERIC);
+                    else if (currentValue.length > ValidationLimits.ATA_128_OPR_OPR_NAME_MAX_LENGTH) mbox("ERROR", "OperationQC Name", ValidationMessages.ATA_0040_OPR_NAME_LENGTH_MAX_ERROR);
+                    else if (currentValue.charAt("0") == " ") mbox("ERROR", "OperationQC Name", ValidationMessages.ATA_0016_EMPTY);
+                    else {
+                        this.setValueState(sap.ui.core.ValueState.Success);
+                        ServerResponse.setText("");
+                        operationNameFlag = true;
+                    }
+                    AttributeSetView = sap.ui.view({
+                        viewName: "com.atachi.base.designer.home.attribute_set_modification",
+                        type: sap.ui.core.mvc.ViewType.JS
+                    });
+                    AttributeSetPanel.removeAllContent();
+                    AttributeSetPanel.addContent(AttributeSetView);
+                }
+            });
+            operationNameCombo.setPlaceholder("Enter Operation Name");
+            operationNameCombo.setEditable(true);
+            operationNameComboTemplate = new sap.ui.core.ListItem({
+                text: "{distinctOperation>OperationName}"
+            });
+            operationNameComboLebel = new sap.ui.commons.Label({
+                text: "OperationQC Name:",
+                required: true,
+                labelFor: "operationNameCombo"
+            });
+            operationDescLabel = new sap.ui.commons.Label({
+                text: "OperationQC Desc:",
+                labelFor: "operationDescTF"
+            });
+            operationDescTF = new sap.ui.commons.TextField({
+                change: function() {
+                    operationDescTFFlag = false;
+                    var currentValue = this.getValue();
+                    this.setValueState(sap.ui.core.ValueState.Error);
+                    if (currentValue.length > ValidationLimits.ATA_129_OPR_OPR_DESC_MAX_LENGTH) mbox("ERROR", "Operation Description", ValidationMessages.ATA_0041_OPR_DESC_LEVEL_LENGTH_MAX_ERROR);
+                    else if (currentValue.charAt("0") == " ") mbox("ERROR", "Equipment Description", ValidationMessages.ATA_0016_EMPTY);
+                    else {
+                        this.setValueState(sap.ui.core.ValueState.Success);
+                        operationDescTFFlag = true;
+                    }
+                }
+            });
+            operationDescTF.setPlaceholder("Enter Operation Description");
+            operationDescTF.setTooltip("This field must be Alpha Numeric");
+            createOperationButton = new sap.ui.commons.Button({
+                text: "Add / Modify OperationQC",
+                style: sap.ui.commons.ButtonStyle.Accept,
+                press: createOperation
+            });
+            deleteOperationButton = new sap.ui.commons.Button({
+                text: "Remove OperationQC",
+                style: sap.ui.commons.ButtonStyle.Accept,
+                press: deleteOperation
+            });
+            operationNameCombo.attachChange(function() {
+                selectedOperationName = operationNameCombo.getValue();
+                console.log("selectedCombo-" + selectedOperationName);
+                singleOperationModel = new sap.ui.model.json.JSONModel();
+                var oAttributeMapData = {};
+                oAttributeMapData.EntityName = "OperationQC";
+                oAttributeMapData.Condition = [{
+                    ColumnName: "OperationName",
+                    Value: selectedOperationName
+                }];
+                oAttributeMapData.schemaName = schemaPackName;
+                oAttributeMapData.cdsName = cdsName;
+
+                $.ajax({
+                    type		: "POST",
+                    url			: "/"+schemaPackName+"/xsds/designer/SelectByQueryService.xsjs",
+                    contentType	: "application/json",
+                    data		: JSON.stringify(oAttributeMapData),
+                    dataType	: "json",
+                    beforeSend	: function(data) {
+                        sap.ui.core.BusyIndicator.show(0);
+                    },
+                    complete	: function(data) {
+                        sap.ui.core.BusyIndicator.hide();
+                    },
+                    success: function(data) {
+                        if (data != "") {
+                            singleOperationModel.setData({
+                                operationValues: data[0]
+                            });
+                            console.log('singleOperationModel-' + singleOperationModel.getJSON());
+                            sap.ui.getCore().setModel(singleOperationModel, "singleOperationModel");
+                            operationDescTF.bindValue("singleOperationModel>/operationValues/OperationDescription");
+                        } else {
+                            operationDescTF.setValue("");
+                        }
+                    },
+                    error: function(response) {
+                        console.log("Request Failed==>", response);
+                        if (response.responseText.indexOf('<html>') == -1) ServerResponse.setText(JSON.stringify(response.responseText));
+                        else ServerResponse.setText("Invalid Service Name");
+                    },
+                });
+            });
+            ServerResponse = new sap.ui.commons.TextView({
+                design: sap.ui.commons.TextViewDesign.H5
+            });
+        }
+        function verifyInputField() {
+            if (!operationNameFlag || operationNameCombo.getValue() == '') {
+                operationNameCombo.setValueState(sap.ui.core.ValueState.Error);
+                mbox("ERROR", "OperationQC Name", ValidationMessages.ATA_0016_EMPTY);
+                return false;
+            } else if (!operationDescTFFlag) {
+                operationDescTF.setValueState(sap.ui.core.ValueState.Error);
+                return false;
+            }
+            return true;
+        }
+        function createOperation() {
+            var createJSONData = {};
+            var data = {};
+            var operationName = operationNameCombo.getValue().trim();
+            objectKeyGlobal = operationName;
+            if (verifyInputField()) {
+                data.OperationName = operationName;
+                data.OperationDescription = operationDescTF.getValue();
+                createJSONData.EntityName = "OperationQC";
+                createJSONData.SessionUser = sessionUserId;
+                createJSONData.JSONEntityData = data;
+                createJSONData.KeyData = {
+                    OperationName: operationName
+                };
+                createJSONData.schemaName = schemaPackName;
+                createJSONData.cdsName = cdsName;
+
+                ENTITY_BASED_KEY = createJSONData.KeyData;
+                $.ajax({
+                    type		: "POST",
+                    url			: "/"+schemaPackName+"/xsds/designer/AddOrUpdateService.xsjs",
+                    contentType	: "application/json",
+                    data		: JSON.stringify(createJSONData),
+                    dataType	: "json",
+                    beforeSend	: function(data) {
+                        sap.ui.core.BusyIndicator.show(0);
+                    },
+                    complete	: function(data) {
+                        sap.ui.core.BusyIndicator.hide();
+                    },
+                    success: function(response) {
+                        console.log("Result==>", response);
+                        ServerResponse.setText(JSON.stringify(response));
+                        refreshOperation();
+                    },
+                    error: function(response) {
+                        console.log("Request Failed==>", response);
+                        if (response.responseText.indexOf('<html>') == -1) ServerResponse.setText(JSON.stringify(response.responseText));
+                        else ServerResponse.setText("Invalid Service Name");
+                    },
+                });
+            } else {
+                ServerResponse.setText("Please correct the input fields.");
+            }
+        }
+        function deleteOperation() {
+            var deleteJSONData = {};
+            var operationName = operationNameCombo.getValue();
+            objectKeyGlobal = operationName;
+            deleteJSONData.EntityName = "OperationQC";
+            deleteJSONData.SessionUser = sessionUserId;
+            deleteJSONData.KeyData = {
+                OperationName: operationName
+            };
+            deleteJSONData.schemaName = schemaPackName;
+            deleteJSONData.cdsName = cdsName;
+
+            ENTITY_BASED_KEY = deleteJSONData.KeyData;
+            $.ajax({
+                type		: "POST",
+                url			: "/"+schemaPackName+"/xsds/designer/DeleteService.xsjs",
+                contentType	: "application/json",
+                data		: JSON.stringify(deleteJSONData),
+                dataType	: "json",
+                beforeSend	: function(data) {
+                    sap.ui.core.BusyIndicator.show(0);
+                },
+                complete	: function(data) {
+                    sap.ui.core.BusyIndicator.hide();
+                },
+                success: function(response) {
+                    console.log("Result==>", response);
+                    ServerResponse.setText(JSON.stringify(response));
+                    refreshOperation();
+                    operationNameCombo.setValue("");
+                    operationDescTF.setValue("");
+                },
+                error: function(response) {
+                    console.log("Request Failed==>", response);
+                    if (response.responseText.indexOf('<html>') == -1) ServerResponse.setText(JSON.stringify(response.responseText));
+                    else ServerResponse.setText("Invalid Service Name");
+                },
+            });
+        }
+       
+        function refreshOperation() {
+            var viewData = {};
+            viewData.EntityName = "OperationQC";
+            viewData.Projection = {
+                OperationName: true
+            };
+            viewData.OrderBy = [{
+                ColumnName: "OperationName",
+                Desc: false
+            }];
+            viewData.schemaName = schemaPackName;
+            viewData.cdsName = cdsName;
+
+            $.ajax({
+                type		: "POST",
+                url			: "/"+schemaPackName+"/xsds/designer/SelectByQueryService.xsjs",
+                contentType	: "application/json",
+                data		: JSON.stringify(viewData),
+                dataType	: "json",
+                beforeSend	: function(data) {
+                    sap.ui.core.BusyIndicator.show(0);
+                },
+                complete	: function(data) {
+                    sap.ui.core.BusyIndicator.hide();
+                },
+                success: function(response) {
+                    console.log("Result==>", response);
+                    var operationQCModel = new sap.ui.model.json.JSONModel();
+                    operationQCModel.setData({
+                        operationRows: response
+                    });
+                    sap.ui.getCore().setModel(operationQCModel, "operationQCModel");
+                },
+                error: function(response) {
+                    console.log("Request Failed==>", response);
+                    if (response.responseText.indexOf('<html>') == -1) ServerResponse.setText(JSON.stringify(response.responseText));
+                    else ServerResponse.setText("Invalid Service Name");
+                },
+            });
+        }
+     
+        function setLayouts() {
+            operationModificationLayout = new sap.ui.commons.layout.MatrixLayout({
+                layoutFixed: true,
+                width: '680px',
+                columns: 5,
+                widths: ['200px', '160px', '150px', '150px', '50px']
+            });
+            operationModificationLayout.createRow(operationNameComboLebel, operationNameCombo);           
+            operationModificationLayout.createRow(operationDescLabel, operationDescTF);
+            operationModificationLayout.createRow("");
+            operationModificationLayout.createRow(createOperationButton, deleteOperationButton);
+            serverResponseMLC = new sap.ui.commons.layout.MatrixLayoutCell();
+            serverResponseMLC.setColSpan(4);
+            serverResponseMLC.addContent(ServerResponse);
+            operationModificationLayout.createRow(serverResponseMLC);
+        }
+        return operationModificationLayout;
+    }
+});

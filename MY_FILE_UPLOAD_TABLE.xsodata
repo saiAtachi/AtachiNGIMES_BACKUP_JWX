@@ -1,0 +1,5 @@
+service {
+	"AtachiNGIMES"."AtachiNGIMES::CDSAtachiNGIMES.MY_FILE_UPLOAD_TABLE" as "FILE_UPLOAD_TABLE";
+	
+					
+}

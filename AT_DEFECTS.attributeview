@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Dimension:dimension xmlns:Dimension="http://www.sap.com/ndb/BiModelDimension.ecore" schemaVersion="1.2" id="AT_DEFECTS" applyPrivilegeType="ANALYTIC_PRIVILEGE" checkAnalyticPrivileges="true" defaultClient="$$client$$" defaultLanguage="$$language$$" visibility="internal" dimensionType="Standard">
+  <origin/>
+  <descriptions defaultDescription="AT_DEFECTS"/>
+  <metadata changedAt="2015-05-01 19:14:42.845"/>
+  <attributes>
+    <attribute id="EmployeeName" order="1" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="EmployeeName"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.Context" columnName="EmployeeName"/>
+    </attribute>
+    <attribute id="DefectCode" order="2" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="DefectCode"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.DefectLog" columnName="DefectCode"/>
+    </attribute>
+    <attribute id="ContextId" key="true" order="3" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="ContextId"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.Context" columnName="ContextId"/>
+    </attribute>
+    <attribute id="EquipmentName" order="4" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="EquipmentName"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.Context" columnName="EquipmentName"/>
+    </attribute>
+    <attribute id="OperationName" order="5" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="OperationName"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.Context" columnName="OperationName"/>
+    </attribute>
+    <attribute id="ProductionLineName" order="6" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="ProductionLineName"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.Context" columnName="ProductionLineName"/>
+    </attribute>
+  </attributes>
+  <calculatedAttributes/>
+  <privateDataFoundation>
+    <tableProxies>
+      <tableProxy>
+        <table schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.Context"/>
+      </tableProxy>
+      <tableProxy>
+        <table schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.DefectLog"/>
+      </tableProxy>
+    </tableProxies>
+    <joins>
+      <join>
+        <leftTable schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.Context"/>
+        <rightTable schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.DefectLog"/>
+        <leftColumns>
+          <columnName>ContextId</columnName>
+        </leftColumns>
+        <rightColumns>
+          <columnName>DefectContext.ContextId</columnName>
+        </rightColumns>
+        <properties joinOperator="Equal" joinType="referential"/>
+      </join>
+    </joins>
+    <layout>
+      <shapes>
+        <shape modelObjectName="AtachiNGIMES::CDSAtachiNGIMES.Context" modelObjectNameSpace="AtachiNGIMES" modelObjectType="catalog">
+          <upperLeftCorner x="70" y="30"/>
+        </shape>
+        <shape modelObjectName="AtachiNGIMES::CDSAtachiNGIMES.DefectLog" modelObjectNameSpace="AtachiNGIMES" modelObjectType="catalog">
+          <upperLeftCorner x="399" y="30"/>
+        </shape>
+        <shape modelObjectName="DataFoundation" modelObjectNameSpace="DataFoundation" modelObjectType="repository">
+          <upperLeftCorner x="40" y="85"/>
+          <rectangleSize height="0" width="0"/>
+        </shape>
+      </shapes>
+    </layout>
+  </privateDataFoundation>
+  <hierarchies/>
+</Dimension:dimension>

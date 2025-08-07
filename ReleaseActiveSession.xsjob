@@ -1,0 +1,12 @@
+{
+    "description": "Release Active Login Sessions",
+    "action": "AtachiNGIMES:ReleaseLogin.xsjs::changeActiveToInactive",
+    "schedules": [
+       {
+          "description": "Change Active Login To Inactive",
+          "xscron": "* * * * * * */30"
+         
+       }
+    ]
+}
+

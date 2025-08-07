@@ -1,0 +1,5 @@
+service {
+	"AtachiNGIMES::CA_MOLDREPAIRCOUNT" as "MOLDREPAIRCOUNT"
+	keys generate local "ID";
+					
+}

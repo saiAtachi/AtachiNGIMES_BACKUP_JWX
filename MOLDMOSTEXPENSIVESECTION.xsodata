@@ -1,0 +1,5 @@
+service {
+	"AtachiNGIMES::CA_MOLDMOSTEXPENSIVESECTION" as "MOLDMOSTEXPENSIVESECTION"
+	keys generate local "ID";
+					
+}

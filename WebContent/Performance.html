@@ -1,0 +1,46 @@
+
+<html>
+<head>
+<link href="css/Performance.css" rel="stylesheet" type="text/css" />
+<script>
+window.onload=function(){
+//alert("called");
+   /*  var result = "Not found",
+        tmp = [];
+    var items = location.search.substr(1).split("&");
+    for (var index = 0; index < items.length; index++) {
+        tmp = items[index].split("=");
+        if (tmp[0] === "count") result = decodeURIComponent(tmp[1]);
+    }
+    //return result;
+    console.log("result isssssss"+result);
+    $("#myValues").val(result) */
+    
+	var url = location.search
+	console.log(url);
+	var len=url.length-1;
+	var result=url.substr(7, len);
+   var finalres = result.split("=");
+   $('#myValues').val(finalres[1]);
+   
+    $('#myValues').keyup();
+}
+
+function test(){
+alert("value>>>"+$("#myValues").val());
+}
+</script>
+</head>
+<body >
+	<input id="myValues" style="display:none;" />
+
+	<br>
+	<input id="myValues2" style="display:none;"/>
+</body>
+<script src="js/jquery.js"></script>
+<script src="js/Performance.js"></script>
+<script type="text/javascript">
+	$("#myValues").myfunc({divFact:5,eventListenerType:'keyup'});
+	<!--$("#myValues2").myfunc({divFact:30});-->
+</script>
+</html>

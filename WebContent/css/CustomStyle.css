@@ -1,0 +1,958 @@
+
+.tallButton {
+	height: 45px;
+	width: 45px;
+	padding-left: 0px;
+    padding-right: 0px;
+}
+
+.tallButton1 {
+	height: 30px;
+	width: 30px;
+}
+
+
+.verticallayoutholdalignbackground{
+	
+	text-align: center;
+	width: 100%; 
+	background-color : #ffff80;
+	height: 85px;
+	font-weight : 'bold';
+	font-size: 45px;
+}
+.verticallayoutscrapalignbackground{
+	
+	text-align: center;
+	width: 100%; 
+	background-color : #ff0000;
+	height: 85px;
+	font-weight : 'bold';
+	font-size: 45px;
+}
+.verticallayoutWFalignbackground{
+	
+	text-align: center;
+	width: 100%; 
+	background-color : #000000;
+	height: 35px;
+	font-weight : 'bold';
+	font-size: 25px;
+	color:white;
+}
+.verticallayoutWIalignbackground{
+	
+	text-align: center;
+	width: 100%; 
+	background-color : #808080;
+	height: 50px;
+	font-weight : 'bold';
+	font-size: 25px;
+	color:white;
+}
+.verticallayoutWIPalignbackground{
+	
+	text-align: center;
+	width: 100%; 
+	background-color : #c0c0c0;
+	height: 42.5px;
+	font-weight : 'bold';
+	font-size: 25px;
+	color:white;
+}
+.verticallayoutHTPalignbackground{
+	
+	text-align: center;
+	width: 100%; 
+	background-color : #c0c0c0;
+	height: 42.5px;
+	font-weight : 'bold';
+	font-size: 25px;
+	color:black;
+}
+.displayleftrightgreentext{
+	font-weight : 'bold';
+	font-size: 45px; 
+    color:black;
+    text-align: center;
+	width: 450px; 
+	background-color : #00ff00;
+	height: 170px;
+    
+}
+.layoutbackground{
+	
+	background-color : blue;
+	text-align: center;
+	height: 55px;
+    width: 100%; 
+}
+
+.displaytext{
+	font-weight : 'bold';
+	font-size: 45px; 
+    color:white;
+    
+}
+
+.displaygreytext{
+	font-weight : 'bold';
+	font-size: 45px; 
+    color:white;
+    height: 55px;
+    width: 100%;  
+    background-color : grey;
+  	display: flex;
+  	align-items: center;
+}
+
+.displayorangetext{
+	font-weight : 'bold';
+	font-size: 45px; 
+    color:white;
+    height: 55px;
+    background-color : orange;
+    width: 100%;
+    display: flex;
+  	align-items: center;
+    
+}
+
+.displaygreentext{
+	font-weight : 'bold';
+	font-size: 45px; 
+    color:white;
+    height: 55px;
+    background-color : #00ff00;
+    width: 100%;
+    display: flex;
+  	align-items: center;
+}
+
+.displaymatrtext{
+	font-weight : 'bold';
+	font-size: 45px; 
+    color:white;
+    height: 55px;
+    background-color : #800040;
+    width: 100%;
+    display: flex;
+  	align-items: center;
+}
+
+
+
+.displaylabeltext{
+	font-weight : 'bold';
+	font-size: 25px; 
+    color:black;
+    height: 28px;
+    display: flex;
+  	align-items: center;
+}
+
+.buttonAlign{
+    display:flex;		
+    align-items:flex-start;
+}.lablemain-text{
+	font-weight : 'bold';
+	font-size: 35px;
+	color:red;
+}.lable-text1{
+	font-weight : 'bold';
+	font-size: 25px;
+	color:#8080ff;
+}
+.Check-text{
+	font-weight : 'bold';
+	font-size: 15px;
+}.lable-text{
+	font-weight : 'bold';
+	font-size: 25px;
+}
+
+.PurdueTimerlable-text{
+	font-weight : 'bold';
+	font-size: 30px;
+	color:#149617;
+}
+.Purduelable-text{
+	font-weight : 'bold';
+	font-size: 25px;
+	color:#8080ff;
+	/*background-color : blue;*/
+}
+.Purduebuttondisplay-text{
+	font-weight : 'bold';
+	font-size: 35px;
+	color:#000011;
+	/*background-color : blue;*/
+}
+.PurdueTimerlable-text{
+	font-weight : 'bold';
+	font-size: 30px;
+	color:#149617;
+}
+.Purduebutton-text{
+	font-weight : 'bold';
+	font-size: 25px;
+	color:white;
+	background-color: #578b54;
+	
+}
+/* .Newproductcountbutton-text{
+	font-weight : 'bold';
+	border: 4px solid #FF8C00;
+	border-radius: 40px; 
+	font-size: 18px;
+	color:white;
+	background-color: #9932CC;
+	
+} */
+.SP_EDHR_UnitHistoryTable {
+	color: green;
+}.lablemain-text{
+	 font-weight : 'bold';
+	 font-style: oblique; 
+	font-size: 35px;
+	color: red;
+	 text-shadow: 2px 2px 5px yellow;
+}.lablesubred-text{
+	font-weight : 'bold';
+	/*  text-decoration: underline;  */
+	/* font-style: oblique; */
+	text-shadow: 3px 3px 4px yellow;
+	font-size: 18px;
+	color:#8000ff;
+	
+}.lableheadsub-text{
+	 font-weight : 'bold';
+	 text-decoration: underline;
+	 font-style: oblique; 
+	font-size: 25px;
+	color:#ff0000;
+	 /* text-shadow: 2px 2px 5px yellow; */
+}
+.Newproductcountbutton-text {
+ padding: 15px 25px;
+  font-size: 18px;
+  text-align: center;
+  cursor: pointer;
+  outline: none;
+  color: #fff;
+  background-color: #7169fc;
+  border: none;
+  border-radius: 50px;
+  box-shadow: 0 9px #5c5c5c;
+}
+.Newproductcountbutton-text:hover {background-color: #eb9623}
+
+.Newproductcountbutton-text:active {
+   background-color: #90EE90;
+   box-shadow: 0 5px #FFA07A;
+   transform: translateY(4px);
+}
+.button1 {
+  border-radius: 50px;
+  background-color: #ff0606;
+  border: 10px;
+  color: #FFFFFF;
+  text-align: center;
+  font-size: 18px;
+  padding: 20px;
+  width: 200px;
+  transition: all 0.0s;
+  cursor: pointer;
+  margin: 5px;
+  box-shadow: 0 10px #5c5c5c;
+}
+
+.button1:hover  {
+  padding-right: 25px;
+  background-color: #34c120;
+}
+
+.button1:active {
+  background-color: #90EE90;
+  box-shadow: 0 5px #FFA07A;
+  transform: translateY(4px);
+}
+
+
+.button2 {
+  border-radius: 50px;
+  background-color: #4352d8;
+  border: none;
+  color: #FFFFFF;
+  text-align: center;
+  font-size: 18px;
+  padding: 20px;
+  width: 200px;
+  transition: all 0.0s;
+  cursor: pointer;
+  margin: 5px;
+  box-shadow: 0 10px #5c5c5c;
+}
+
+.button2:hover  {
+  padding-right: 25px;
+  background-color: #34c120;
+}
+
+.button2:active {
+  background-color: #90EE90;
+  box-shadow: 0 5px #FFA07A;
+  transform: translateY(4px);
+}
+
+
+
+.button3 {
+  border-radius: 50px;
+  background-color: #FF8C00;
+  border: none;
+  color: #FFFFFF;
+  text-align: center;
+  font-size: 18px;
+  padding: 20px;
+  width: 200px;
+  transition: all 0.0s;
+  cursor: pointer;
+  margin: 5px;
+  box-shadow: 0 10px #5c5c5c;
+}
+
+.button3:hover  {
+  padding-right: 25px;
+  background-color: #34c120;
+}
+
+.button3:active {
+  background-color: #90EE90;
+  box-shadow: 0 5px #FFA07A;
+  transform: translateY(4px);
+}
+
+
+.button4 {
+  border-radius: 50px;
+  background-color: #9932CC;
+  border: none;
+  color: #FFFFFF;
+  text-align: center;
+  font-size: 18px;
+  padding: 20px;
+  width: 200px;
+  transition: all 0.0s;
+  cursor: pointer;
+  margin: 5px;
+  box-shadow: 0 10px #5c5c5c;
+}
+
+.button4:hover  {
+  padding-right: 25px;
+  background-color: #34c120;
+}
+
+.button4:active {
+  background-color: #90EE90;
+  box-shadow: 0 5px #FFA07A;
+  transform: translateY(4px);
+}
+
+.button5 {
+  border-radius: 50px;
+  background-color: #8B0000;
+  border: none;
+  color: #FFFFFF;
+  text-align: center;
+  font-size: 18px;
+  padding: 20px;
+  width: 200px;
+  transition: all 0.0s;
+  cursor: pointer;
+  margin: 5px;
+  box-shadow: 0 10px #5c5c5c;
+}
+
+.button5:hover  {
+  padding-right: 25px;
+  background-color: #34c120;
+}
+
+.button5:active {
+  background-color: #90EE90;
+  box-shadow: 0 5px #FFA07A;
+  transform: translateY(4px);
+}
+.Newelectricity {
+  padding: 15px 25px;
+  font-size: 18px;
+  text-align: center;
+  cursor: pointer;
+  outline: none;
+  color: #fff;
+  background-color: #ff0606;
+  border: none;
+  border-radius: 50px;
+  box-shadow: 0 9px #5c5c5c;
+}
+.Newelectricity:hover {background-color: #34c120}
+
+.Newelectricity:active {
+   background-color: #90EE90;
+   box-shadow: 0 5px #FFA07A;
+   transform: translateY(4px);
+} 
+.NewProduct {
+ padding: 15px 25px;
+  font-size: 18px;
+  text-align: center;
+  cursor: pointer;
+  outline: none;
+  color: #fff;
+  background-color: #4352d8;
+  border: none;
+  border-radius: 50px;
+  box-shadow: 0 9px #5c5c5c;
+}
+
+
+.NewProduct:hover {background-color: #34c120}
+
+.NewProduct:active {
+   background-color: #90EE90;
+   box-shadow: 0 5px #FFA07A;
+   transform: translateY(4px);
+}
+
+.bottlereport {
+  font-size: 10px;
+  cursor: pointer;
+  outline: none;
+  color: #fff;
+  background-color: #4352d8;
+  border: none;
+  border-radius: 5px;
+  box-shadow: 0 7px #9b9b9b;
+}
+.bottlereport:hover {background-color: #34c120}
+
+.bottlereport:active {
+   background-color: #90EE90;
+   box-shadow: 0 5px #FFA07A;
+   transform: translateY(4px);
+}
+
+
+.Newgas {
+ padding: 15px 25px;
+  font-size: 18px;
+  text-align: center;
+  cursor: pointer;
+  outline: none;
+  color: #fff;
+  background-color: #FF8C00;
+  border: none;
+  border-radius: 50px;
+  box-shadow: 0 9px #5c5c5c;
+}
+.Newgas:hover {background-color: #34c120}
+
+.Newgas:active {
+   background-color: #90EE90;
+   box-shadow: 0 5px #FFA07A;
+   transform: translateY(4px);
+}
+.Newair {
+ padding: 15px 25px;
+  font-size: 18px;
+  text-align: center;
+  cursor: pointer;
+  outline: none;
+  color: #fff;
+  background-color: #9932CC;
+  border: none;
+  border-radius: 50px;
+  box-shadow: 0 9px #5c5c5c;
+}
+.Newair:hover {background-color: #34c120}
+
+.Newair:active {
+   background-color: #90EE90;
+   box-shadow: 0 5px #FFA07A;
+   transform: translateY(4px);
+}
+
+.Newoil {
+ padding: 15px 25px;
+  font-size: 18px;
+  text-align: center;
+  cursor: pointer;
+  outline: none;
+  color: #fff;
+  background-color: #8B0000;
+  border: none;
+  border-radius: 50px;
+  box-shadow: 0 9px #5c5c5c;
+}
+.Newoil:hover {background-color: #34c120}
+
+.Newoil:active {
+   background-color: #90EE90;
+   box-shadow: 0 5px #FFA07A;
+   transform: translateY(4px);
+}
+
+
+.butonWhit{
+	border: 0px; 
+	font-weight : 'bold';
+	font-size: 20px;
+	color:white;
+	background-color: #ffffff;
+	
+}
+.lablegassub-text{
+	 font-weight : 'bold';
+	  text-decoration: underline; 
+	 font-style: oblique; 
+	font-size: 25px;
+	color:#FF8C00;
+	 /* text-shadow: 2px 2px 5px yellow; */
+}.lablemainSmall23-text{
+	font-weight : 'bold';
+	font-size: 28px;
+	color: #ff0000;
+	 text-shadow: 1px 1px 7px yellow;
+}
+.PurduebuttonPerformance-text{
+	font-weight : 'bold';
+	font-size: 45px;
+	color:#000000;
+	background-color: #ffff33;
+	
+}
+.PurduebuttonAval-text{
+	font-weight : 'bold';
+	font-size: 45px;
+	color:#000000;
+	background-color: #e6ac00;
+	
+}
+.Purduebutton-text{
+	font-weight : 'bold';
+	font-size: 25px;
+	color:white;
+	background-color: #8080ff;
+	
+}
+.PurdueTimerlable-text{
+	font-weight : 'bold';
+	font-size: 30px;
+	color:#149617;
+}
+.PurduebuttonQual-text{
+	font-weight : 'bold';
+	font-size: 45px;
+	color:#000000;
+	background-color: #80ff80;
+	
+}
+.PurduebuttonOEE-text{
+	font-weight : 'bold';
+	font-size: 45px;
+	color:#000000;
+	background-color: #ff80aa;
+	
+}
+.PurduebuttonClean-text{
+	font-weight : 'bold';
+	font-size: 35px;
+	
+	background-color: #6600ff;
+	
+}
+.blackbutton{
+	font-weight : 'bold';
+	font-size: 35px;
+	color:white;
+	background-color: #696969;
+	
+}
+.yellobutton{
+	font-weight : 'bold';
+	font-size: 35px;
+	color:white;
+	background-color: #FFFF15;
+	
+}
+.greenbutton{
+	font-weight : 'bold';
+	font-size: 35px;
+	color:white;
+	background-color: #7FFF00;
+}
+.meroonbutton{
+	font-weight : 'bold';
+	font-size: 35px;
+	color:white;
+	background-color: #800000;
+	
+}
+.unitLableText {
+    font-weight : 'bold';
+	font-size: 15px;
+	color:	black;
+ }
+.Purduestopbutton-text{
+	font-weight : 'bold';
+	font-size: 25px;
+	color:white;
+	background-color: #ff0000;
+	
+}
+.Purdueresetbutton-text{
+	font-weight : 'bold';
+	font-size: 25px;
+	color:white;
+	background-color: #ff8000;
+	
+}
+
+
+.SP_EDHR_UnitHistoryTable {
+	color: green;
+}.lablemain-text{
+	 font-weight : 'bold';
+	 font-style: oblique; 
+	font-size: 35px;
+	color: blue;
+	 text-shadow: 2px 2px 5px yellow;
+}
+.lablemainSmall-text{
+	 font-weight : 'bold';
+	 font-style: oblique; 
+	font-size: 28px;
+	color: blue;
+	 text-shadow: 2px 2px 5px yellow;
+}
+
+.lableheadsub-text{
+	 font-weight : 'bold';
+	  text-decoration: underline;
+	 font-style: oblique; 
+	font-size: 25px;
+	color:#ff0000;
+	 /* text-shadow: 2px 2px 5px yellow; */
+}
+.lableoilsub-text{
+	 font-weight : 'bold';
+	  text-decoration: underline; 
+	 font-style: oblique; 
+	font-size: 25px;
+	color:#8B0000;
+	 /* text-shadow: 2px 2px 5px yellow; */
+}
+.lablecountsub-text{
+	 font-weight : 'bold';
+	  text-decoration: underline; 
+	 font-style: oblique; 
+	font-size: 25px;
+	color:#7169fc;
+	 /* text-shadow: 2px 2px 5px yellow; */
+}
+.lablegassub-text{
+	 font-weight : 'bold';
+	 text-decoration: underline;
+	 font-style: oblique; 
+	font-size: 25px;
+	color:#52a400;
+	 /* text-shadow: 2px 2px 5px yellow; */
+}.Purduebutton-text{
+	font-weight : 'bold';
+	/* border: 8px solid #ff8000; */
+	font-size: 25px;
+	color:white;
+	background-color: #578b54;
+	
+}
+
+
+
+.lableairsub-text{
+	 font-weight : 'bold';
+	  text-decoration: underline; 
+	 font-style: oblique; 
+	font-size: 25px;
+	color:#9932CC;
+	 /* text-shadow: 2px 2px 5px yellow; */
+}
+
+.lablesub-text{
+	font-weight : 'bold';
+	/*  text-decoration: underline;  */
+	font-style: oblique;
+	text-shadow: 3px 3px 4px yellow;
+	font-size: 18px;
+	color:#8000ff;
+	
+}.lablesubred-text{
+	font-weight : 'bold';
+	/*  text-decoration: underline;  */
+	/* font-style: oblique; */
+	text-shadow: 3px 3px 4px yellow;
+	font-size: 18px;
+	color:#8000ff;
+	
+	
+}.lable1sub-text{
+	font-weight : 'bold';
+	font-style: oblique;
+	 text-decoration: underline;
+	/* background-color:black; */
+	font-size: 20px;
+	color:Red;
+}
+.lablesubsub-text{
+	font-weight : 'bold';
+	/* font-style: oblique; */
+	/* background-color:black; */
+	font-size: 18px;
+	color:Red;
+}
+.lablesubsub1-text{
+	font-weight : 'bold';
+	/* font-style: oblique; */
+	/* background-color:black; */
+	font-size: 16px;
+	color:#800000;
+}
+
+formSubmitbutton{
+	  
+    color: red;
+    border-style: Sold;
+    border-color:#4CAF50;
+   
+}
+
+.myBlueText {
+      color: blue;
+      height: 30px;
+	 width: 30px;
+ }
+ .furnaceForm {
+      color: black;
+      font-weight : 'bold';
+	 font-size: 25px;
+	 background-color : blue;
+ }
+
+.furnaceButton {
+      color: blue;
+      font-weight : 'bold';
+	 font-size: 80px;
+	 background-color : black;
+	 
+ }
+ 
+ .furnace {
+      color: #0000ff; 
+      font-weight : 'bold';
+	 font-size: 40px;
+	 
+ }
+ 
+ .furnaceButtonMax {
+      color: red; 
+      font-weight : 'bold';
+	  font-size: 100px;
+	 background-image:url("../images/RPM1350-2.png");
+	 border-color: #CC0000;
+ 
+ }
+ .lable-text1{
+	font-weight : 'bold';
+	font-size: 25px;
+	color:#8080ff;
+}
+ .button-backImage {
+ 	color: red;
+    font-weight : 'bold';
+	font-size: 100px;
+ 	background-image:url("images/RPM1350-2.png");
+	background:    #3d85c6;
+	background:    -webkit-linear-gradient(#3d85c6, #073763);
+	background:    linear-gradient(#3d85c6, #073763);
+	border-radius: 5px;
+	/*color:         #fff;*/
+	display:       inline-block;
+	width:         360px;
+	height:        200px;
+	/*font:          normal 700 25px/200px "Calibri", sans-serif;*/
+	text-align:    center;
+	text-shadow:   1px 1px 0 #000;
+ }
+ .button-3d {
+  color: #008040;
+  font-size: 80px;
+  /*background-color: red;*/
+  border-color: #ef7b18;
+  border-color: #0000ff;
+  
+ /*
+ 
+ position:relative;
+ font-size: 100px;
+ width: auto;
+ color:red;
+ text-decoration:none;
+ border-radius:5px;
+ border:solid 1px #f39c12;
+background-color: #e67e22
+ background:#e67e22;
+ text-align:center;
+ padding:16px 18px 14px;
+ 
+ -webkit-transition: all 0.1s;
+ -moz-transition: all 0.1s;
+ transition: all 0.1s;
+ 
+ -webkit-box-shadow: 0px 6px 0px #d35400;
+ -moz-box-shadow: 0px 6px 0px #d35400;
+ box-shadow: 0px 6px 0px #d35400;*/
+}
+.lable-text{
+	font-weight : 'bold';
+	font-size: 25px;
+}
+.lablemain-text{
+	font-weight : 'bold';
+	font-size: 35px;
+	color:red;
+}
+.lablemainSmall-text{
+	font-weight : 'bold';
+	font-size: 28px;
+	color:red;
+}
+
+
+.skp-text{
+	font-weight : 'bold';
+	font-size: 35px;
+	color:	#008B8B;
+}
+.skpLL-text{
+	font-weight : 'bold';
+	font-size: 15px;
+	color:	#9932CC;
+}
+.Check-text{
+	font-weight : 'bold';
+	font-size: 15px;
+}
+.skpbuttonValue-text{
+	font-weight : 'bold';
+	/* font-size: 45px;
+	color:#000000; */
+	background-color: #FFEBCD;
+	
+}
+.skpbuttonValue1-text{
+	font-weight : 'bold';
+	/* font-size: 45px;
+	color:#000000; */
+	background-color: #EE82EE;
+	
+}
+.skpbuttonValue2-text{
+	font-weight : 'bold';
+	/* font-size: 45px;
+	color:#000000; */
+	background-color: #F0E68C;
+	
+}
+.skpbuttonValue3-text{
+	font-weight : 'bold';
+	/* font-size: 45px;
+	color:#000000; */
+	background-color: #00FA9A;
+	
+}
+.verticallayoutbackgroundBlue{
+	
+	font-weight : 'bold';
+	font-size: 20px;
+	color:white;
+	background-color: #578b54;
+}
+.blueButton{
+	font-weight : 'bold';
+	font-size: 25px;
+	color:white;
+	background-color: #6600ff;
+	
+}
+.greenbuttonBlackFont{
+	font-weight : 'bold';
+	font-size: 30px;
+	color:black;
+	background-color: #7FFF00;
+}
+.verticallayoutLightYello{
+	
+	text-align: center;
+	width: 100%; 
+	background-color : #ffff80;
+	height: 85px;
+	font-weight : 'bold';
+	font-size: 25px;
+}
+.verticallayoutRed{
+	
+	text-align: center;
+	width: 100%; 
+	background-color : #ff0000;
+	height: 85px;
+	font-weight : 'bold';
+	font-size: 25px;
+}
+.butonWhit{
+	border: 0px; 
+	font-weight : 'bold';
+	font-size: 20px;
+	color:white;
+	background-color: #ffffff;
+	
+}
+.bmrDataOk .sapUiPanelHdr {
+/* border: 2px solid #04B404; */
+/* background-color: #80FF00; */
+background-image:-moz-linear-gradient(center top , #81F781 0px, #088A08 4px, #81F781);
+}
+
+.bmrDataNotOk .sapUiPanelHdr {
+
+/* background-color: #F79F81; */
+background-image:-moz-linear-gradient(center top , #F79F81 0px, #B40404 4px, #F79F81);
+}
+
+.bmrData .sapUiPanelHdr {
+/* background-color: #F79F81; */
+background-image:-moz-linear-gradient(center top , #008080 0px, #2E8B57 4px, #008080);
+}
+
+.devData .sapUiPanelHdr {
+/* background-color: #7F462C; */
+background-image:-moz-linear-gradient(center top , #800517 0px, #E77471 4px, #800517);
+}
+
+
+.dcsData .sapUiPanelHdr {
+/* background-color: #7F462C; */
+background-image:-moz-linear-gradient(center top , #C12869 0px, #FCDFFF 4px, #C12869);
+}
+
+

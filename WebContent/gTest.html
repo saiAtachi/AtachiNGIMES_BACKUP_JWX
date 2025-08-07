@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+	<head>
+		<title>log4javascript example from  manual</title>
+		
+		<script type="text/javascript">
+		
+		var jsondata = {
+				aa : "Hiiii"
+			};
+			var str = JSON.stringify(jsondata);
+
+			var data = new Blob([ str ], {
+				type : 'text/plain'
+			});
+			
+			
+		var fd = new FormData();
+		fd.append('fname', 'Text');
+		fd.append('data', data);
+		$.ajax({
+		    type: 'POST',
+		    url: "/AtachiNGIMES/xsds/designer/FileUploadService.xsjs",
+		    data: fd,
+		    processData: false,
+		    contentType: false
+		}).done(function(data) {
+		       console.log(data);
+		});
+		</script>
+	</head>
+	<body>
+		<h1>log4javascript example from  manual</h1>
+
+
+	</body>
+</html>

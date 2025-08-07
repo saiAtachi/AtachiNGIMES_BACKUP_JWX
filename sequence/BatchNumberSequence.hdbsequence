@@ -1,0 +1,8 @@
+schema= "AtachiNGIMES";
+start_with= 001;
+maxvalue= 999999999;
+nomaxvalue=false;
+minvalue= 001;
+nominvalue=true;
+cycles= true;
+depends_on_table= "CapaProd1::CDSAtachiNGIMES.RuntimeUnitStatus"; 

@@ -1,0 +1,135 @@
+
+.demo {
+  pointer-events: none;
+  position: relative;
+  
+  background-color:white;    
+  overflow:auto;  
+  
+  height: 480px;
+  width:1200px;
+  margin-left:1px;
+  float:left;
+  padding:3px;
+  border: 1px solid #ccc;
+  
+}
+
+ .mainMenuBar
+          {pointer-events: none;
+		  	 text-align:left;
+	 		 padding-left:10px;
+	 		 
+		  }
+		  
+  /* .sideBar 
+  {
+    line-height:50px;
+    background-color:#eeeeee;
+    height:300px;
+    width:100px;
+    float:left;
+   padding:3px;
+   overflow:scroll;
+    width:100px;
+    overflow-y:hidden
+  } */
+  
+   .sideBarReason
+  {pointer-events: none;
+    line-height:30px;
+    line-style:solid;
+    background-color:#eeeeee;
+    margin-top:27px;
+    height:445px;
+    width:150px;
+    float:left;
+    border: 1px solid #ccc;
+    overflow: scroll;
+   
+  
+  }
+  
+/* .select_div_list {
+	overflow:scroll;
+    width:100px;
+    overflow-y:hidden    
+} */
+
+.select {pointer-events: none;
+  list-style-type: square;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #ccc;
+  
+}
+ 
+.option {pointer-events: none;
+  font: 110 10px/1.5 Helvetica, Verdana, sans-serif;
+  border-bottom: 2px solid #ccc;
+}
+ 
+
+
+
+.flowchart-demo .window { border:1px solid #346789;
+box-shadow: 2px 2px 19px #aaa;
+   -o-box-shadow: 2px 2px 19px #aaa;
+   -webkit-box-shadow: 2px 2px 19px #aaa;
+   -moz-box-shadow: 2px 2px 19px #aaa;
+-moz-border-radius:0.5em;
+border-radius:0.5em;
+opacity:0.8;
+filter:alpha(opacity=80);
+
+text-align:center;
+z-index:20; position:absolute;
+background-color:#eeeeef;
+color:black;
+font-family:helvetica;padding:0.5em;
+font-size:0.9em;
+
+}
+
+.flowchart-demo .window:hover {
+	box-shadow: 2px 2px 19px #444;
+   -o-box-shadow: 2px 2px 19px #444;
+   -webkit-box-shadow: 2px 2px 19px #444;
+   -moz-box-shadow: 2px 2px 19px #444;
+    opacity:0.6;
+	filter:alpha(opacity=60);
+}
+
+.flowchart-demo .active {pointer-events: none;
+	border:1px dotted green;
+}
+.flowchart-demo .hover {
+	border:1px dotted red;
+}
+
+#Start { pointer-events: none;top:10em;left:2em;}
+#End { pointer-events: none;top:10em; left:45em;}
+/* #flowchartWindow3 { top:2em;left:25em; }
+#flowchartWindow4 { top:12em; left:25em;}
+#flowchartWindow5 { top:2em;left:45em; }
+#flowchartWindow6 { top:12em; left:45em;} */
+.flowchart-demo ._jsPlumb_connector { pointer-events: none;z-index:4; }
+.flowchart-demo ._jsPlumb_endpoint, .endpointTargetLabel, .endpointSourceLabel{pointer-events: none; z-index:21;cursor:pointer; }
+
+.flowchart-demo .aLabel {pointer-events: none;
+ 	background-color:white; 
+	padding:0.4em; 
+	font:12px sans-serif; 
+	color:#444;
+	z-index:21;
+	border:1px dotted gray;
+	opacity:0.8;
+	filter:alpha(opacity=80);
+	cursor: pointer;
+}
+.flowchart-demo .aLabel._jsPlumb_hover {pointer-events: none;
+	pointer-events: none;
+	background-color:#5C96BC;
+	color:white;	
+	border:1px solid white;
+}

@@ -1,0 +1,5 @@
+service {
+	"AtachiNGIMES::CA_RUNTIMEUNITSTATUS" as "RUNTIMEUNITSTATUS"
+	keys generate local "ID";
+					
+}

@@ -1,0 +1,5 @@
+service {
+	"AtachiNGIMES::CA_WIPHAIDOING" as "WIPHAIDOING"
+	keys generate local "ID"
+	parameters via entity;					
+}

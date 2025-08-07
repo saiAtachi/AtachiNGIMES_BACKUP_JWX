@@ -1,0 +1,5 @@
+service {
+	"AtachiNGIMES::CA_PULSECOUNTERSENSOR" as "PULSECOUNT"
+	keys generate local "ID";
+					
+}

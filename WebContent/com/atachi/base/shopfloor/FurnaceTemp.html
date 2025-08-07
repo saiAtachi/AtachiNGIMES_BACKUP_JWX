@@ -1,0 +1,365 @@
+
+<!DOCTYPE HTML>
+<html>
+<head>
+
+
+<script src="/sap/ui5/1/resources/sap-ui-core.js" id="sap-ui-bootstrap"
+	data-sap-ui-libs="sap.ui.commons,sap.ui.table,sap.viz,sap.ui.ux3,sap.m"
+	data-sap-ui-theme="sap_platinum"
+	data-sap-ui-modules="sap.ui.commons.MessageBox">
+	
+</script>
+
+<link rel="stylesheet" href="CustomStyle.css">
+
+<script>
+
+	//***********************************
+	var schemaPackName = '';
+	var cdsName ='';
+	var packName=window.location.pathname.split("/");
+	schemaPackName = packName[1];
+	cdsName = 'CDS'+schemaPackName+'.';
+	console.log('Screen: FurnaceTemp.html');
+
+	var pdsArrayObject = [];
+	var printTempData = null;
+	var printAllObjectData = null;
+	
+	
+	
+	
+	var NCRLow = new sap.ui.commons.Button(
+	{
+		//text : "Testing",
+		width: "260px",
+	    height: "200px"
+
+	});
+	NCRLow.addStyleClass("furnaceButton");
+	
+	var NCRCurrent = new sap.ui.commons.Button(
+	{
+		width: "350px",
+	    height: "210px",
+	});
+	var NCRMax = new sap.ui.commons.Button(
+	{
+		width: "260px",
+	    height: "200px",
+	});
+	NCRMax.addStyleClass("furnaceButton");
+	layout = new sap.ui.commons.layout.MatrixLayout({
+		width : '1070px',
+
+		widths : ['300px', '380px', '300px']
+	 });
+	
+
+	 var panel = new sap.ui.commons.Panel({
+		width: "1070px",
+		height : "700px"	
+	 });
+	 panel.setTitle(new sap.ui.core.Title({
+		text : "FURNACE TEMPERATURE"
+	 }));
+	 panel.removeAllContent();
+	
+	
+	 var NCRData = new sap.ui.commons.layout.MatrixLayout({
+		 layoutFixed : true,
+		 width : '1070px',
+
+		 widths : ['300px', '380px', '300px']
+	 });
+	 
+	 var NCRData1 = new sap.ui.commons.layout.MatrixLayout({
+		 layoutFixed : true,
+		 width : '1070px',
+
+		 widths : ['300px', '380px', '300px']
+	 });
+	
+	
+	 var lowerlimitLable = null;
+	 var currentvalueLable = null;
+	 var upperlimitLable = null;
+	
+	 var NCRCurrentLable = new sap.ui.commons.Label({
+		  text : "		Current Value",
+		  labelFor : "currentvalueTF",
+		  //required : true
+	 });
+	 NCRCurrentLable.addStyleClass("myBlueText");
+	 var NCRMaxLable = new sap.ui.commons.Label({
+		  text : "		Upper Value",
+		  labelFor : "upperlimitTF",
+		  //required : true
+	 });
+	 NCRMaxLable.addStyleClass("myBlueText");
+	 var NCRMinLable =  new sap.ui.commons.Label({
+		  text : "		Lower Value",
+		  labelFor : "lowerlimitTF",
+	 });
+	 NCRMinLable.addStyleClass("myBlueText");
+	 var lowerlimitTF = null;
+	 var currentvalueTF = null;
+	 var upperlimitTF = null;
+	
+	 
+	 lowerlimitLable = new sap.ui.commons.Label({
+		  text : "Lower Value",
+		  labelFor : "lowerlimitTF",
+	 });
+	 
+	 currentvalueLable = new sap.ui.commons.Label({
+		  text : "Current Value",
+		  labelFor : "currentvalueTF",
+	 });
+	
+	 upperlimitLable = new sap.ui.commons.Label({
+		  text : "Upper Value",
+		  labelFor : "upperlimitTF",
+	 });
+	
+	
+	 lowerlimitTF = new sap.ui.commons.TextArea({
+	       tooltip : 'Please Enter Your Comments Here.',
+	       width : '80px',
+	       cols : 1,
+		   rows : 1,
+     });
+	 lowerlimitTF.addStyleClass("furnaceForm");
+	 currentvalueTF = new sap.ui.commons.TextArea({
+	       tooltip : 'Please Enter Your Comments Here.',
+	       width : '360px',
+	       cols : 1,
+		   rows : 1,
+		   wrapping : sap.ui.core.Wrapping.Off,
+		   valueState : sap.ui.core.ValueState.Success,
+		   height : '180px',
+		   //fontsize: 200,
+		   fontsize: '200%'
+	       
+	       
+     });
+	
+	 upperlimitTF = new sap.ui.commons.TextArea({
+	       tooltip : 'Please Enter Your Comments Here.',
+	       width : '80px',
+	       cols : 1,
+		   rows : 1,
+		   wrapping : sap.ui.core.Wrapping.Off,
+		   valueState : sap.ui.core.ValueState.Success
+     });
+	
+	
+	
+	 // Getting Data --start
+	 /* function sendEmail(){
+			
+			console.log('In send mail')
+			var toAddressList = 'kishore@atachisystems.com';
+			console.log("Email List=" + toAddressList);
+			var subject = "PLC Device Data Not With In Limit.";
+			var body = "AttributeName NodeData value was not within the specified limit from 1550 to 1650. /n Thank You,/n Kishore Ginguru.";
+			 
+		    if (toAddressList != null && toAddressList.length > 0) {
+
+		    	var data={};
+		    	data.toAddressList=toAddressList;
+		    	data.subject=subject;
+		    	data.body=body;
+		    	
+		    	callNGIMES(data);
+		    }
+		} */
+	  function sendEmail(){
+			
+			console.log('In send mail');
+			//var toAddressList = 'kishore@atachisystems.com,Mekala@atachisystems.com,muraly@atachisystems.com';
+			//var toAddressList = 'kishore@atachisystems.com,Mekala@atachisystems.com';
+			// Piramal Email address 
+			var toAddressList = 'kishore@atachisystems.com';
+			
+			toAddressList = toAddressList;
+			console.log("Email List=" + toAddressList);
+			//var subject = "NGIMES Support Acknowledgement For Your Ticket.";
+			//var body = "Problem:- \n problemDescriptionTF:\n" +problemDescriptionTF.getValue()+ "problemDetailsTF: \n."+problemDetailsTF.getValue()+ "problemCommentsTF: \n."+problemCommentsTF.getValue();
+			var subject = "PLC Device Data Not With In Limit - "+schemaPackName;
+			var body = "Dear Sir,";
+			body = body+'%0A'+'%0A'+"AttributeName Furnace Temparature value was not within the specified limit from 1500 to 1600.";
+			body = body+'%0A'+'%0A'+"Thank you";
+			body = body+'%0A'+"NGIMES";
+		    if (toAddressList != null && toAddressList.length > 0) {
+
+		    	var aUrl1 = 'https://servicesb58cb6644.us1.hana.ondemand.com/NGIMES/sendemail?';
+	
+				aUrl1=aUrl1+"flag="+"post";
+				aUrl1=aUrl1+"&body="+body;
+				aUrl1=aUrl1+"&subject="+subject;
+				aUrl1=aUrl1+"&toAddresList="+toAddressList;
+				aUrl1=aUrl1+"&fromAddress="+"ngimes@atachisystems.com"; 
+	            $.ajax({
+	                  url : aUrl1,
+	                  method : 'POST',
+	                   success : function(myTxt) {
+	                        console.log(myTxt);
+	                        var statusObj = {};
+	                        statusObj.sentStatus = "Sent";
+	                        statusObj.sentList = toAddressList;
+	                        statusObj.notSentList = "";
+	                        return statusObj;
+	                  },
+	                  error : function(jqXHR, textStatus, errorThrown) {
+	                        if (jqXHR.responseText == undefined) {
+	                        	console.log('undefined value from server');
+	                        } else {
+	                        	console.log(jqXHR.responseText);
+	                        }
+	                  } 
+	            });
+		    }
+		} 
+	 
+	 function addURLParams(url, paranName, paramValue) {
+			url = url + paranName + '=' + paramValue + '&';
+
+			return url;
+		}
+	 setInterval(function() {
+	 var viewData = {};
+	  viewData.EntityName = "DataCollectionSetAttribute";
+	
+
+	  viewData.Projection = {
+			LowerLimit : true,
+			UpperLimit : true
+	  };
+	  viewData.OrderBy = [ {ColumnName : "AttributeName", Desc : true} ];
+	  viewData.Condition =  [{ColumnName : "AttributeName",Value : 'FurnaceTemparature'}];
+	  
+	  viewData.schemaName 		= schemaPackName;
+      viewData.cdsName 			= cdsName;
+      
+      $.ajax({
+		type : "POST",
+	    url :  "/" + schemaPackName + "/xsds/shopfloor/SelectByQueryService.xsjs",
+		contentType : "application/json",
+		data : JSON.stringify(viewData),
+		dataType : "json",
+
+		beforeSend : function(data) {
+			sap.ui.core.BusyIndicator.show(0);
+		},
+		complete : function(data) {
+			sap.ui.core.BusyIndicator.hide();
+		},
+		success : function(data) {
+			console.log("In success..");
+			if(data.length>0){
+				NCRLow.setText(data[0].LowerLimit);
+				NCRMax.setText(data[0].UpperLimit);
+			}
+			
+			console.log("In success..1: ");
+			 var dataObj = {};
+			 dataObj.EntityName = 'PGDCS1';
+			 dataObj.Cmd = "GET_ALL";
+			 dataObj.schemaName = schemaPackName;
+			 dataObj.cdsName = cdsName;
+			 $.ajax({
+					type : "POST",
+					url : "/"+schemaPackName+"/xsds/shopfloor/GetCurrentTemp.xsjs",
+
+					contentType : "application/json",
+					data : JSON.stringify(dataObj),
+					dataType : "json",
+					beforeSend : function(data) {
+						sap.ui.core.BusyIndicator.show(0);
+					},
+					complete : function(data) {
+						sap.ui.core.BusyIndicator.hide();
+					},
+					success : function(result) {
+						
+						console.log('Test result 3: ',result);
+						NCRData1.rerender();
+						
+						if(result.length>0){
+							
+							if(result[0].Value1 > 1600){
+								//NCRCurrent.removeStyleClass();
+								NCRCurrent.rerender();
+								NCRCurrent.addStyleClass("furnaceButtonMax");
+								NCRCurrent.setText(result[0].Value1);
+								sendEmail();
+							}else{
+								
+								NCRCurrent.rerender();
+								NCRCurrent.removeStyleClass("furnaceButtonMax");
+								NCRCurrent.addStyleClass("furnaceButton");
+								NCRCurrent.setText(result[0].Value1);
+							}
+							
+						}
+				}
+
+			});
+			 console.log("In success..2: "); 
+			 
+		}
+	});
+     
+	 
+	 },10000);
+	 
+	 /*NCRData.createRow("",currentvalueTF,"");
+	 NCRData.createRow(lowerlimitTF,currentvalueLable,upperlimitTF);
+	 NCRData.createRow(lowerlimitLable,"",upperlimitLable);*/
+		
+		
+		//panel.addContent(NCRData);
+		
+		var serverResponseDT = new sap.ui.commons.layout.MatrixLayoutCell();
+		serverResponseDT.setColSpan(3);
+		serverResponseDT.addContent(panel);
+	    
+		NCRData1.createRow("",NCRCurrentLable,"");
+		
+		NCRData1.createRow("",NCRCurrent,"");
+		NCRData1.createRow(NCRMinLable,"",NCRMaxLable);
+		NCRData1.createRow(NCRLow,"",NCRMax);
+		
+		
+		panel.addContent(NCRData1);
+		
+		
+		
+		layout.createRow(serverResponseDT);
+		
+
+	//return layout; 
+	
+
+
+
+	
+	//refreshData();
+	layout.placeAt("content");
+</script>
+
+
+
+
+</head>
+<body class="sapUiBody" role="application" id="content3">
+
+	<div id="content"></div>
+
+</body>
+
+
+
+</html>

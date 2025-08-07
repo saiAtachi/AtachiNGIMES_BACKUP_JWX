@@ -1,0 +1,5 @@
+service {
+	"AtachiNGIMES::CA_ENERGYSENSOR" as "ENERGYCOUNT"
+	keys generate local "ID";
+					
+}

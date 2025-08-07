@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Calculation:scenario xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" schemaVersion="2.3" id="CA_ENERGYSENSOR" applyPrivilegeType="ANALYTIC_PRIVILEGE" checkAnalyticPrivileges="true" defaultClient="$$client$$" defaultLanguage="$$language$$" hierarchiesSQLEnabled="false" translationRelevant="true" visibility="internal" calculationScenarioType="SCRIPT_BASED" dataCategory="DEFAULT" enforceSqlExecution="false" executionSemantic="UNDEFINED" scriptParametersCaseSensitive="true">
+  <origin/>
+  <descriptions defaultDescription="CA_RUNTIMEUNITSTATUS"/>
+  <localVariables/>
+  <variableMappings/>
+  <informationModelLayout relativeWidthScenario="27"/>
+  <dataSources/>
+  <calculationViews>
+    <calculationView xsi:type="Calculation:SqlScriptView" id="Script_View">
+      <descriptions/>
+      <viewAttributes>
+        <viewAttribute datatype="NVARCHAR" id="Date" length="100"/>
+        <viewAttribute datatype="NVARCHAR" id="Temperature" length="100"/>
+        <viewAttribute datatype="DECIMAL" id="SumTemp" length="10" scale="4"/>
+        <viewAttribute datatype="INTEGER" id="IndexValue"/>
+      </viewAttributes>
+      <calculatedViewAttributes/>
+      <definition> /********* Begin Procedure Script ************/ 
+ BEGIN 
+ 	 var_unitStatus = CE_COLUMN_TABLE(&quot;AtachiNGIMES&quot;.&quot;AtachiNGIMES::CDSAtachiNGIMES.ElectricityData&quot;,[&quot;Date&quot;,&quot;Temperature&quot;,&quot;SumTemp&quot;,&quot;IndexValue&quot;]);
+	 --var_proj = CE_PROJECTION(:var_unitStatus,[&quot;Date&quot;,&quot;Temperature&quot;,&quot;sensorname&quot;]);
+	var_out = CE_PROJECTION(:var_unitStatus,[&quot;Date&quot;,&quot;Temperature&quot;,&quot;SumTemp&quot;,&quot;IndexValue&quot;]);
+
+END /********* End Procedure Script ************/</definition>
+    </calculationView>
+  </calculationViews>
+  <logicalModel id="Script_View">
+    <descriptions/>
+    <attributes>
+      <attribute id="Date" order="1">
+        <descriptions/>
+        <keyMapping columnObjectName="Script_View" columnName="Date"/>
+      </attribute>
+      <attribute id="Temperature" order="2">
+        <descriptions/>
+        <keyMapping columnObjectName="Script_View" columnName="Temperature"/>
+      </attribute>
+    </attributes>
+    <calculatedAttributes/>
+    <privateDataFoundation>
+      <tableProxies/>
+      <joins/>
+      <layout>
+        <shapes/>
+      </layout>
+    </privateDataFoundation>
+    <baseMeasures>
+      <measure id="SumTemp" order="3" aggregationType="sum" measureType="simple">
+        <descriptions/>
+        <measureMapping columnObjectName="Script_View" columnName="SumTemp"/>
+      </measure>
+      <measure id="IndexValue" order="4" aggregationType="sum" measureType="simple">
+        <descriptions/>
+        <measureMapping columnObjectName="Script_View" columnName="IndexValue"/>
+      </measure>
+    </baseMeasures>
+    <calculatedMeasures/>
+    <restrictedMeasures/>
+    <localDimensions/>
+  </logicalModel>
+  <layout>
+    <shapes>
+      <shape modelObjectName="Output" modelObjectNameSpace="MeasureGroup">
+        <upperLeftCorner x="40" y="85"/>
+      </shape>
+    </shapes>
+  </layout>
+</Calculation:scenario>

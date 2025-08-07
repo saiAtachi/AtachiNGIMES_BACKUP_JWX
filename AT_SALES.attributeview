@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Dimension:dimension xmlns:Dimension="http://www.sap.com/ndb/BiModelDimension.ecore" schemaVersion="1.2" id="AT_SALES" applyPrivilegeType="ANALYTIC_PRIVILEGE" checkAnalyticPrivileges="true" defaultClient="$$client$$" defaultLanguage="$$language$$" visibility="internal" dimensionType="Standard">
+  <origin/>
+  <descriptions defaultDescription="AT_SALES"/>
+  <metadata changedAt="2016-03-21 15:54:00.958"/>
+  <attributes>
+    <attribute id="BomName" key="true" order="1" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="BomName"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.Bom" columnName="BomName"/>
+    </attribute>
+    <attribute id="BomRevision" order="2" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="BomRevision"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.Bom" columnName="BomRevision"/>
+    </attribute>
+    <attribute id="Source" order="3" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="Source"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.Bom" columnName="Source"/>
+    </attribute>
+    <attribute id="BatchQuantity" order="4" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="BatchQuantity"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.Bom" columnName="BatchQuantity"/>
+    </attribute>
+    <attribute id="BomKey_BomName" order="5" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="BomKey_BomName"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.BomEditor" columnName="BomKey.BomName"/>
+    </attribute>
+    <attribute id="BomKey_BomRevision" order="6" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="BomKey_BomRevision"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.BomEditor" columnName="BomKey.BomRevision"/>
+    </attribute>
+    <attribute id="PlannedQty" order="7" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="PlannedQty"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.BomEditor" columnName="PlannedQty"/>
+    </attribute>
+    <attribute id="Level" order="8" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="Level"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.BomEditor" columnName="Level"/>
+    </attribute>
+  </attributes>
+  <calculatedAttributes/>
+  <privateDataFoundation>
+    <tableProxies>
+      <tableProxy>
+        <table schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.Bom"/>
+      </tableProxy>
+      <tableProxy>
+        <table schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.BomEditor"/>
+      </tableProxy>
+    </tableProxies>
+    <joins>
+      <join>
+        <leftTable schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.Bom"/>
+        <rightTable schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.BomEditor"/>
+        <leftColumns>
+          <columnName>BomName</columnName>
+          <columnName>BomRevision</columnName>
+        </leftColumns>
+        <rightColumns>
+          <columnName>BomKey.BomName</columnName>
+          <columnName>BomKey.BomRevision</columnName>
+        </rightColumns>
+        <properties joinOperator="Equal" joinType="referential"/>
+      </join>
+    </joins>
+    <layout>
+      <shapes>
+        <shape modelObjectName="AtachiNGIMES::CDSAtachiNGIMES.Bom" modelObjectNameSpace="AtachiNGIMES" modelObjectType="catalog">
+          <upperLeftCorner x="70" y="30"/>
+        </shape>
+        <shape modelObjectName="AtachiNGIMES::CDSAtachiNGIMES.BomEditor" modelObjectNameSpace="AtachiNGIMES" modelObjectType="catalog">
+          <upperLeftCorner x="477" y="30"/>
+        </shape>
+        <shape modelObjectName="DataFoundation" modelObjectNameSpace="DataFoundation" modelObjectType="repository">
+          <upperLeftCorner x="40" y="85"/>
+          <rectangleSize/>
+        </shape>
+      </shapes>
+    </layout>
+  </privateDataFoundation>
+  <hierarchies/>
+</Dimension:dimension>

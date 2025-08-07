@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Calculation:scenario xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" schemaVersion="2.3" id="CA_AVERAGEHOLDTIME" applyPrivilegeType="ANALYTIC_PRIVILEGE" checkAnalyticPrivileges="true" defaultClient="$$client$$" defaultLanguage="$$language$$" visibility="internal" calculationScenarioType="SCRIPT_BASED" dataCategory="DEFAULT" enforceSqlExecution="false" executionSemantic="UNDEFINED" scriptParametersCaseSensitive="true">
+  <origin/>
+  <descriptions defaultDescription="CA_AVERAGEHOLDTIME"/>
+  <localVariables>
+    <variable id="TIMEX" parameter="true">
+      <descriptions defaultDescription="TIMEX"/>
+      <variableProperties datatype="INTEGER" mandatory="true">
+        <valueDomain type="empty"/>
+        <selection multiLine="false" type="SingleValue"/>
+      </variableProperties>
+    </variable>
+  </localVariables>
+  <variableMappings/>
+  <dataSources/>
+  <calculationViews>
+    <calculationView xsi:type="Calculation:SqlScriptView" id="Script_View">
+      <viewAttributes>
+        <viewAttribute datatype="INTEGER" id="UnitCount"/>
+        <viewAttribute datatype="INTEGER" id="NonProductive"/>
+        <viewAttribute datatype="VARCHAR" id="ProductionLineName" length="50"/>
+        <viewAttribute datatype="DECIMAL" id="AVGHoldTime"/>
+        <viewAttribute datatype="DECIMAL" id="AVGHoldData"/>
+      </viewAttributes>
+      <calculatedViewAttributes/>
+      <localVariable>#TIMEX</localVariable>
+      <definition> 
+ /********* Begin Procedure Script ************/ 
+ BEGIN 
+ 	 var_averageData = CE_JOIN_VIEW(&quot;_SYS_BIC&quot;.&quot;AtachiNGIMES/AT_AVERAGEHOLDTIME&quot;,[&quot;ContextId&quot;,&quot;ProductionLineName&quot;,&quot;ReleaseTime&quot;,&quot;HoldTime&quot;,&quot;NonProductiveTime&quot;]);
+ 	 var_proj = CE_PROJECTION(:var_averageData,[&quot;ContextId&quot;,&quot;ProductionLineName&quot;,&quot;ReleaseTime&quot;,&quot;HoldTime&quot;,&quot;NonProductiveTime&quot;],'&quot;ReleaseTime&quot; !='''''); 	
+	 var_out_TMP = CE_AGGREGATION(:var_proj, [COUNT(&quot;ContextId&quot;) AS &quot;UnitCount&quot;,SUM(&quot;NonProductiveTime&quot;) AS &quot;NonProductive&quot;],[&quot;ProductionLineName&quot;]);
+ 	 var_proj3 = CE_PROJECTION(:var_out_TMP, [&quot;UnitCount&quot;, &quot;NonProductive&quot;, &quot;ProductionLineName&quot;, CE_CALC('&quot;NonProductive&quot; / &quot;UnitCount&quot;' , FLOAT(1)) AS &quot;AVGHoldTime&quot;]);
+ 	 VAR_OUT = CE_PROJECTION(:var_proj3, [&quot;UnitCount&quot;, &quot;NonProductive&quot;, &quot;ProductionLineName&quot;, &quot;AVGHoldTime&quot;,CE_CALC('&quot;AVGHoldTime&quot; / $$TIMEX$$' , FLOAT(1)) AS &quot;AVGHoldData&quot;]);
+
+END /********* End Procedure Script ************/</definition>
+    </calculationView>
+  </calculationViews>
+  <logicalModel id="Script_View">
+    <attributes>
+      <attribute id="UnitCount" order="1">
+        <descriptions defaultDescription="UnitCount"/>
+        <keyMapping columnObjectName="Script_View" columnName="UnitCount"/>
+      </attribute>
+      <attribute id="NonProductive" order="2">
+        <descriptions defaultDescription="NonProductive"/>
+        <keyMapping columnObjectName="Script_View" columnName="NonProductive"/>
+      </attribute>
+      <attribute id="ProductionLineName" order="3">
+        <descriptions defaultDescription="ProductionLineName"/>
+        <keyMapping columnObjectName="Script_View" columnName="ProductionLineName"/>
+      </attribute>
+      <attribute id="AVGHoldTime" order="4">
+        <descriptions defaultDescription="AVGHoldTime"/>
+        <keyMapping columnObjectName="Script_View" columnName="AVGHoldTime"/>
+      </attribute>
+      <attribute id="AVGHoldData" order="5">
+        <descriptions defaultDescription="AVGHoldData"/>
+        <keyMapping columnObjectName="Script_View" columnName="AVGHoldData"/>
+      </attribute>
+    </attributes>
+    <calculatedAttributes/>
+    <privateDataFoundation>
+      <tableProxies/>
+      <joins/>
+      <layout>
+        <shapes/>
+      </layout>
+    </privateDataFoundation>
+    <baseMeasures/>
+    <calculatedMeasures/>
+    <restrictedMeasures/>
+    <localDimensions/>
+  </logicalModel>
+  <layout>
+    <shapes>
+      <shape modelObjectName="Output" modelObjectNameSpace="MeasureGroup">
+        <upperLeftCorner x="40" y="85"/>
+      </shape>
+    </shapes>
+  </layout>
+</Calculation:scenario>

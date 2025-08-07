@@ -1,0 +1,6 @@
+service {
+	"AtachiNGIMES::CA_AVERAGEHOLDTIME" as "AVGHOLDTIME"
+	keys generate local "ID"
+	parameters via entity;
+					
+}

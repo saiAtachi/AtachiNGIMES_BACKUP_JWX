@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Calculation:scenario xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" schemaVersion="2.3" id="CA_MOLDMOSTEXPENSIVESECTION" applyPrivilegeType="ANALYTIC_PRIVILEGE" checkAnalyticPrivileges="true" defaultClient="$$client$$" defaultLanguage="$$language$$" hierarchiesSQLEnabled="false" translationRelevant="true" visibility="internal" calculationScenarioType="SCRIPT_BASED" dataCategory="DEFAULT" enforceSqlExecution="false" executionSemantic="UNDEFINED" scriptParametersCaseSensitive="true">
+  <origin/>
+  <descriptions defaultDescription="CA_RUNTIMEUNITSTATUS"/>
+  <localVariables/>
+  <variableMappings/>
+  <informationModelLayout relativeWidthScenario="27"/>
+  <dataSources/>
+  <calculationViews>
+    <calculationView xsi:type="Calculation:SqlScriptView" id="Script_View">
+      <descriptions/>
+      <viewAttributes>
+        <viewAttribute datatype="NVARCHAR" id="MoldCount" length="100"/>
+        <viewAttribute datatype="NVARCHAR" id="FurnesName" length="100"/>
+        <viewAttribute datatype="NVARCHAR" id="MachineName" length="100"/>
+        <viewAttribute datatype="NVARCHAR" id="SectionName" length="100"/>
+      </viewAttributes>
+      <calculatedViewAttributes/>
+      <definition> /********* Begin Procedure Script ************/ 
+ BEGIN 
+ 	 var_unitStatus = CE_COLUMN_TABLE(&quot;AtachiNGIMES&quot;.&quot;AtachiNGIMES::CDSAtachiNGIMES.MoldHistory&quot;,[&quot;FurnesName&quot;,&quot;MachineName&quot;,&quot;SectionName&quot;,&quot;MoldStatus&quot;]);
+	 var_proj = CE_PROJECTION(:var_unitStatus,[&quot;FurnesName&quot;,&quot;MachineName&quot;,&quot;SectionName&quot;,&quot;MoldStatus&quot;],'&quot;MoldStatus&quot;=''UnAssign''');
+	var_out = CE_AGGREGATION(:var_proj, [COUNT(&quot;SectionName&quot;) AS &quot;MoldCount&quot;],[&quot;FurnesName&quot;,&quot;MachineName&quot;,&quot;SectionName&quot;]);
+END /********* End Procedure Script ************/
+</definition>
+    </calculationView>
+  </calculationViews>
+  <logicalModel id="Script_View">
+    <descriptions/>
+    <attributes>
+      <attribute id="MoldCount" hidden="false" order="1">
+        <descriptions/>
+        <keyMapping columnObjectName="Script_View" columnName="MoldCount"/>
+      </attribute>
+      <attribute id="FurnesName" hidden="false" order="2">
+        <descriptions/>
+        <keyMapping columnObjectName="Script_View" columnName="FurnesName"/>
+      </attribute>
+      <attribute id="MachineName" order="3">
+        <descriptions/>
+        <keyMapping columnObjectName="Script_View" columnName="MachineName"/>
+      </attribute>
+      <attribute id="SectionName" order="4">
+        <descriptions/>
+        <keyMapping columnObjectName="Script_View" columnName="SectionName"/>
+      </attribute>
+    </attributes>
+    <calculatedAttributes/>
+    <privateDataFoundation>
+      <tableProxies/>
+      <joins/>
+      <layout>
+        <shapes/>
+      </layout>
+    </privateDataFoundation>
+    <baseMeasures/>
+    <calculatedMeasures/>
+    <restrictedMeasures/>
+    <localDimensions/>
+  </logicalModel>
+  <layout>
+    <shapes>
+      <shape modelObjectName="Output" modelObjectNameSpace="MeasureGroup">
+        <upperLeftCorner x="40" y="85"/>
+      </shape>
+    </shapes>
+  </layout>
+</Calculation:scenario>

@@ -1,0 +1,386 @@
+
+<!DOCTYPE HTML>
+<html>
+<head>
+
+
+<script src="/sap/ui5/1/resources/sap-ui-core.js" id="sap-ui-bootstrap"
+	data-sap-ui-libs="sap.ui.commons,sap.viz"
+	data-sap-ui-theme="sap_platinum"
+	data-sap-ui-modules="sap.ui.commons.MessageBox">
+	
+</script>
+
+
+
+<script>
+var schemaPackName = '';
+var cdsName = '';
+var packName = window.location.pathname.split("/");
+schemaPackName = packName[1];
+cdsName = 'CDS' + schemaPackName + '.';
+var protocol = '';
+var parts = (document.URL.substring()).split("://");
+if (parts.length == 2) {
+	protocol = parts[0] + "://";
+	rest = parts[1].split("/");
+} else {
+	protocol = "";
+	rest = parts[0].split("/");
+}
+
+xsOdataService = protocol + rest[0] + "/" + schemaPackName;
+
+
+
+ut = {};
+ut.du = {
+	cd : {},
+	vizContainer : null,
+};
+ut.du.createAnalysisObjectsForDataPicker = function(e) {
+	var d = e;
+	ut.du.cd.dataset = d;
+	ut.du.cd.category = {};
+	var b = d[0];
+	var c = b.length;
+	var j = [];
+	for (var f = 0; f < c; f++) {
+		var g = b[f].type;
+		var a = b[f].name;
+		var h = new sap.viz.ui5.controls.common.feeds.AnalysisObject({
+			uid : a + "_id",
+			name : a,
+			type : g
+		});
+		j.push(h);
+		ut.du.cd.category[a] = f
+	}
+	return j
+};
+ut.du.onFeedsChange = function(b, d) {
+	ut.du.resetFeeding(b);
+	var c = new sap.viz.ui5.data.FlattenedDataset({
+		dimensions : ut.du.cd.dimensions,
+		measures : ut.du.cd.measures,
+		data : {
+			path : "/rawData"
+		}
+	});
+	d.vizUpdate({
+		data : c,
+		feeds : b
+	});
+	var a = new sap.ui.model.json.JSONModel();
+	a.setData({
+		rawData : ut.du.rebuildDataset(),
+	});
+	d.setModel(a)
+};
+ut.du.resetFeeding = function(f) {
+	var e = f.length;
+	var h = 0;
+	var b = 0;
+	ut.du.cleanDataset();
+	for (var d = 0; d < e; d++) {
+		var l = f[d];
+		var g = l.getType();
+		var k = l.getValues();
+		var a = k.length;
+		if (g == "Dimension" && a) {
+			h++
+		} else {
+			if (g == "Measure" && a) {
+				b++
+			}
+		}
+		for (var c = 0; c < a; c++) {
+			if (g == "Measure") {
+				ut.du.addMeasure(k[c].getName(), b)
+			} else {
+				if (g == "Dimension") {
+					if (k[c].getName() == "" && k[c].getType() == "mnd") {
+						h--;
+						continue
+					} else {
+						ut.du.addDimension(k[c].getName(), h)
+					}
+				}
+			}
+		}
+	}
+};
+ut.du.cleanDataset = function() {
+	ut.du.cd.dimensions = [];
+	ut.du.cd.dn = [];
+	ut.du.cd.measures = [];
+	ut.du.cd.measureNames = []
+};
+ut.du.addMeasure = function(c, b) {
+	var a = {
+		group : b,
+		name : c,
+		value : "{" + c + "}"
+	};
+	ut.du.cd.measures.push(a);
+	ut.du.cd.measureNames.push(c)
+};
+ut.du.addDimension = function(a, b) {
+	var c = {
+		axis : b,
+		name : a,
+		value : "{" + a + "}"
+	};
+	ut.du.cd.dimensions.push(c);
+	ut.du.cd.dn.push(a)
+};
+ut.du.rebuildDataset = function() {
+	var g = [];
+	var f = ut.du.cd.dataset;
+	var e = ut.du.cd.category;
+	for (var a = 1; a < f.length; a++) {
+		var c = {};
+		var d = f[a];
+		for (var b = 0; b < ut.du.cd.measureNames.length; b++) {
+			c[ut.du.cd.measureNames[b]] = d[e[ut.du.cd.measureNames[b]]]
+		}
+		for (var b = 0; b < ut.du.cd.dn.length; b++) {
+			c[ut.du.cd.dn[b]] = d[e[ut.du.cd.dn[b]]]
+		}
+		g.push(c)
+	}
+	if (ut.du.cd.dn.length == 0) {
+		g = [ ut.du.aggregateMeasures(g) ]
+	}
+	return g
+};
+var oModel = new sap.ui.model.json.JSONModel();
+
+// A Dataset defines how the model data is mapped to the
+// chart
+var oDataset = new sap.viz.ui5.data.FlattenedDataset({
+
+dimensions :  [ {
+
+	axis : 1,
+	name : 'Date',
+	value : "{Date}",
+},
+	 {
+
+		axis : 1,
+		name : 'Humidity(%)',
+		value : "{Humidity}",
+	}
+
+
+
+
+],measures : [
+
+	/* {
+		name : 'Date',
+		value : '{Date}'
+	}, */
+	{
+		name : 'Temperature & Humidity',
+		value : '{Temperature}'
+	}],
+
+
+	data : {
+
+		path : "/businessDataRuntimeUnitStatus"
+	}
+});
+
+// create a VizContainer
+var oVizContainer = new sap.viz.ui5.VizContainer({
+	'uiConfig' : {
+		'layout' : 'horizontal',
+		'enableMorphing' : true
+	},
+	'width' : '100%',
+	'height' : '100%',
+	
+});
+
+// oVizContainer.
+// attach the model to the chart and display it
+oVizContainer.setVizData(oDataset)
+oVizContainer.setModel(oModel);
+
+// set feeds
+var aobjStatus = new sap.viz.ui5.controls.common.feeds.AnalysisObject(
+		{
+			uid : "Date_id",
+			name : "DataCollected Date & Time",
+			type : "Measure"
+		}), aobjUnitCount = new sap.viz.ui5.controls.common.feeds.AnalysisObject(
+		{
+			uid : "Date_id",
+			name : "Humidity(%)",
+			type : "Dimension"
+		});
+var feedPrimaryValues = new sap.viz.ui5.controls.common.feeds.FeedItem(
+		{
+			uid : "primaryValues",
+			type : "Measure",
+			values : [ aobjUnitCount ]
+		}), feedAxisLabels = new sap.viz.ui5.controls.common.feeds.FeedItem(
+		{
+			uid : "axisLabels",
+			type : "Dimension",
+			values : [ aobjStatus ]
+		});
+oVizContainer.addFeed(feedPrimaryValues);
+oVizContainer.addFeed(feedAxisLabels);
+
+oVizContainer.addAnalysisObjectsForPicker(aobjStatus);
+oVizContainer
+		.addAnalysisObjectsForPicker(aobjUnitCount);
+
+oVizContainer
+		.addAnalysisObjectsForPicker(new sap.viz.ui5.controls.common.feeds.AnalysisObject(
+				{
+					uid : "Date_id",
+					name : "Date",
+					type : "Dimension"
+				}));
+oVizContainer
+		.addAnalysisObjectsForPicker(new sap.viz.ui5.controls.common.feeds.AnalysisObject(
+				{
+					uid : "Date_id",
+					name : "Date",
+					type : "Dimension"
+				}));
+
+var loadDataSet = function(dataset) {
+	
+	var anaObjs = ut.du.createAnalysisObjectsForDataPicker(dataset);
+	oVizContainer.destroyAnalysisObjectsForPicker();
+	for (var i = 0; i < anaObjs.length; i++) {
+		oVizContainer.addAnalysisObjectsForPicker(anaObjs[i]);
+		//console.log("an",anaObjs[i])
+	}
+};
+
+function refreshData()
+	{
+
+$
+		.ajax({
+			type : "GET",
+			url : xsOdataService
+					+ "/SENSOR.xsodata/SENSOR?$format=json",
+
+			dataType : "json",
+
+		
+			success : function(data){
+				
+				var returnValue = data.d.results;
+				//alert(data.d.results);
+				console.log("data is"+returnValue.Time);
+				console.log("data is"+returnValue.chartdata);
+				
+				oModel
+						.setData({
+							businessDataRuntimeUnitStatus : returnValue
+						});
+				var dataArray = [ [
+						
+						{
+							"name" : "Date",
+							"type" : "Dimension"
+						},
+						{
+							"name" : "Humidity",
+							"type" : "Measure"
+						},
+						{
+							"name" : "Temperature",
+							"type" : "Measure"
+						} ] ];
+				dataArray.sort();
+				for (var index = 0; index < data.d.results.length; index++) {
+					dataArray[dataArray.length] = [
+							
+							data.d.results[index].Date,
+							data.d.results[index].Humidity,
+							data.d.results[index].Temperature,
+							
+							];
+					
+					/* var str = data.d.results[index].Date;
+					var res = str.substring(0, 17); 
+					console.log("date111111111"+res);
+					 */
+					
+					
+					
+					
+					/* console.log('Time'+data.d.results[index].Time);
+					console.log('TimeSplit'+data.d.results[index].Chartdate);
+					console.log('HUMIDITY'+data.d.results[index].chartdata);
+					console.log('HUMIDITY'+data.d.results[index].SerialNumber); */
+					
+
+				}
+				console.log("Array111111",data);
+				console.log("Array",dataArray);
+				loadDataSet(dataArray);
+				
+				
+			}
+
+		});
+}
+//sap.ui.core.BusyIndicator.hide();
+
+// attach event listener for feedschange
+oVizContainer.attachEvent('feedsChanged', function(e) {
+	jQuery('#horizontal_sample').height(
+			oVizContainer.$().height() + 'px').width(
+			oVizContainer.$().width() + 'px');
+	ut.du.onFeedsChange(e.mParameters.feeds,
+			oVizContainer);
+});
+
+
+
+
+
+//**************************
+var oLayoutAHT = new sap.ui.commons.layout.MatrixLayout({
+		columns : 2,
+		height : "100%",
+		width : "100%",
+		widths : [ "20%", "80%" ]
+
+	});
+
+	//oLayoutAHT.createRow(oLabelTime, oComboBoxOps);
+
+	var oCell = new sap.ui.commons.layout.MatrixLayoutCell();
+	oCell.setColSpan(2);
+	oCell.addContent(oVizContainer)
+	oLayoutAHT.createRow(oCell);
+	refreshData();
+
+
+oLayoutAHT.placeAt("Sensor");
+</script>
+
+
+
+
+</head>
+<body class="sapUiBody" role="application" id="content3">
+	
+	<div id="Sensor"></div>
+	
+</body>
+
+
+</html>

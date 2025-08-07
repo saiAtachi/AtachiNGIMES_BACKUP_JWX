@@ -1,0 +1,328 @@
+
+<!DOCTYPE HTML>
+<html>
+<head>
+
+
+<script src="/sap/ui5/1/resources/sap-ui-core.js" id="sap-ui-bootstrap"
+	data-sap-ui-libs="sap.ui.commons,sap.viz"
+	data-sap-ui-theme="sap_platinum"
+	data-sap-ui-modules="sap.ui.commons.MessageBox">
+	
+</script>
+
+
+
+<script>
+
+var protocol = '';
+var parts = (document.URL.substring()).split("://");
+if (parts.length == 2) {
+	protocol = parts[0] + "://";
+	rest = parts[1].split("/");
+} else {
+	protocol = "";
+	rest = parts[0].split("/");
+}
+
+xsOdataService = protocol + rest[0] + "/AtachiNGIMES";
+
+
+
+ut = {};
+ut.du = {
+	cd : {},
+	vizContainer : null,
+};
+ut.du.createAnalysisObjectsForDataPicker = function(e) {
+	var d = e;
+	ut.du.cd.dataset = d;
+	ut.du.cd.category = {};
+	var b = d[0];
+	var c = b.length;
+	var j = [];
+	for (var f = 0; f < c; f++) {
+		var g = b[f].type;
+		var a = b[f].name;
+		var h = new sap.viz.ui5.controls.common.feeds.AnalysisObject({
+			uid : a + "_id",
+			name : a,
+			type : g
+		});
+		j.push(h);
+		ut.du.cd.category[a] = f
+	}
+	return j
+};
+ut.du.onFeedsChange = function(b, d) {
+	ut.du.resetFeeding(b);
+	var c = new sap.viz.ui5.data.FlattenedDataset({
+		dimensions : ut.du.cd.dimensions,
+		measures : ut.du.cd.measures,
+		data : {
+			path : "/rawData"
+		}
+	});
+	d.vizUpdate({
+		data : c,
+		feeds : b
+	});
+	var a = new sap.ui.model.json.JSONModel();
+	a.setData({
+		rawData : ut.du.rebuildDataset(),
+	});
+	d.setModel(a)
+};
+ut.du.resetFeeding = function(f) {
+	var e = f.length;
+	var h = 0;
+	var b = 0;
+	ut.du.cleanDataset();
+	for (var d = 0; d < e; d++) {
+		var l = f[d];
+		var g = l.getType();
+		var k = l.getValues();
+		var a = k.length;
+		if (g == "Dimension" && a) {
+			h++
+		} else {
+			if (g == "Measure" && a) {
+				b++
+			}
+		}
+		for (var c = 0; c < a; c++) {
+			if (g == "Measure") {
+				ut.du.addMeasure(k[c].getName(), b)
+			} else {
+				if (g == "Dimension") {
+					if (k[c].getName() == "" && k[c].getType() == "mnd") {
+						h--;
+						continue
+					} else {
+						ut.du.addDimension(k[c].getName(), h)
+					}
+				}
+			}
+		}
+	}
+};
+ut.du.cleanDataset = function() {
+	ut.du.cd.dimensions = [];
+	ut.du.cd.dn = [];
+	ut.du.cd.measures = [];
+	ut.du.cd.measureNames = []
+};
+ut.du.addMeasure = function(c, b) {
+	var a = {
+		group : b,
+		name : c,
+		value : "{" + c + "}"
+	};
+	ut.du.cd.measures.push(a);
+	ut.du.cd.measureNames.push(c)
+};
+ut.du.addDimension = function(a, b) {
+	var c = {
+		axis : b,
+		name : a,
+		value : "{" + a + "}"
+	};
+	ut.du.cd.dimensions.push(c);
+	ut.du.cd.dn.push(a)
+};
+ut.du.rebuildDataset = function() {
+	var g = [];
+	var f = ut.du.cd.dataset;
+	var e = ut.du.cd.category;
+	for (var a = 1; a < f.length; a++) {
+		var c = {};
+		var d = f[a];
+		for (var b = 0; b < ut.du.cd.measureNames.length; b++) {
+			c[ut.du.cd.measureNames[b]] = d[e[ut.du.cd.measureNames[b]]]
+		}
+		for (var b = 0; b < ut.du.cd.dn.length; b++) {
+			c[ut.du.cd.dn[b]] = d[e[ut.du.cd.dn[b]]]
+		}
+		g.push(c)
+	}
+	if (ut.du.cd.dn.length == 0) {
+		g = [ ut.du.aggregateMeasures(g) ]
+	}
+	return g
+};
+var oModelData = new sap.ui.model.json.JSONModel(); 
+
+//A Dataset defines how the model data is mapped to the chart 
+var oFlatDataSet = new sap.viz.ui5.data.FlattenedDataset({
+  
+  dimensions : [ 
+  {
+    axis : 1, // must be one for the x-axis, 2 for y-axis
+    name : 'ProductionLineName', 
+    value : "{ProductionLineName}"
+  } ,{
+      axis : 1, // must be one for the x-axis, 2 for y-axis
+      name : 'DefectCode', 
+      value : "{DefectCode}"
+      
+    }
+  ],
+
+  // it can show multiple measures, each results in a new set of bars in a new color 
+  measures : [ 
+// measure 1
+{
+	name : 'Defects', // 'name' is used as label in the Legend 
+    value : '{Defects}' // 'value' defines the binding for the displayed value   
+},
+
+
+],
+
+// 'data' is used to bind the whole data collection that is to be displayed in the chart 
+data : {
+  path : "/objectRows"
+}
+
+});
+// create a VizContainer
+var oVizContainer = new sap.viz.ui5.VizContainer({
+	'uiConfig' : {
+		'layout' : 'horizontal',
+		'enableMorphing' : true
+	},
+	'width' : '100%',
+	'height' : '100%'
+});
+
+// oVizContainer.
+// attach the model to the chart and display it
+oVizContainer.setVizData(oFlatDataSet)
+oVizContainer.setModel(oModelData);
+
+// set feeds
+var aoDimension1 = new sap.viz.ui5.controls.common.feeds.AnalysisObject(
+		{
+			uid : "ProductionLineName_id",
+			name : "ProductionLineName",
+			type : "Dimension"
+		}),aoDimension2 = new sap.viz.ui5.controls.common.feeds.AnalysisObject(
+				{
+					uid : "DefectCode_id",
+					name : "DefectCode",
+					type : "Dimension"
+				}), aoMeasure1 = new sap.viz.ui5.controls.common.feeds.AnalysisObject(
+		{
+			uid : "Defects_id",
+			name : "Defects",
+			type : "Measure"
+		});
+var feedPrimaryValues = new sap.viz.ui5.controls.common.feeds.FeedItem(
+		{
+			uid : "primaryValues",
+			type : "Measure",
+			values : [ aoMeasure1 ]
+		}), feedAxisLabels = new sap.viz.ui5.controls.common.feeds.FeedItem(
+		{
+			uid : "axisLabels",
+			type : "Dimension",
+			values : [ aoDimension1,aoDimension2 ]
+		});
+oVizContainer.addFeed(feedPrimaryValues);
+oVizContainer.addFeed(feedAxisLabels);
+
+oVizContainer.addAnalysisObjectsForPicker(aoDimension1);
+oVizContainer
+		.addAnalysisObjectsForPicker(aoMeasure1);
+oVizContainer
+.addAnalysisObjectsForPicker(aoDimension2);
+/* oVizContainer
+		.addAnalysisObjectsForPicker(new sap.viz.ui5.controls.common.feeds.AnalysisObject(
+				{
+					uid : "UnitCount_id",
+					name : "UnitCount",
+					type : "Dimension"
+				}));*/
+/* oVizContainer
+		.addAnalysisObjectsForPicker(new sap.viz.ui5.controls.common.feeds.AnalysisObject(
+				{
+					uid : "Defects_id",
+					name : "admin",
+					type : "Measure"
+				})); 
+ */
+var loadDataSet = function(dataset) {
+	var anaObjs = ut.du
+			.createAnalysisObjectsForDataPicker(dataset);
+	oVizContainer.destroyAnalysisObjectsForPicker();
+	for (var i = 0; i < anaObjs.length; i++) {
+		oVizContainer
+				.addAnalysisObjectsForPicker(anaObjs[i]);
+	}
+};
+
+
+$
+		.ajax({
+			type : "GET",
+			url : xsOdataService
+					+ "/DEFECT_DISTRIBUTION_PER_PRODUCTIONLINE.xsodata/DEFECT_DISTRIBUTION_PER_PRODUCTIONLINE?$format=json",
+
+			dataType : "json",
+
+		
+			success : function(data) {
+				var returnValue = data.d.results;
+				oModelData.setData({objectRows:returnValue});
+				var dataArray = [ [
+						{
+							"name" : "ProductionLineName",
+							"type" : "Dimension"
+						},
+						{
+							"name" : "Defects",
+							"type" : "Measure"
+						},{
+							"name" : "DefectCode",
+							"type" : "Dimension"
+						}] ];
+				for (var index = 0; index < data.d.results.length; index++) {
+					dataArray[dataArray.length] = [
+							data.d.results[index].ProductionLineName,
+							data.d.results[index].Defects,data.d.results[index].DefectCode
+						];
+
+				}
+				loadDataSet(dataArray);
+				
+			}
+
+		});
+
+//sap.ui.core.BusyIndicator.hide();
+
+// attach event listener for feedschange
+oVizContainer.attachEvent('feedsChanged', function(e) {
+	jQuery('#horizontal_sample').height(
+			oVizContainer.$().height() + 'px').width(
+			oVizContainer.$().width() + 'px');
+	ut.du.onFeedsChange(e.mParameters.feeds,
+			oVizContainer);
+});
+
+oVizContainer.placeAt("content");
+</script>
+
+
+
+
+</head>
+<body class="sapUiBody" role="application" id="content3">
+	
+	<div id="content"></div>
+	
+</body>
+
+
+
+</html>

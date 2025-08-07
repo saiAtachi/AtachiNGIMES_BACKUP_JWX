@@ -1,0 +1,2889 @@
+namespace AtachiNGIMES;
+
+@Schema : 'AtachiNGIMES'
+context CDSAtachiNGIMES
+
+{
+
+type BooleanString:String(5);
+type LargeString:String(5000);
+
+/*type ImportTypeEnum : String(100)  enum {REPLACED='REPLACED';SKIPPED='SKIPPED';DUPLICATE_COPY='DUPLICATE_COPY';
+INSERTED_NEW='INSERTED_NEW';PENDING_DECISION='PENDING_DECISION';};*/
+
+@Catalog.tableType : #COLUMN 
+entity LoginSessionDetails {
+		key element SessionId   : Integer;  
+		element  UserId         : String(15);
+		element  CreationTime   : UTCTimestamp;  
+		element  LastLoginTime  : UTCTimestamp; 
+		element  LastLogoutTime : UTCTimestamp;
+		//element  TransactionOwner: Association to ApplicationUser; 		
+	};	
+@Catalog.tableType : #COLUMN 
+entity ApplicationUser {
+		key element UserId: String (32);
+		element FirstName: String (100) ;
+		element LastName: String (100);
+		element EmailId: String (100);
+		element Password: String (25) ;
+		element LoginStatus:String(15); 
+		element LiveFlag:BooleanString;
+		element ModificationAllowed:BooleanString;
+		element DeletionAllowed:BooleanString;
+		element ModelTransactions : Association to ModelTransaction;
+		element AttributeSetColumn:  Association To AttributeSet;
+};
+
+
+
+@Catalog.tableType : #COLUMN 
+entity ModelTransaction {		
+		key element TransactionId: Integer;
+		element TransactionName: String(64) ; 
+		element MethodName: String(64);  
+		element TransactionTime: UTCTimestamp; 
+		element InputParameters :String(4500);
+		element ChangeDescription :String(4500);
+		element ChangedBy :String(15);
+		element EntityName :String(50);//which is ApplicationUser,Parts,Bom etc
+		element EntityKey :String(500);//which is admin,user1,part1,part2,bom1 etc
+};
+	
+	
+@Catalog.tableType : #COLUMN 
+entity Abbreviation  {
+            key element AbbreviationName: String(100);
+            element AbbreviationDescription: String(500); 
+            element ModificationAllowed: BooleanString;
+		    element DeletionAllowed: BooleanString;
+            element AttributeSetColumn:  Association To AttributeSet;
+            element ModelTransactions : Association to ModelTransaction;
+};
+	
+
+@Catalog.tableType : #COLUMN 
+entity AttributeSet
+{
+	 key element EntityName :String(50);//which is ApplicationUser,Parts,Bom etc
+				key element EntityKey :String(50);//which is admin,user1,part1,part2,bom1 etc
+                element String_1: String(500);
+                element String_2: String(500);
+                element String_3: String(500);                
+                element Integer_1: Integer;
+                element Integer_2: Integer;
+                element Integer_3: Integer;
+                element Float_1: Decimal(10, 3); // Or equivalent data type
+                element Float_2: Decimal(10, 3);
+                element Float_3: Decimal(10, 3);                
+                element Boolean_1:BooleanString;
+                element Boolean_2:BooleanString;
+                element Boolean_3:BooleanString;
+                element Binary_1: String(500);
+                element Binary_2: String(500);
+                element Binary_3: String(500);
+};
+
+
+@Catalog.tableType : #COLUMN 
+entity Context{	
+	key element ContextId :Integer;
+	element EmployeeName : String(100);
+	element ProductionLineName : String(100);
+	element FactoryName : String(100);
+	element EquipmentName : String(100);
+	element OperationName : String(100);
+	element ComputerName  : String(100);
+	element IPAddress  : String(100);
+	element ContextStartTime : UTCTimestamp;
+	element ContextEndTime :UTCTimestamp;
+	element WorkFlowName : String(100);
+	element WorkCenterName:String(100);
+	element Shift         :String(100);
+};
+
+
+@Catalog.tableType : #COLUMN 
+	entity Configuration  {
+		
+            key element ConfigurationName: String(100);
+            element ConfigurationDescription: String(500); 
+            element ConfigurationStatus:  BooleanString; 
+            element EnforceCertification: BooleanString;
+            element ESignature: BooleanString;
+             element PrefixObject:  Association To Prefix;
+              element IndustryObject:  Association To Industry;
+             element NCR: BooleanString;
+             element AllowManufacturedToStock: BooleanString; 
+             element ManufacturedToStockOrder :String(100);
+             element SerializationAllowed: BooleanString; 
+             element SerializationLotQuantity: Integer; 
+            element TimeZone: String(100);
+
+            element AttributeSetColumn:  Association To AttributeSet;
+            element ModelTransactions : Association to ModelTransaction;
+	};
+	
+	@Catalog.tableType : #COLUMN 
+	entity AttributeMap  {
+		
+			key element MapId: Integer;
+            element UserAttribute: String(64); // Not NULL
+            element ApplicationAttribute: String(64) not null; // Not NULL;  
+            element ObjectType: String(64);
+            element LowerLimit: Decimal(10, 3);
+            element UpperLimit: Decimal(10, 3);
+            element DefaultValue: String(64); // This will be converted runtime to the appropriate primitive type for any calculations.
+            element ColumnEditType : BooleanString;
+            element AttributeSetColumn:  Association To AttributeSet;
+	};
+	@Catalog.tableType : #COLUMN 
+	entity Table  {
+		
+            key element TableName: String(64); 
+            element TableType: String(64);
+            element TableDescription: String(64);
+            element Purge: BooleanString;
+            element BackwordCompatability :String(64);
+            
+	};
+	@Catalog.tableType : #COLUMN 
+	entity TableColumns  {
+		
+            key element ColumnName: String(64); 
+           
+            element Viewable: BooleanString;
+            element ColumnDescription: String(64);
+            key element TableLink: Association to Table; 
+            
+           	
+	};
+	@Catalog.tableType : #COLUMN 
+	entity Bom  {
+		
+            key element BomName        : String(64);
+            key element BomRevision    : Integer; 
+            element Source             : String(64); 
+            element BatchQuantity      : Decimal(10, 3); 
+            element UOM                : String(64); 
+            element BatchSize          : Integer; 
+            element BatchSizeUOM       : String(64); 
+            element ModificationAllowed: BooleanString;
+		    element DeletionAllowed    : BooleanString;
+		    element Locked             : BooleanString;
+		    element AttributeSetColumn : Association To AttributeSet;
+            element ModelTransactions  : Association to ModelTransaction;
+	};
+	@Catalog.tableType : #COLUMN 
+	entity BomItem  {		
+            key element BomItemName    : String(100);
+            element PlannedQty         : Decimal(10, 3);
+            element Level              : Integer;
+            element Sequence           : Integer;
+            element ModificationAllowed: BooleanString;
+		    element DeletionAllowed    : BooleanString;
+		    element WeightByWeight     : Decimal(10, 3);
+		    element Classification     : String(100);
+		    element OverAge            : Decimal(10, 3);
+            element BomKey             : Association to Bom;
+            element PartKey            : Association to Part;
+            element AlternatePartKey   : Association to Part;
+            element WorkflowKey        : Association to  Workflow;
+            element WorkflowStepKey    : Association to  WorkflowStep;
+            element RequestedKey       : Integer;
+            element DeletionInitiated  : String(200);
+            element AttributeSetColumn : Association To AttributeSet;
+            element ModelTransactions  : Association to ModelTransaction;
+	};
+	
+	
+	
+	@Catalog.tableType : #COLUMN 
+	entity Pbom  {
+		
+            key element PbomName        : String(32);
+            key element PbomRevision    : Integer; 
+            element Source             : String(64); 
+            element BatchQuantity      : Decimal(10, 3); 
+            element UOM                : String(64); 
+            element BatchSize          : Integer; 
+            element BatchSizeUOM       : String(64); 
+            element ModificationAllowed: BooleanString;
+		    element DeletionAllowed    : BooleanString;
+		    element Locked             : BooleanString;
+		    element AttributeSetColumn : Association To AttributeSet;
+            element ModelTransactions  : Association to ModelTransaction;
+	};
+	
+	
+	@Catalog.tableType : #COLUMN 
+	entity PbomItem  {		
+            key element PbomItemName    : String(32);
+            element PlannedQty         : Decimal(10, 3);
+            element Level              : Integer;
+            element Sequence           : Integer;
+            element ModificationAllowed: BooleanString;
+		    element DeletionAllowed    : BooleanString;
+            element PbomKey             : Association to Pbom;
+            element PartKey            : Association to PackingMaterial;
+            element SecondaryPartKey   : Association to SecondaryPackingMaterial;
+            //element AlternatePartKey   : Association to PackingMaterial;
+            element WorkflowKey        : Association to  Workflow;
+            element WorkflowStepKey    : Association to  WorkflowStep;
+            element DeletionInitiated  : String(200);
+            element AttributeSetColumn : Association To AttributeSet;
+            element ModelTransactions  : Association to ModelTransaction;
+	};
+	
+
+	
+	@Catalog.tableType : #COLUMN 
+	entity BomEditor 
+	{
+	        key element BomEditorKey       : Integer;		
+            element BomItemName        : String(100);
+            element PlannedQty         : Decimal(10, 3);
+            element Level              : Integer;
+            element Sequence           : Integer;
+            element ModificationAllowed: BooleanString;
+		    element DeletionAllowed    : BooleanString;
+		    element WeightByWeight     : Decimal(10,3);
+		    element Classification     : String(100);
+		    element OverAge            : Decimal(10, 3);
+            element BomKey             : Association to Bom;
+            element PartKey            : Association to Part;
+            element Status             : String(100);
+            element Action_Requested   : String(100);
+            element RequestedTime      : UTCTimestamp;
+            element RequestedBy        : String(100);
+            element Comments           : String(500);
+            element ActionCompleted    : BooleanString;
+            element ActionUser         : String(100);
+            element ActionCompletedTime: UTCTimestamp;
+            element ChangeQuantity     : Decimal(10, 3);
+    };
+	
+	
+	
+	@Catalog.tableType : #COLUMN 
+	entity Bmr  
+	
+	{		
+            key element BmrName: String(100);
+            element WorkFlowName : String(100);
+            element AttributeSetColumn:  Association To AttributeSet;
+            element ModelTransactions : Association to ModelTransaction;
+	};
+	
+	
+	@Catalog.tableType : #COLUMN 
+	entity BmrItem  
+	
+	{		
+            key element BmrItemName: String(100);
+            element BmrName : Association To Bmr;
+            element OperationName :String(100);
+            element WorkInstructionName1 :String(100);
+            element WorkInstructionName2 :String(100);
+            element EquipmentName1 :String(100);
+            element EquipmentName2 :String(100);
+            element DCSName1 :String(100);
+            element DCSName2 :String(100);
+            element LCC1 :String(100);
+            element LCC2 :String(100);
+            element LCC3 :String(100);
+            element YCR1 :String(100);
+            element YCR2 :String(100);
+            element YCR3 :String(100);
+            element PDS1 :String(100);
+            element PDS2 :String(100);
+            element PDS3 :String(100);
+            element FileName  : LargeString;  
+		 	element FileData  : LargeBinary;
+		 	element FileType  : String(100);
+		 	element FileType1 : String(100);
+		 	element FileName1 : LargeString;  
+		 	element FileData1 : LargeBinary;
+		 	element DeletionAllowed: BooleanString;
+            element AttributeSetColumn:  Association To AttributeSet;
+            element ModelTransactions : Association to ModelTransaction;
+	};
+	
+	@Catalog.tableType : #COLUMN 
+	entity BmrEditor  	
+	{		
+            key element BmrEditorKey : Integer;
+            element BmrItemName: String(100);
+            element BmrName : Association To Bmr;
+            element OperationName :String(100);
+            element WorkInstructionName1 :String(100);
+            element WorkInstructionName2 :String(100);
+            element EquipmentName1 :String(100);
+            element EquipmentName2 :String(100);
+            element DCSName1 :String(100);
+            element DCSName2 :String(100);
+            element LCC1 :String(100);
+            element LCC2 :String(100);
+            element LCC3 :String(100);
+            element YCR1 :String(100);
+            element YCR2 :String(100);
+            element YCR3 :String(100);
+            element PDS1 :String(100);
+            element PDS2 :String(100);
+            element PDS3 :String(100);
+            element FileName  : LargeString;  
+		 	element FileData  : LargeBinary;
+		 	element FileType  : String(100);
+		 	element FileType1 : String(100);
+		 	element FileName1 : LargeString;  
+		 	element FileData1 : LargeBinary;
+		 	element DeletionAllowed: BooleanString;
+	        element Status             : String(100);
+            element Action_Requested   : String(100);
+            element RequestedTime      : UTCTimestamp;
+            element RequestedBy        : String(100);
+            element Comments           : String(500);
+            element ActionCompleted    : BooleanString;
+            element ActionUser         : String(100);
+            element ActionCompletedTime: UTCTimestamp;
+      };
+      
+	@Catalog.tableType : #COLUMN 
+	entity Certification  {
+		
+            key element CertificationName: String(100);
+            element CertificationDescription: String(500); 
+            element ModificationAllowed: BooleanString;
+		    element DeletionAllowed: BooleanString;
+            element AttributeSetColumn:  Association To AttributeSet;
+            element ModelTransactions : Association to ModelTransaction;
+	};
+	
+	
+	@Catalog.tableType : #COLUMN 
+	entity Formula  {
+		
+            key element FormulaName: String(100);
+            element FormulaDescription: String(500); 
+            element Formula: LargeString; 
+            element ModificationAllowed: BooleanString;
+		    element DeletionAllowed: BooleanString;
+            element AttributeSetColumn:  Association To AttributeSet;
+            element ModelTransactions : Association to ModelTransaction;
+	};
+	@Catalog.tableType : #COLUMN 
+	entity CheckList  {
+		   
+            key element CheckListName: String(100);
+            element CheckListDataCollection: String(100); 
+            element CheckListDescription: String(500);
+            element CheckListType: String(100); 
+            element ModificationAllowed: BooleanString;
+		    element DeletionAllowed: BooleanString;
+            element AttributeSetColumn:  Association To AttributeSet;
+            element ModelTransactions : Association to ModelTransaction;
+	};
+	@Catalog.tableType : #COLUMN 
+	entity CheckListItems  {
+			 key element CheckListName: String(100);
+             key element CheckListItemName: String(150);
+             
+           
+         
+	};
+	
+	@Catalog.tableType : #COLUMN 
+	 entity CheckListData {
+               		key element	CheckListItemName : String(100);
+               		key element CheckListName: String(100);
+               		key element UnitKey: Integer;
+               		element ContextObj : Association To Context;
+               		element	CheckListItemValue : BooleanString;
+               };
+               
+     @Catalog.tableType : #COLUMN 
+     entity Customer  {
+		
+            key element CustomerName: String(100);
+            key element AddressType: LargeString;
+            element AddressLine1: String(100);
+            element AddressLine2: String(100);
+            element City: String(100);
+            element State: String(100); 
+            element ZIP: String(16);
+            element Country: String(100);
+            element EmailId: String(100);
+            element PhoneNumber: String(16);
+            element ModificationAllowed: BooleanString;
+		    element DeletionAllowed: BooleanString;
+            element AttributeSetColumn:  Association To AttributeSet;
+            element ModelTransactions : Association to ModelTransaction;
+	};
+	
+	@Catalog.tableType : #COLUMN 
+     entity Supplier  {
+		
+            key element SupplierName: String(100);
+            key element AddressType: LargeString;
+            element AddressLine1: String(100);
+            element AddressLine2: String(100);
+            element City: String(100);
+            element State: String(100); 
+            element ZIP: String(16);
+            element Country: String(100);
+            element EmailId: String(100);
+            element PhoneNumber: String(16);
+            element ModificationAllowed: BooleanString;
+		    element DeletionAllowed: BooleanString;
+            element AttributeSetColumn:  Association To AttributeSet;
+            element ModelTransactions : Association to ModelTransaction;
+	};
+	
+	@Catalog.tableType : #COLUMN 
+     entity Manufacturer  {
+		
+            key element ManufacturerName: String(100);
+            key element AddressType: LargeString;
+            element AddressLine1: String(100);
+            element AddressLine2: String(100);
+            element City: String(100);
+            element State: String(100); 
+            element ZIP: String(16);
+            element Country: String(100);
+            element EmailId: String(100);
+            element PhoneNumber: String(16);
+            element ModificationAllowed: BooleanString;
+		    element DeletionAllowed: BooleanString;
+            element AttributeSetColumn:  Association To AttributeSet;
+            element ModelTransactions : Association to ModelTransaction;
+	};
+	
+	@Catalog.tableType : #COLUMN 
+     entity Transporter  {
+		
+            key element TransporterName: String(100);
+            key element AddressType: LargeString;
+            element AddressLine1: String(100);
+            element AddressLine2: String(100);
+            element City: String(100);
+            element State: String(100); 
+            element ZIP: String(16);
+            element Country: String(100);
+            element EmailId: String(100);
+            element PhoneNumber: String(16);
+            element ModificationAllowed: BooleanString;
+		    element DeletionAllowed: BooleanString;
+            element AttributeSetColumn:  Association To AttributeSet;
+            element ModelTransactions : Association to ModelTransaction;
+	};
+	
+	@Catalog.tableType : #COLUMN 
+	entity DataCollectionSet  {
+		
+            key element DcsName: String(100);
+            element DcsDescription: String(500); 
+            element DcsType: String(100);
+            element ModificationAllowed: BooleanString;
+		    element DeletionAllowed: BooleanString;
+     		element AttributeSetColumn:  Association To AttributeSet;
+            element ModelTransactions : Association to ModelTransaction;
+           
+	};
+	@Catalog.tableType : #COLUMN 
+	entity DataCollectionSetAttribute  {
+		
+			//key element DcsKey: Integer default 100000;
+			key element DcsName: String(100);	
+            key  element AttributeName: String(100);
+            element AttributeType: String(100); 
+            element Length: Integer;
+            element Precision: Integer;
+            element LowerLimit :Decimal(10, 3);
+            element UpperLimit :Decimal(10, 3);
+            element DefaultValue:String(100);
+        
+	};
+	
+	
+	
+	@Catalog.tableType : #COLUMN 
+	entity ProcessDataSet  {
+		
+            key element PdsName: String(32);
+            element PdsDescription: String(500); 
+            element PdsType: String(100);
+            element ModificationAllowed: BooleanString;
+		    element DeletionAllowed: BooleanString;
+     		element AttributeSetColumn:  Association To AttributeSet;
+            element ModelTransactions : Association to ModelTransaction;
+           
+	};
+	@Catalog.tableType : #COLUMN 
+	entity ProcessDataSetAttribute  {		
+			key element PdsName: String(100);	
+            key  element AttributeName: LargeString;
+            element AttributeType: String(100);             
+            element IsHeaderText : BooleanString;
+            element Length: Integer;
+            element Precision: Integer;
+            element LowerLimit :Decimal(10, 3);
+            element UpperLimit :Decimal(10, 3);
+            element DefaultValue:String(100);
+            key element PDSSet :String(100);
+            element ProcessStep:String(100);
+        
+	};
+	
+
+	
+	
+	  @Catalog.tableType : #COLUMN 
+	  entity ProcessDataSetBMR  {		
+			key element BatchNumber: String(100);	
+            key element ProcessStep  : String(100);
+            key element SetName     : String(100);
+            key element PdsName       : String(200);
+            element CreatedBy     : String(100);
+            element CreatedTimeStamp : UTCTimestamp;
+            element CheckedBy     : String(100);
+            element FinishTimeStamp : UTCTimestamp; 
+            element StartTimeStamp : UTCTimestamp;          
+            element ObsoleteData : Integer;	 
+            element ObsoletedTimeStamp : UTCTimestamp;   
+          	element PDSObjectID: Integer;	   
+	};
+	
+	 @Catalog.tableType : #COLUMN 
+	  entity ProcessSetMapping  {
+	  		key element MapId:Integer;		 
+            element Key  : String(1000);           
+            element Value  : LargeString;
+			element PDSObjectID: Integer;	
+            
+	};
+	
+	
+	
+	 @Catalog.tableType : #COLUMN 
+	  entity LCCBMR  {		
+			key element BatchNumber   : String(100);	
+            key element ProcessStep   : String(100);
+            key element LccName       : String(100); 
+            element CreatedBy         : String(100);
+            element CreatedTimeStamp  : UTCTimestamp;
+            element CheckedBy         : String(100);
+            element FinishTimeStamp   : UTCTimestamp; 
+            element StartTimeStamp   : UTCTimestamp;          
+            element ObsoleteData : Integer;	 
+            element ObsoletedTimeStamp : UTCTimestamp;   
+          	element PDSObjectID: Integer;	   
+	};
+	
+	 @Catalog.tableType : #COLUMN 
+	 entity LCCMapping  
+	 {
+	  		key element MapId:Integer;	
+            element LccName       : String(100);
+            element Parameter  : String(1000);
+            element Observations  : LargeString;
+            element Remarks  : LargeString;
+            element Capacity  : String(100);
+            element Area  : String(1000);
+            element EquipmentID  : String(100);
+			element PDSObjectID: Integer;	            
+	 };
+		
+    @Catalog.tableType : #COLUMN 
+	entity LineClearanceCheck  {
+		
+            key element LccName: String(100);
+            element LccDescription: String(500); 
+            element LccType: String(100);
+            element ModificationAllowed: BooleanString;
+		    element DeletionAllowed: BooleanString;
+     		element AttributeSetColumn:  Association To AttributeSet;
+            element ModelTransactions : Association to ModelTransaction;           
+	};
+	@Catalog.tableType : #COLUMN 
+	entity LineClearanceCheckAttribute  {		
+			key element LccName: String(100);	
+            key  element AttributeName: LargeString;
+            element AttributeType: String(100);             
+            element IsHeaderText : BooleanString;
+            element Length: Integer;
+            element Precision: Integer;
+            element LowerLimit :Decimal(10, 3);
+            element UpperLimit :Decimal(10, 3);
+            element DefaultValue:String(100);
+            key element LCCSet :String(100);
+            element ProcessStep:String(100);        
+	};
+	
+	
+	
+		
+			
+	 @Catalog.tableType : #COLUMN 
+	  entity YCRBMR  {	
+             key element ProcessStep  	: String(32); 
+            key element SetName  		: String(32);  
+            key element YcrName       	: String(32); 
+            key element UnitNumber      : String(32);
+            element BatchNumber   	    : Association To Unit;    
+            element CreatedBy     		: String(32);
+            element CreatedTimeStamp 	: UTCTimestamp;
+            element CheckedBy     		: String(32);
+            element FinishTimeStamp 	: UTCTimestamp; 
+            element StartTimeStamp 		: UTCTimestamp;        
+            element ObsoleteData 		: Integer;	 
+            element ObsoletedTimeStamp  : UTCTimestamp;  
+          	element PDSObjectID			: Integer;	
+          	key element Shift     		: String(32);
+            element Equipment 			: String(100);   	 	   
+	};
+	
+	 @Catalog.tableType : #COLUMN 
+	  entity YCRMapping  {
+	  	  	key element MapId:Integer;	
+	  		//element YcrName : String(100);	 
+            element Key  : String(1000);
+            element Value  : LargeString;
+		    element PDSObjectID: Integer;
+			//element PDSID : Association[*] to YCRBMR {PDSObjectID};
+			//element parent   : Association[1] to YCRBMR on parent.PDSObjectID = PDSObjectID;
+				};
+				
+	
+    @Catalog.tableType : #COLUMN 
+	entity YCR{		
+            key element YcrName: String(32);
+            element YcrDescription: String(500); 
+            element YcrType: String(100);
+            element ModificationAllowed: BooleanString;
+		    element DeletionAllowed: BooleanString;
+     		element AttributeSetColumn:  Association To AttributeSet;
+            element ModelTransactions : Association to ModelTransaction;           
+	};
+	
+	@Catalog.tableType : #COLUMN 
+	entity YCRAttribute  {		
+			key element YcrName: String(100);	
+            key  element AttributeName: LargeString;
+            element AttributeType: String(100);             
+            element IsCalculatedValue : BooleanString;
+            element Formula: LargeString;
+            element Length: Integer;
+            element Precision: Integer;
+            element LowerLimit :Decimal(10, 3);
+            element UpperLimit :Decimal(10, 3);
+            element DefaultValue:String(100);
+            key element YCRSet :String(100);
+            element ProcessStep:String(100);        
+	};
+	
+	
+	@Catalog.tableType : #COLUMN 
+	entity Email  {
+		
+            key element EmailName: String(50);
+            element FirstName: String(100); 
+            element LastName: String(100); 
+            element EmailDescription: String(500);   
+            element ModificationAllowed: BooleanString;
+		    element DeletionAllowed: BooleanString;       
+            element AttributeSetColumn:  Association To AttributeSet;
+            element ModelTransactions : Association to ModelTransaction;
+	};
+	@Catalog.tableType : #COLUMN 
+	entity Equipment  {
+		
+            key element EquipmentName: String(100);
+            element EquipmentId: String(50);
+            element Category: Association To EquipmentCategory;
+            element MachineSpeed :Integer; 
+            element EquipmentDescription: String(500); 
+            element Size: String(50);
+            element ModificationAllowed: BooleanString;
+		    element DeletionAllowed: BooleanString;
+            element AttributeSetColumn:  Association To AttributeSet;
+            element ModelTransactions : Association to ModelTransaction;
+	};
+	
+	@Catalog.tableType : #COLUMN 
+	entity EquipmentCategory  {
+		
+            key element EquipmentCategoryName: String(64);
+            element EquipmentCategoryDescription: String(500); 
+            element ModificationAllowed: BooleanString;
+		    element DeletionAllowed: BooleanString;
+            element AttributeSetColumn:  Association To AttributeSet;
+            element ModelTransactions : Association to ModelTransaction;
+	};
+	
+	@Catalog.tableType : #COLUMN 
+	entity Label  {
+		
+            key element LabelName: String(100);
+            element LabelDescription: String(500); 
+            element ModificationAllowed: BooleanString;
+		    element DeletionAllowed: BooleanString;
+            element AttributeSetColumn:  Association To AttributeSet;
+            element ModelTransactions : Association to ModelTransaction;
+	};
+	
+	@Catalog.tableType : #COLUMN 
+	entity Industry  {
+		
+            key element IndustryName: String(100);
+            element IndustryDescription: String(500); 
+            element ModificationAllowed: BooleanString;
+		    element DeletionAllowed: BooleanString;
+            element AttributeSetColumn:  Association To AttributeSet;
+            element ModelTransactions : Association to ModelTransaction;
+	};
+	
+	
+	@Catalog.tableType : #COLUMN 
+	entity Prefix  {
+		
+            key element PrefixName: String(100);
+            element PrefixDescription: String(500); 
+            element PrefixTag: String(100);
+            element ModificationAllowed: BooleanString;
+		    element DeletionAllowed: BooleanString;
+            element AttributeSetColumn:  Association To AttributeSet;
+            element ModelTransactions : Association to ModelTransaction;
+	};
+	
+	@Catalog.tableType : #COLUMN 
+	entity ExportHeader {
+		key element ExportJobId: Integer ;
+		element UserId: String (50);
+		element ExportJobStatus: String(64);
+		element ExportStartTime: String (50);
+		element ExportCompleteTime: String (50);
+		element TotalRecordsExported: Integer;
+		element ExportFile : LargeBinary;
+		
+	};
+	
+	@Catalog.tableType : #COLUMN 
+	entity ExportDetails {
+		key element DetailId: Integer ;
+		element RecordId: String (50) ;
+		element RecordType: String (100);
+		element ExportHeaderRef:  Association To ExportHeader; 
+		
+	};
+	@Catalog.tableType : #COLUMN 
+	entity Factory  {
+		
+            key element FactoryName: String(100);
+            element FactoryDescription: String(500); 
+            element ModificationAllowed: BooleanString;
+		    element DeletionAllowed: BooleanString;
+            element AttributeSetColumn:  Association To AttributeSet;
+            element ModelTransactions : Association to ModelTransaction;
+	};
+	@Catalog.tableType : #COLUMN 
+	entity GroupMembers  {
+		
+            key element MemberName: String(100); 
+            key element MemberType: String(50);
+            key element GroupName: String(100);
+            element ModelTransactions : Association to ModelTransaction;
+	};
+	@Catalog.tableType : #COLUMN 
+	entity Groups  {
+		
+            key element GroupName: String(100);
+            element GroupDescription: String(500); 
+            element ModificationAllowed: BooleanString;
+		    element DeletionAllowed: BooleanString;
+            element AttributeSetColumn:  Association To AttributeSet;
+            element ModelTransactions : Association to ModelTransaction;
+	};
+	
+	@Catalog.tableType : #COLUMN 
+	entity ImportHeader {
+		key element ImportJobId: Integer default 00000000 ;
+		element UserId: String (15);
+		element ImportJobStatus: String(64);
+		element ImportStartTime: String (50);
+		element ImportCompleteTime: String (50);
+		element TotalRecordsImported: Integer;
+		element ImportFile :LargeBinary;	
+	};
+	@Catalog.tableType : #COLUMN 
+	entity ImportDetails {
+		key element DetailId: Integer default 00000000 ;
+		element RecordId: String (50) ;
+		element RecordType: String (100);
+		element ImportType: String(64);
+		element ImportHeaderRef:  Association To ImportHeader; 
+	};
+	
+	
+	@Catalog.tableType : #COLUMN 
+	entity Operation  {
+		
+            key element OperationName: String(100);
+            element OperationDescription: String(500);
+            element ModificationAllowed: BooleanString;
+		    element DeletionAllowed: BooleanString; 
+            element AttributeSetColumn:  Association To AttributeSet;
+            element ModelTransactions : Association to ModelTransaction;
+	};
+	
+	@Catalog.tableType : #COLUMN
+	entity PageDetails  {		
+            key element PageDetailsName: String(100);
+            element PageDetailsDescription: String(500);
+            element Category: String(100);
+            element URL  : String(4500);  
+            element Title: String(100);
+            element ModificationAllowed: BooleanString;
+		    element DeletionAllowed: BooleanString;
+            element AttributeSetColumn:  Association To AttributeSet;
+            element ModelTransactions : Association to ModelTransaction;            
+	};
+	
+	
+	
+	/*
+	Add a column 'PARTTYPE' to the Part table/entity. 
+	Add a column 'UOM' to the Part table.
+	Add a column 'SpecificationName'; This needs to be populated only for the PRODUCT/SEMI-FINISHED type parts
+
+	PARTTYPE is either PRODUCT/COMPONENT/SEMI-FINISHED. If the part type is PRODUCT, 
+	we use this part for manufacaturing a unit i.e. final product. 
+	If the part is a COMPONENT then assume this purchased from external supplier.If the part is a sub-component that means
+	this was manufactured internally within the same company or some other subsidiary.
+	
+	
+	 */
+	@Catalog.tableType : #COLUMN 
+	entity Part  {		
+            key element PartName: String(100);
+            key element PartRevision: Integer; 
+            element PartDescription: String(500); 
+            element ProductsPerComponent:Integer;
+            element UOM: String(100);
+            element ExpirationDate :LargeString;
+            element DefaultRouteId :Integer;
+            element PartType:String(100);//PRODUCT/COMPONENT/SEMI-FINISHED
+            element ModificationAllowed: BooleanString;
+		    element DeletionAllowed: BooleanString;
+		    element BmrName           :  String(100);
+            element SpecificationName :  Association to Specification;
+            element AttributeSetColumn:  Association To AttributeSet;
+            element ModelTransactions :  Association to ModelTransaction;
+	};
+	
+	
+	@Catalog.tableType : #COLUMN 
+	entity Specification  {
+		
+            key element SpecificationName: String(100);
+            element WorkFlowName: Association to Workflow;
+            element BomName:Association to Bom;
+            element PbomName:Association to Pbom;
+            element ModificationAllowed: BooleanString;
+		    element DeletionAllowed: BooleanString;
+            element ProductionLineObject:Association to ProductionLine;
+            element AttributeSetColumn:  Association To AttributeSet;
+            element ModelTransactions : Association to ModelTransaction;
+	};
+	
+	@Catalog.tableType : #COLUMN 
+	entity SamplingPlan  {
+		
+            key element SamplingPlanName: String(100);
+            element EquipmentName: Association to Equipment;
+            element SamplingMethod: String(100);
+            element RecommendedSamplingSize: Integer;
+            element SamplingStage: String(100);
+            element NumberOfSampling: Integer;
+            element SamplingDCS: Association to DataCollectionSet;
+            element ModificationAllowed: BooleanString;
+		    element DeletionAllowed: BooleanString;
+            element AttributeSetColumn:  Association To AttributeSet;
+            element ModelTransactions : Association to ModelTransaction;
+	};
+	
+	
+	@Catalog.tableType : #COLUMN 
+	entity EProcedure  {
+		
+            key element EProcedureName: String(100);
+            element EProcedureType:String(100);
+            element Operations:Association to Operation;
+            element Enforcement:String(100);
+            element ModificationAllowed: BooleanString;
+		    element DeletionAllowed: BooleanString;
+            element AttributeSetColumn:  Association To AttributeSet;
+            element ModelTransactions : Association to ModelTransaction;
+	};
+	@Catalog.tableType : #COLUMN 
+	entity Privileges  {
+		
+            key element PrivilegesName: String(100);
+            element PrivilegesDescription: String(500); 
+            element ModificationAllowed: BooleanString;
+		    element DeletionAllowed: BooleanString;
+            element AttributeSetColumn:  Association To AttributeSet;
+            element ModelTransactions : Association to ModelTransaction;
+	};
+	@Catalog.tableType : #COLUMN 
+	entity ProductionLine  {
+		
+            key element ProductionLineName: String(100);
+            element ProductionLineDescription: String(500); 
+            element ModificationAllowed: BooleanString;
+		    element DeletionAllowed: BooleanString;
+            element AttributeSetColumn:  Association To AttributeSet;
+            element ModelTransactions : Association to ModelTransaction;
+	};
+	
+	@Catalog.tableType : #COLUMN 
+	entity ReasonCodes  {
+		
+            key element ReasonCodesName: String(100);
+            element ReasonCodesDescription: String(500);
+            element Category : String(100);
+            element ModificationAllowed: BooleanString;
+		    element DeletionAllowed: BooleanString;
+            element Operations:  Association To Operation;  
+            element AttributeSetColumn:  Association To AttributeSet;
+            element ModelTransactions : Association to ModelTransaction;
+	};
+	@Catalog.tableType : #COLUMN 
+	entity Roles  {
+		
+            key element RolesName: String(100);
+            element RolesDescription: String(500); 
+            element ModificationAllowed: BooleanString;
+		    element DeletionAllowed: BooleanString;
+            element AttributeSetColumn:  Association To AttributeSet;
+            element ModelTransactions : Association to ModelTransaction;
+	};
+	@Catalog.tableType : #COLUMN 
+	entity Rule  {
+		
+            key element RuleName: String(100);
+            element RuleDescription: String(500); 
+            element RuleType: String(100);
+            element Source: String(100);
+            element Category: String(100);  
+            element Value: String(100);
+            element ModificationAllowed: BooleanString;
+		    element DeletionAllowed: BooleanString;
+            element AttributeSetColumn:  Association To AttributeSet;
+            element ModelTransactions : Association to ModelTransaction;
+            
+	};
+	
+		@Catalog.tableType : #COLUMN 
+	entity UOM  {		
+            key element UOMName: String(100);
+            element UOMDescription: String(500); 
+            element Measurement: String(100);
+            element ModificationAllowed: BooleanString;
+		    element DeletionAllowed: BooleanString;
+            element AttributeSetColumn: Association To AttributeSet;
+            element ModelTransactions : Association to ModelTransaction;            
+	};
+	
+	
+	
+	@Catalog.tableType : #COLUMN 
+		entity WorkCenter  {
+            key element WorkCenterName: String(100);
+            element WorkCenterDescription: String(500); 
+            element ModificationAllowed: BooleanString;
+		    element DeletionAllowed: BooleanString;
+            element AttributeSetColumn:  Association To AttributeSet;
+            element ModelTransactions : Association to ModelTransaction;
+	};
+	
+	@Catalog.tableType : #COLUMN 
+		entity Workflow  {
+		
+            key element WorkflowName: String(100);
+            element WorkflowDescription: String(500); 
+            element ModificationAllowed: BooleanString;
+		    element DeletionAllowed: BooleanString;
+            element AttributeSetColumn:  Association To AttributeSet;
+            element ModelTransactions : Association to ModelTransaction;
+            element LinkedWorkflowName: String(100);
+	};
+	@Catalog.tableType : #COLUMN 
+	entity WorkflowDetails  {
+		
+            key element SourceOperationName: LargeString;
+            key element TargetOperationName: LargeString;
+            key element WorkflowName: String(100);
+            element SourceConnectType: LargeString;
+            element TargetConnectType: LargeString;
+            element SourceXPosition: LargeString;
+            element SourceYPosition: LargeString;
+            
+           
+	};
+	@Catalog.tableType : #COLUMN 
+		Entity WorkflowStep {
+		 key element WorkflowId :Integer default 00000000 ;
+		 element SourceName: LargeString; 
+		 element WorkflowNameParam:  Association To Workflow;
+		 element RightMiddleReason: LargeString; 
+		 element TopCenterReason: LargeString; 
+         
+		};
+		@Catalog.tableType : #COLUMN 
+		entity WorkInstruction  {
+		
+            key element WorkInstructionName: String(100);
+            element WorkInstructionDescription: String(500); 
+            element IsFreeText : BooleanString; 
+            element FreeTextArea: LargeString;  
+            element TransactionId:Integer;
+            element FileName : LargeString;  
+		 	element FileData : LargeBinary;
+		 	element FileType : String(100);
+		 	element WorkInstructionType: String(100);
+		 	element ModificationAllowed: BooleanString;
+		    element DeletionAllowed: BooleanString;
+            element AttributeSetColumn:  Association To AttributeSet;
+            element ModelTransactions : Association to ModelTransaction;
+	};
+	
+	@Catalog.tableType : #COLUMN 
+	entity Shift  {
+		
+            key element ShiftName: String(100);
+            element ShiftDescription: String(500); 
+            element StartTime   : String(50);  
+			element EndTime  : String(50);
+            element ModificationAllowed: BooleanString;
+		    element DeletionAllowed: BooleanString;
+            element AttributeSetColumn:  Association To AttributeSet;
+            element ModelTransactions : Association to ModelTransaction;
+	};
+	
+	@Catalog.tableType : #COLUMN 
+	entity ConfigurationValues  {
+			key element SequenceId: Integer;
+            element EntityName: String(100);
+            element ConfigurationName: String(100);
+            element AttributeValues : LargeString;
+            element ConfigurationAttribute :association to ConfigurationAttributes; 
+           
+	};
+	@Catalog.tableType : #COLUMN 
+	entity ConfigurationAttributes  {
+		
+            key element EntityType: String(100);
+            key element AttributeName: LargeString;
+            element AttributeType : LargeString;
+            element Multiplicity : String(16);
+            element ValueList :LargeString;
+            element DefaultValue:LargeString; 
+           
+	};
+	
+	@Catalog.tableType : #COLUMN 
+	entity Comments 
+	{
+		        key element CommentId        :  Integer;
+         	    element Comment          :  LargeString;
+                element CreationTime     :  UTCTimestamp;
+                element ContextObj       :	Association To Context;                          
+                element ContextSpecific  :	BooleanString;
+                element CollectedAt      :	String(100);
+                element UnitKey          :	Association To Unit;              
+               
+	};		
+	@Catalog.tableType : #COLUMN 
+	entity ConsumptionRecord 
+	{
+         	    key element ConsumptionRecordKey:Integer;             
+	            element UnitKey 	 	:  	Association To Unit;
+                element ConsumedPart 	:  	Association To Part;
+                element BomItemKey   	:  	Association To BomItem;
+                element ConsumedQty  	:	Decimal(10, 3);   // +ve qty for consumption and -ve qty for unconsumption
+                element PlannedQty	   	:	Decimal(10, 3);
+                element Sequence 	   	:	String(100);
+                element PartType        :   String(100);
+                element PartSerial      :   String(100);
+                element ConsumptionStartTime:	UTCTimestamp;            
+                element ConsumptionEndTime	:	UTCTimestamp; 
+                element Operation       :   String(50);
+                element UserName       : String(50);
+                element WorkflowKey     :   Association to  Workflow;             
+                element WorkFlowStep	:	String(100);                        
+                element ContextId 		:	Association To Context;
+                element Actions			:	String(100);         // Consumed/UnConsumed
+                element Comments		:	String(100);
+	};
+	@Catalog.tableType : #COLUMN 
+	entity ConsumptionPlan 
+	{
+				key element ConsumptionPlanName:String(100); // WorkOrderName or WorkOrderItemName depending which level is associated with
+                element UnitKey 		:  	Association To Unit;
+                element OrderItemKey	:  	Association To OrderItem;
+                element BomItemKey		: 	Association To BomItem;  
+                element PartType        :   String(100);
+                element PartKey 		:  	Association To Part;
+                element ConsumedQty  	:	Decimal(10, 3);
+                element PlannedQty		:	Decimal(10, 3);
+                element IssueStep		:	String(100); // From Configuration
+                element WorkFlow		:	String(100);  // From Configuration
+                element PlanCreationTime:	UTCTimestamp;
+	};
+	@Catalog.tableType : #COLUMN 
+	entity ConsumptionLogForERP{
+                key element LogId :Integer;
+                element JSONConsumptionRecord:LargeString;
+                element CreationTime:UTCTimestamp;
+                element ERP_Received:String(100); // Y/N
+                element ERP_RecivedTime:UTCTimestamp;
+                element ERP_ErrorMessage:String(100);
+                element ConsumedRecords: Association to ConsumptionRecord;
+};
+
+entity ConsumptionPackingRecord 
+	{
+         	    key element ConsumptionPackingId :Integer;          
+	            element UnitKey 	 	:  	String(100);
+                element PbomName    	:  	String(100);
+                element PMaterialName   :   String(100);
+                element PlanBatchNumber :   String(100);
+                element ConsumedQty  	:	Decimal(10, 3);  
+                element ConsumedPackMtlQty  	:	Decimal(10, 3);
+                element PlannedQty	   	:	Decimal(10, 3);
+                element ConsumptionTime :	UTCTimestamp;
+                element ConsumedBy      :	String(100);            
+                element UserName        :   String(50);
+                element ContextId 		:	Integer;
+              
+	};
+
+@Catalog.tableType : #COLUMN 
+entity DefectLog  {
+		
+            key element SequenceId :Integer;
+            element UnitHistoryObj: Association to UnitHistory;
+            element DefectCode: String(100); 
+            element DefectContext:  association to Context;
+           
+           
+	};
+	
+	@Catalog.tableType : #COLUMN 
+	entity UnitHoldReleaseLog  {
+		
+            key element SequenceId :Integer;
+            element UnitKey: Association to Unit;
+            element HoldTime: UTCTimestamp;
+            element HoldReasonCode: String(100); 
+            element HoldUser: String(100); 
+            element HoldQty: Integer; 
+            element HoldContext:  association to Context;
+            element ReleaseTime: UTCTimestamp;
+            element ReleaseReasonCode: String(100); 
+            element ReleaseUser: String(100); 
+            element ReleaseQty: Integer; 
+            element ReleaseContext: association to Context;
+           
+	};
+	
+	@Catalog.tableType : #COLUMN 
+	entity NCRLog  {
+		
+            key element SequenceId :Integer;
+            element UnitObj: Association to Unit;
+            element DCSObj: Association to DataCollectionSet;
+            element OpenedAt: UTCTimestamp; 
+            element ClosedAt: UTCTimestamp; 
+            element NotifiedTo: LargeString; 
+            element Notification: LargeString; 
+            element NotificationSent: BooleanString; 
+            element Status: String(100); 
+            element OpenedContextObj:  association to Context;
+            element ClosedContextObj:  association to Context;
+           
+           
+	};
+	
+	
+	entity Deviation  {
+		
+            key element SequenceId :Integer;
+            element UnitObj: Association to Unit;
+            element DataSource : String(100);
+            element DataSourceName : String(100);
+            element SetName : String(100);
+            element LowerLimit : Decimal(10, 3);
+            element UpperLimit : Decimal(10, 3);
+            element Deviation : Decimal(10, 3);
+            element Comments : String(500);
+            element OpenedAt: UTCTimestamp; 
+            element ClosedAt: UTCTimestamp; 
+            element NotifiedTo: LargeString; 
+            element Notification: LargeString; 
+            element NotificationSent: BooleanString; 
+            element Status: String(100); 
+            element OperationName : String(100);
+            element UserName : String(100);
+            element OpenedContextObj:  association to Context;
+            element ClosedContextObj:  association to Context;
+           
+           
+	};
+	
+@Catalog.tableType : #COLUMN 	
+entity Orders{
+	key element OrderKey: Integer;
+	element OrderNumber: String(100);
+	element ERPOrderNumber: String(100);
+	element CustomerKey:association to Customer;
+	element Quantity: Integer;
+	element PlannedOrderNumber : association to PlanOrder;
+	element AssociationPlanOrderNumber :String(100);
+	element PlannedCompletionDate: LocalDate; 
+	element DeliveryDate: LocalDate;
+	
+};	
+@Catalog.tableType : #COLUMN 
+entity OrderItem{
+	key element OrderItemKey: Integer;
+	element OrderItemNumber: String(100);
+	element Description: String(100);
+	element PartKey :Association to Part;
+	element BomKey :Association to Bom;
+	element FactoryName: String(100);
+	element Quantity: Integer; 
+	element OrderKey :association to Orders;
+};
+
+@Catalog.tableType : #COLUMN 
+entity PlanOrder{
+	key element PlanOrderNumber: String(100);
+	element Product:Association to Part;
+	element SemiFinishedPart:Association to Part;
+	element Description: String(100);
+	element Quantity :Decimal(10, 3);
+	element ManufacturingDate :LocalDate;
+	element Shift: String(100);
+	element FactoryKey  :Association to Factory;
+	element CustomerKey :Association to Customer;
+	element Status :String(100);
+	element AvailableQuantity :Decimal(10, 3);
+};
+
+
+@Catalog.tableType : #COLUMN 
+entity Unit{
+	key element UnitKey: Integer;
+	element UnitNumber: String (100);
+	element PartKey :Association to Part;
+	element OrderItemObj :association to OrderItem;
+	element Transactions : Association to Transaction;
+};
+
+@Catalog.tableType : #COLUMN 
+entity RuntimeUnitStatus{
+	key element UnitStatusKey: Integer; 
+	element UnitKey :association to Unit;
+	element CurrentOperationName: String(100);
+	element Status: String(100); 
+	element WorkFlowName: String(100);
+	element NextOperationName: String(100);
+	element QtyCreated: Decimal(10, 3);
+	element QtyStarted: Decimal(10, 3);
+	element QtyCompleted: Decimal(10, 3);
+	element QtyScrapped: Decimal(10, 3);
+	element QtyShipped: Decimal(10, 3);
+	element QtyOnHold: Decimal(10, 3);
+	element QtyReleased: Decimal(10, 3);
+	element QtyQuarantined: Decimal(10, 3);
+	element CreationTime: UTCTimestamp;
+	element LastModifiedTime: UTCTimestamp;
+	element EntityName :String(100);//which is Unit, Work Order, etc
+	element ChangeReason :LargeString;
+	element ProcessedAs: String(100); 
+	element SelfProcessingAllowed: BooleanString; 
+	element Transactions : Association to Transaction;
+};
+
+
+
+@Catalog.tableType : #COLUMN 
+entity UnitImages{
+	key element SequenceId: Integer; 
+	element Context: String(100); 
+	element FileData : LargeBinary;
+	element FileName : LargeString;  
+	element FileType : String(100);
+	element Comments: LargeString; 
+	element UnitStatusKey :Integer;
+	
+};
+
+@Catalog.tableType : #COLUMN 
+entity UnitHistory{
+	key element UnitHistoryKey: Integer; 
+	element UnitKey :association to Unit;
+	element CurrentOperationName: String(100);
+	element Status: String(100); 
+	element WorkFlowName: String(100);
+	element NextOperationName: String(100);
+	element QtyCreated:Decimal(10, 3);
+	element QtyStarted: Decimal(10, 3);
+	element QtyCompleted: Decimal(10, 3);
+	element QtyScrapped: Decimal(10, 3);
+	element QtyShipped: Decimal(10, 3);
+	element QtyOnHold: Decimal(10, 3);
+	element QtyReleased: Decimal(10, 3);
+	element QtyQuarantined: Decimal(10, 3);
+	element CreationTime: UTCTimestamp;
+	element LastModifiedTime: UTCTimestamp;
+	element EntityName :String(100);//which is Unit, Work Order, etc
+	element ESignature :String(100);//which is Unit, Work Order, etc
+	element ChangeReason :LargeString;
+	element ProcessedAs: String(100); 
+	element SelfProcessingAllowed: BooleanString; 
+	element Transactions : Association to Transaction;
+};
+
+entity EquipmentMaintenanceLog{
+	key element EquipmentLogId : String(100);
+	 element EquipmentActivity : String(100);
+     element EquipmentObj :String(100);
+     element EquipmentId : String(50);
+     element BomName : String(200);
+     element ReasonCodeObj: String(100);
+     element Status: String(100);
+     element MaintenanceStartTime:String(100);
+     element MaintenanceEndTime:String(100);
+     element MaintenanceStartTimeUTC:UTCTimestamp;
+     element MaintenanceEndTimeUTC:UTCTimestamp;
+     element Duration:String(100);
+     element Shift:String(100);
+	 element Calibrated:String(100);
+	 element Comments : LargeString;
+	 element EquipmentCheckedBy : String(100);
+     element ApplicationUserObj: String(100);
+     
+};
+
+entity EQPCheckListData {
+               		key element	CheckListItemName : String(100);
+               		key element CheckListName: String(100);
+               		key element EquipmentName :String(100);
+               		element EquipmentLogId: String(100);
+               	    element ContextObj : Association To Context;
+               		element	CheckListItemValue : BooleanString;
+               };
+
+@Catalog.tableType : #COLUMN 
+entity UnitLogForERP{
+                key element SequenceId :Integer;
+                element JSONUnitRecord:LargeString;
+                element CreationTime:UTCTimestamp;
+                element ERP_Received:String(100); // Y/N
+                element ERP_ReceivedTime:UTCTimestamp;
+                element ERP_ErrorMessage:String(100);
+                element UnitCompletedRecords: Association to UnitHistory;
+};
+
+@Catalog.tableType : #COLUMN 
+entity Transaction {
+		key element TransactionId: Integer;
+		element FactoryName: String (100);
+		element TransactionTime: UTCTimestamp; 
+		element EmployeeId : String(15);
+		element ProductionLine: String (100);
+		element EquipmentName: String (100);
+		element TransactionName: String (100);
+		element OperationName: String (100);
+		element ContextType: String(100);
+		element WorkFlowName: String(100);
+		element EntityName :String(100);//which is Unit, Work Order, etc
+		element EntityKey :String(100);//which is Unit Key, Work Order Key etc		
+		
+	};	
+	@Catalog.tableType : #COLUMN 
+	entity UnitScrapLog  {
+		
+            key element SequenceId :Integer;
+            element UnitKey: Association to Unit;
+            element ScrapTime: UTCTimestamp;
+            element ScrapReasonCode: String(100); 
+            element ScrapUser: String(100); 
+            element ScrapQty: Integer; 
+            element ScrapContext:  association to Context;
+           
+           
+	};
+	
+	@Catalog.tableType : #COLUMN 
+	entity TestDCS1  {
+		
+            key element Length :Integer;
+            element TextValue: String(100); 
+           
+           
+           
+	};
+	
+	@Catalog.tableType : #COLUMN 
+	entity TestBom  {
+		    key element TestId :Integer;
+           
+	};	
+	
+		
+	entity TestImport{
+		key element TestId :Integer;
+		element flaotVal:Decimal(10, 3);
+	};
+	
+	entity SapAttributes  {
+		
+            key element EntityType: String(100);
+            key element AttributeName: String(100);
+            element AttributeType : String(100);
+            element DefaultValue:String(100); 
+           
+	};
+	
+	entity SimulationAttributes  {
+	        key element EntityType: String(100);
+            key element AttributeName: String(100);
+            element AttributeType : String(100);
+            element DefaultValue:String(100); 
+           
+	};
+	
+	@Catalog.tableType : #COLUMN
+	entity MaterialMaster{
+		key element PartMasterKey:Integer;
+		element PartNumber   :String(100);
+		element PartRevision :String(100);
+		element PSerialNumber:String(100);
+		element ReceivingDefects:String(100); 
+		element UOM:String(100);
+		element ReceivedQuantity:Decimal(10, 3);
+		
+		element LossQuantity:Decimal(10, 3);
+		element LossReason:String(100);
+		element Comment:String(1000);	
+		element ActualQuantity:Decimal(10, 3);
+		element SupplierName:String(100);	
+		element PONumber:String(100);	
+		element TransporterName:String(1000);	
+		element BatchNumber:String(100);	
+		element ManufacturerName:String(1000);	
+		element RecievedDate:LocalDate;	
+		element ManufacturedDate:LocalDate;	
+		element ExpiryDate:LocalDate;	
+		element SampledQuantity:Decimal(10, 3);
+		element SampledDate:LocalDate;	
+		element ApprovedQuantity:Decimal(10, 3);
+		element RejectedQuantity:Decimal(10, 3);
+		element ConsumedQuantity:Decimal(10, 3);
+		element TotalQuantity:Decimal(10, 3);
+		element QCStatus:String(100);	
+		element ProcessedBy:String(100);	
+		element ApprovedBy:String(100);	
+		element AuthorizedBy:String(100);	
+		element ReSampleDate:LocalDate;	
+			
+	};
+	
+	@Catalog.tableType : #COLUMN
+	entity PackingMaster{
+		key element PackingMasterKey:Integer;
+		element PackingMaterialNumber   :String(100);
+		element PSerialNumber:String(100);
+		element ReceivingDefects:String(100); 
+		element UOM:String(100);
+		element ReceivedQuantity:Decimal(10, 3);		
+		element LossQuantity:Decimal(10, 3);
+		element LossReason:String(100);
+		element Comment:String(1000);	
+		element RemainingQuantity:Decimal(10, 3);
+		element BatchNumber:String(100);	
+		element QCStatus:String(100);	
+			
+	};
+	
+	
+	@Catalog.tableType : #COLUMN
+	entity WorkOrderApprovalHistory{
+		key element SequenceId:Integer;
+		element OrderNumber   :String(100);
+		element OrderRevision :Integer;
+		element PlannedOrderNumber : association to PlanOrder;
+		element PartName   :String(100);
+		element PartRevision :String(100);
+		element BomName   :String(100);
+		element BomRevision :String(100);
+		element CreationTime     :  UTCTimestamp;
+		element ModifiedTime     :  UTCTimestamp;
+		element LotQuantity   :Integer;
+		element CurrentOperationName :String(100);
+		element WorkflowName :String(100);
+		element Originator:String(100); 
+		element Approver:String(100);
+		element SpecificationName:String(100); 
+		element ProductionLineName:String(100);
+		element Status:String(100);
+		
+	};
+	
+	@Catalog.tableType : #COLUMN
+	entity WorkOrderApprovalStatus{
+		key element SequenceId:Integer;
+		element OrderNumber   :String(100);
+		element PlannedOrderNumber : association to PlanOrder;
+		element OrderRevision :Integer;
+		element PartName   :String(100);
+		element PartRevision :String(100);
+		element BomName   :String(100);
+		element BomRevision :String(100);
+		element CreationTime     :  UTCTimestamp;
+		element ModifiedTime     :  UTCTimestamp;
+		element LotQuantity   :Integer;
+		element CurrentOperationName :String(100);
+		element WorkflowName :String(100);
+		element Originator:String(100); 
+		element Approver:String(100);
+		element SpecificationName:String(100); 
+		element ProductionLineName:String(100);
+		element Status:String(100);
+		
+	};
+	
+	@Catalog.tableType : #COLUMN 
+	entity WOApprovalComments 
+	{
+		        key element CommentId        :  Integer;
+         	    element Comment          :  LargeString;
+                element CreationTime     :  UTCTimestamp;
+                element ContextObj       :	Association To Context;                          
+               	    
+                element WOAH          :	Association To WorkOrderApprovalHistory;              
+               
+	};		
+	
+	
+	@Catalog.tableType : #COLUMN
+	entity LotContents
+{
+	key element ChildLotNumber:String(100);
+	element UnitKey :association to Unit;
+	element ChildSequence:Integer;
+	element SplitLevel:Integer;
+	element MergedWithParent:BooleanString;
+	element LotQuantity:Decimal(10, 3);
+	element Ancestor:String(100);
+	element SplitAtOperation:String(100);
+	element MergedAtOperation:String(100);
+	element EqualSplit:BooleanString;
+	element Transactions : Association to Transaction;
+};
+
+@Catalog.tableType : #COLUMN
+	entity LotLossGain
+{
+	key element SequenceId :Integer;
+	element LotNumber :String(100);
+	element UnitKey :association to Unit;
+	element OperationName :String(100);
+	element UserName : String(100);
+	element ContextKey :association to Context;
+	element Loss :Decimal(10, 3);
+	element Gain :Decimal(10, 3);
+	element ReasonCodeName :String(100);
+	element AdjustmentDate :String(100);
+	element CurrentQuantity :Decimal(10, 3);
+	element OriginalQuantity :Decimal(10, 3);
+	element Transactions : Association to Transaction;
+};
+
+	@Catalog.tableType : #COLUMN
+entity LotSerializationStatus
+{
+	key element SequenceId :Integer;
+	element UnitKey      :  association to Unit;
+	element LotNumber	 :  String(100);
+	element Ancient 	 :  String(100);
+	element CreationTime :  UTCTimestamp;
+	element Status       :  String(100); 
+	element Transactions :  Association to Transaction;
+};
+
+	@Catalog.tableType : #COLUMN
+entity LotSerializationHistory
+{
+	key element SequenceId :Integer;
+	element UnitKey 	 :  association to Unit;
+	element LotNumber	 :	String(100);
+	element CreationTime :  UTCTimestamp;
+	element Stage        :  String(100); 
+	element Transactions :  Association to Transaction;
+};
+	
+	@Catalog.tableType : #COLUMN
+entity Cockpit
+{
+	key element UserId:String(100);
+	element ShopFloorForm:String(100);
+	element AnalyticsForm:String(100);
+	element CreationTime:UTCTimestamp;
+};
+	
+@Catalog.tableType : #COLUMN 
+entity Box{
+	key element BoxNumber: String (100);
+	element CreationUser: String (100);
+	element CreationTime: UTCTimestamp;
+	element CloseUser: String (100);
+	element CloseTime: UTCTimestamp;
+	element ReOpenUser: String (100);
+	element ReOpenTime: UTCTimestamp;
+	element BoxContentType: String (100);
+	element Status: String (10);
+};	
+
+@Catalog.tableType : #COLUMN 
+entity BoxContents{
+	key element BoxContentsId: Integer;
+	element BoxNumber: Association to Box;
+	element UnitKey:  String (100);
+	element AddUser: String (100);
+	element AddTime: UTCTimestamp;
+	element RemovalUser: String (100);
+	element RemovalTime: UTCTimestamp;
+	
+};
+
+
+@Catalog.tableType : #COLUMN 
+entity BoxHistory{
+	element BoxNumber: Association to Box;
+	element ActionUser: String (100);
+	element Action: String (100);
+	element ActionDate: UTCTimestamp;
+	key element BoxHistoryId: Integer;
+	element BoxContentTrackingNumber: String (100);	
+	element RemovalUnitUser: String (100);
+	element RemovalUnitTime: UTCTimestamp;
+	element RemovalBoxUser: String (100);
+	element RemovalBoxTime: UTCTimestamp;
+};
+
+@Catalog.tableType : #COLUMN 
+entity Weighing{	
+	key element WeighingId: Integer;
+	element BatchNo:String(100);
+	element ContextId: Association to Context;
+	element BomKey: Association to Bom;
+	element PartKey: Association to Part;
+	element PlanOrder:String(100);
+	element Type:String(100);
+	element IngredientName: String (100);
+	element RecommendedWeight:Decimal(10, 3);
+	element ActualWeight:Decimal(10, 3);
+	element GrossWeight:Decimal(10,3);
+	element TareWeight:Decimal(10,3);
+	element EquipmentName:String (100);	
+	element ReceivingBatchNumber:String(100);
+	element Status:String (100);	
+};
+
+
+@Catalog.tableType : #COLUMN 
+entity PackWeighing{	
+	key element PackWeighingId: Integer;
+	element BatchNo:String(100);
+	element ContextId: Association to Context;
+	element PbomKey: Association to Pbom;
+	element PartKey: Association to PackingMaterial;
+	element PlanOrder:String(100);
+	element Type:String(100);
+	//element IngredientName: String (100);
+	element RecommendedWeight:Decimal(10, 3);
+	element ActualWeight:Decimal(10, 3);
+	element GrossWeight:Decimal(10,3);
+	element TareWeight:Decimal(10,3);
+	element EquipmentName:String (100);	
+	element ReceivingBatchNumber:String(100);
+	element Status:String (100);	
+};
+
+@Catalog.tableType : #COLUMN 
+entity ReceivingMaterialSampling{	
+	key element SamplingId: Integer;
+	element ReceivingBatchNumber:String(100);
+	element ReceivingPartNumber:String(100);
+	element ReceivedQuantity :Decimal(10, 3);
+	element SamplingPlanObj: Association to SamplingPlan;
+	element TestingEquipment: Association to Equipment;
+	element SamplingSize: Decimal(10, 3);
+	element SamplingStage: String (100);
+	element TestResult: String (100);
+	element AcceptedQuantity:Decimal(10, 3);
+	element TestedBy:String (100);
+	element TestedDateTime:UTCTimestamp;
+	element ApprovedDateTime:UTCTimestamp;
+	element ReTestDate:LocalDate;
+	element ApprovedBy : String(100);
+	element Status : String(100);
+	
+};
+
+@Catalog.tableType : #COLUMN
+entity FinishedGoodStore{
+		key element FinishedGoodKey:Integer;
+		element CustomerName   :String(100);
+		element CustomerOrderNumber :String(100);
+		element CustomerOrderDate:LocalDate;
+		element ProductName:String(100); 
+		element Quantity:String(100);
+		element Price:Decimal(10, 3);		
+		element BatchNumber:String(100);
+		element DeliveryDate:LocalDate;
+		element ShippingRemarks:String(1000);	
+		element ShippingInstruction:String(1000);
+		element CreatedBy:String(100);	
+		element ApprovedBy:String(100);	
+		element ProductStatus:String(100);
+		element SampledQuantity:Decimal(10, 3);
+		element SampledDate:LocalDate;	
+		element ApprovedQuantity:Decimal(10, 3);
+		element RejectedQuantity:Decimal(10, 3);
+		element ConsumedQuantity:Decimal(10, 3);
+		element TotalQuantity:Decimal(10, 3);
+		element AuthorizedBy:String(100);	
+		element AuthorizedDate:LocalDate;	
+			
+	};
+	
+@Catalog.tableType : #COLUMN 
+entity FinishedWeighing{	
+	key element FinishedWeighingId: Integer;
+	element BatchNo:String(100);
+	element ContextId: Association to Context;
+	//element BomKey: Association to Bom;
+	//element PartKey: Association to Part;
+	//element IngredientName: String (100);
+	element RecommendedWeight:Decimal(10, 3);
+	element GrossWeight:Decimal(10, 3);
+	element TareWeight:Decimal(10, 3);
+	element NetWeight:Decimal(10, 3);
+	element Loss:Decimal(10, 3);
+	element Gain:Decimal(10, 3);
+	element EquipmentName:String (100);	
+	//element ReceivingBatchNumber:String(100);
+	element Status:String (100);	
+};
+@Catalog.tableType : #COLUMN 
+entity TicketDetails{
+key element TicketID:	Integer;
+	element ProblemRaisedBy	:String(100);
+	element ProblemDescription	:LargeString;
+	element Priority	:String(100);
+	element Status	:String(100);
+	element ProblemDetails	:LargeString;
+	element ResolvedBy	:String(100);
+	element ResolvedDateTime	:UTCTimestamp;
+	element ProblemRaisedDateTime	:UTCTimestamp;
+	element ProjectIDKey:Integer;
+	element ProblemType	:String(100);
+	element Comments	:LargeString;
+	};
+
+@Catalog.tableType : #COLUMN 	
+entity Attachments{	
+	Key element AttachmentID:	Integer;
+	element TicketIDKey :Association to TicketDetails;
+	element Attachment	:LargeBinary;
+	element FileName	:String(100);
+	element FileType	:String(100);
+	};
+
+
+@Catalog.tableType : #COLUMN 	
+entity ProblemComments{	
+	Key element CommentID:	Integer;
+	element TicketID : Association to TicketDetails;
+	element Comments : LargeString;
+	element UpdatedBy : String(100);
+	element UpdatedDateTime	:UTCTimestamp;
+	
+	};
+
+
+@Catalog.tableType : #COLUMN 	
+entity TempAttachments{	
+	Key element AttachmentID:	Integer;
+	element Attachment	:LargeBinary;
+	element FileName	:String(100);
+	element FileType	:String(100);
+	element SessionUserId	:String(100);
+	};
+
+
+@Catalog.tableType : #COLUMN 	
+entity TicketStatus
+	{	
+	Key element TicketStatusID:	Integer;
+	element TicketIDKey :Association to TicketDetails;
+	element Status:String(100);
+	element StatusDescription	:LargeString;
+	element UpdatedDateTime:UTCTimestamp;
+	element UpdatedBy:Association to SupportUserDetails;
+	
+	};
+	
+	@Catalog.tableType : #COLUMN 	
+entity SupportUserDetails
+	{	
+	Key element UserName	:String(100);
+	element UserEmailId	:String(100);
+	element MobileNumber	:String(100);
+	element PhoneNumber	:String(100);
+	element Password	:String(100);
+	element UserType	:String(100);
+	element ActivationStatus	:BooleanString;
+	element ActivatedBy	:String(100);
+	element ProjectAssigned	:LargeString;
+
+	
+	};
+	
+	@Catalog.tableType : #COLUMN 	
+entity ProjectDetails
+
+	{
+	Key element ProjectID	:	Integer;	
+	element ProjectName	:String(100);
+	element ClientName	:String(100);
+	element SupportManagerName	:Association to SupportUserDetails;
+	element ProjectManagerName	:Association to SupportUserDetails;
+
+
+	
+	};
+	
+	@Catalog.tableType : #COLUMN 	
+entity MY_FILE_UPLOAD_TABLE{
+
+	Key element batch_id :String(100);
+	element col1	:String(100);
+};
+
+@Catalog.tableType : #COLUMN 
+entity PackingMaterial{		
+    key element PackingMaterialName: String(100);
+    element PackingMaterialDescription: String(500); 
+    element Capacity: Decimal(10, 3); 
+	element ContentUOM: String(500); 
+	element ContentType: String(500); 
+	element PMUOM: String(500); 
+	element Quantity: Decimal(10, 3); 
+	element isLabel: String(500); 
+    element AttributeSetColumn:  Association To AttributeSet;
+    element ModelTransactions : Association to ModelTransaction;
+    
+};	
+@Catalog.tableType : #COLUMN 
+entity SecondaryPackingMaterial{		
+    key element SecondaryPackingMaterialName: String(100);
+    element PackingMaterialDescription: String(500); 
+    element Capacity: Decimal(10, 3); 
+	element ContentUOM: String(500); 
+	element ContentType: String(500); 
+	element PMUOM: String(500); 
+	element Quantity: Decimal(10, 3); 
+	element isLabel: String(500); 
+   
+};
+@Catalog.tableType : #COLUMN 
+entity PDFQuery{
+    
+    element FormName: String(500);
+    key element QueryName: String(100);
+    element Query: LargeString;
+    element ResetQuery: LargeString;
+    element Sequence: Integer;
+    element Position: Integer;
+    element Logo: LargeBinary;
+    
+};
+
+@Catalog.tableType : #COLUMN 	
+entity Solution{	
+	Key element SolutionID:	Integer;
+	element TicketID : Integer;
+	element Discription : LargeString;
+	element Comments : LargeString;
+	element Status	: String(32);
+	element Priority: String(32);
+	element ResolvedBy	:String(500);
+	element ResolvedDateTime	:UTCTimestamp;
+	element ApprovedBy	:String(500);
+	element ApprovedDateTime	:UTCTimestamp;
+	
+	};
+
+@Catalog.tableType : #COLUMN 	
+entity SolutionAttachments{	
+	Key element AttachmentID:	Integer;
+	//element SolutionIDKey :Association to Solution;
+	element SolutionIDKey :Integer;
+	element Attachment	:LargeBinary;
+	element FileName	:String(100);
+	element FileType	:String(100);
+	};
+	
+@Catalog.tableType : #COLUMN 
+entity KepwareData
+ {
+    key element TrackTime: UTCTimestamp;
+    element Value1: String(32);
+    element Value2   : String(32);
+    element Value3: String(32);
+    element Value4   : String(32);
+  };
+
+@Catalog.tableType : #COLUMN 
+entity DesignerHierarchy  {
+    key element DesignerHierarchyName: String(100);
+    element DesignerHierarchyDescription: String(500);
+    element DesignerHierarchyType: String(500);
+    element nodeKey: Integer; 
+    element Parent: Integer;
+    element Name: String(500);
+    element Level: String(500);
+    
+    element ModificationAllowed: BooleanString;
+    element DeletionAllowed: BooleanString;
+    element AttributeSetColumn:  Association To AttributeSet;
+    element ModelTransactions : Association to ModelTransaction;
+    //element LinkedWorkflowName: String(100);
+};
+
+
+@Catalog.tableType : #COLUMN 
+entity DesignerHierarchyData  {
+    element DesignerHierarchyName: String(100);
+    element DesignerHierarchyDescription: String(100);
+    element DesignerHierarchyType: String(100);
+    element ElementName: String(500);
+    element Parent: String(500); 
+    key element NodeID: String(500);
+};
+
+@Catalog.tableType : #COLUMN 
+entity DesignerHierarchyDataTest  {
+	key element NodeID :Integer;
+	element DesignerHierarchyName: String(100);
+	element DesignerHierarchyType: String(100);
+    element JSONHierarchyRecord:LargeString;
+    
+};
+
+
+@Catalog.tableType : #COLUMN
+	entity EquipmentMaintenanceLogHistory{
+     key element EquipmentHistoryId : Integer;
+	 element EquipmentLogId : String(100);
+	 element EquipmentActivity : String(100);
+     element EquipmentObj :String(100);
+     element EquipmentId : String(50);
+     element BomName : String(200);
+     element ReasonCodeObj: String(100);
+     element Status: String(100);
+     element MaintenanceStartTime:String(100);
+     element MaintenanceEndTime:String(100);
+     element MaintenanceStartTimeUTC:UTCTimestamp;
+     element MaintenanceEndTimeUTC:UTCTimestamp;
+     element Duration:String(100);
+     element Shift:String(100);
+	 element Calibrated:String(100);
+	 element Comments : LargeString;
+	 element EquipmentCheckedBy : String(100);
+     element ApplicationUserObj: String(100);
+     
+};
+  @Catalog.tableType : #COLUMN
+entity SOP{       
+    key element SOPAttachmentsID: String(100);
+    element SOPName: String(100);
+    element FileName: String(100);
+    element FileType: String(100);
+    element FileData: LargeBinary;
+    element Comments: LargeString;
+    element Status: String(100);
+    element CreatedDate: UTCTimestamp;
+    element UserID: String(100);
+    element ExpirationDate: UTCTimestamp;
+    element Version: Integer;
+    element ParentSOPName: String(100);
+    element ReferencingDocuments1: LargeBinary;
+    element ReferencingDocuments2: LargeBinary;
+	element ReferencingDocuments3: LargeBinary;
+	element CreatedBy: String(100);
+	element ReviewedBy: String(100);
+	element ReviewedDate: UTCTimestamp;
+	element ApprovedBy: String(100);
+	element ApprovedDate: UTCTimestamp;
+	element Age_In_Days: Integer;
+	element State: String(100);
+	element PrintRequest: String(50);
+   
+};
+@Catalog.tableType : #COLUMN
+entity SOPHistory{   
+    key element SOPHistoryID: String(100);   
+    element FileName: String(100);
+    element FileType: String(100);
+    element FileData: LargeBinary;
+    element Status:String(100);
+    element Comments: LargeString;
+    element CreatedDate: UTCTimestamp;
+    element ModifiedDate: UTCTimestamp;
+    element UserID: String(100);
+    element SOPID:  String(100);
+   
+};
+ @Catalog.tableType : #COLUMN
+entity SOPPrintRequest{       
+    key element PrintReqD: String(100);
+    element SOPAttachmentsID: String(100);
+    element SOPName: String(100);
+    element RequestedBy: String(100);
+    element RequestedDate: UTCTimestamp;
+	element ReviewedBy: String(100);
+	element ApprovedBy: String(100);
+	element ApprovedDate: UTCTimestamp;
+	element DeniedBy: String(100);
+	element DeniedDate: UTCTimestamp;
+	element Comments: LargeString;
+	element Status: String(500);
+	element PrintStatus: String(500);
+	element PrintApprovalStatus: String(500);
+	
+};
+@Catalog.tableType : #COLUMN 
+entity EquipmentDefects
+ {
+    //key element TrackTime: UTCTimestamp;
+    key element LogID: Integer;
+    element EquipmentName   : String(32);
+    element ReasonCodeName: String(32);
+    element ReasonCodeDesc: String(32);
+    //element ApplicationUserID   : Association to ApplicationUser;
+    element ApplicationUserID   : String(100);
+    element ClosedUserID   : String(100);
+    element OpenTime: UTCTimestamp;
+    element CloseTime: UTCTimestamp;
+    element Status: String(15);
+    element ClosedTime: UTCTimestamp;
+     element Comments: String(500);
+  };
+   @Catalog.tableType : #COLUMN
+entity SOPParentAttachments{       
+    key element ParentSOPID: String(100);
+    element SOPAttachmentsID: String(100);
+    element SOPName: String(100);
+    element SOPParentName: String(100);
+    element FileName: String(100);
+    element FileType: String(100);
+    element FileData: LargeBinary;
+    element UserID: String(100);
+};
+@Catalog.tableType : #COLUMN
+entity SOPDownloadHistory{   
+    key element SOPDownloadHistoryID: String(100);   
+    element FileName: String(100);
+    element FileType: String(100);
+    element FileData: LargeBinary;
+    //element Status:String(100);
+    element Comments: LargeString;
+    element DownloadedDate: UTCTimestamp;
+    //element ModifiedDate: UTCTimestamp;
+    element DownloadedBy: String(100);
+    element SOPID:  String(100);
+   
+}; 
+entity AssetManagement{       
+    key element AssetMgntID: Integer;
+    element FurnesName: String(100);
+    element MachineName: String(100);
+    element SectionName: String(100);
+    element MoldName: String(100);
+    element UserID: String(100);
+    element ModifiedDateTime: UTCTimestamp;
+    element Activity: String(100);
+    element MoldStatus: String(100);
+    
+}; 
+entity MoldHistory{       
+    key element HistoryID: Integer;
+    element FurnesName: String(100);
+    element MachineName: String(100);
+    element SectionName: String(100);
+    element MoldName: String(100);
+    element UserID: String(100);
+    element ModifiedDateTime: UTCTimestamp;
+    element Activity: String(100);
+    element MoldStatus: String(100);
+    element Comments: String(1000);
+    element BatchNumber: String(100);
+}; 
+entity IssuedMoldDetails{       
+    key element MoldIssueID: Integer;
+    element FurnesName: String(100);
+    element MachineName: String(100);
+    element SectionName: String(100);
+    element MoldName: String(100);
+    element UserID: String(100);
+    element ModifiedDateTime: UTCTimestamp;
+    element Activity: String(100);
+    element MoldStatus: String(100);
+    element BatchNumber: String(100);
+    
+}; 
+entity MoldContext{       
+    key element MoldIssueID: Integer;
+    element FurnesName: String(100);
+    element MachineName: String(100);
+    element SectionName: String(100);
+    element MoldName: String(100);
+    element UserID: String(100);
+    element ModifiedDateTime: UTCTimestamp;
+    element Activity: String(100);
+    element MoldStatus: String(100);
+    
+}; 
+
+@Catalog.tableType : #COLUMN
+entity MoldInventory{       
+     element MoldName: String(100);
+   // key element MoldNumber: String(100);
+    key element MoldSize: String(100);
+    element OpeningBalance: Integer;
+    element ClosingBalance: Integer;
+    element UOM: String(100);
+    //element Receipts: Integer;
+    element PONumber: String(100);
+    element Date: UTCTimestamp;
+    //element Vendor: String(100);
+    key element Today: String(200);
+    
+};
+entity MoldInventoryHistory{  
+	key element InventoryRequestId: Integer;     
+    key element LOTNumber: String(100);
+    element PONumber: String(100);
+    element WorkOrderNumber: String(100);
+    element MoldSize: String(100); 
+    element MoldNumber: String(100);
+    element Quantity: Integer;
+    element MoldStatus: String(100);
+    element Date: UTCTimestamp;
+    element SessionUserId	:String(100);
+    //key element Today: String(200);
+};
+@Catalog.tableType : #COLUMN
+entity Receipts{       
+    key element MoldName: String(100);
+    element MoldNumber: String(100);
+    key element PONumber: String(100);
+    element MoldSize: String(100);
+    element UOM: String(100);
+    element Receipts: Integer;
+    element Date: UTCTimestamp;
+    element Vendor: String(100);
+    element ReceivedBy: String(100);
+}; 
+
+@Catalog.tableType : #COLUMN
+entity MoldIssues{       
+    key element PONumber: Integer;
+    element Date: String(100);
+    element Vendor: String(100);
+    element Quantity: String(100);
+    element MoldName: Integer;
+    element MoldNumber: String(100);
+    element BatchNumber: String(100);
+}; 
+
+@Catalog.tableType : #COLUMN 	
+entity MoldNumbers{
+	key element MoldRequestID: Integer;
+	key element MoldSize: String(100);
+	key element MoldNumber: String(100);
+	element Status: String(100);
+	element SessionUserId	:String(100);
+	element Date: UTCTimestamp;		
+};
+entity MoldNumbersHistory{
+	key element MoldRequestHistoryID: Integer;
+	element MoldSize: String(100);
+	element MoldNumber: String(100);
+	element Status: String(100);
+	element SessionUserId	:String(100);
+	element Date: UTCTimestamp;		
+};
+
+@Catalog.tableType : #COLUMN 	
+entity OrderRequest{
+	key element OrderRequestKey: Integer;
+	element WorkOrderNumber: String(100);
+	element PlanOrderNumber: String(100);
+	element LotNumber: String(100);
+	element Quantity: Integer;
+	element Size: String(100);	
+	element Status : String(100);		
+};
+@Catalog.tableType : #COLUMN   
+entity Action
+     {
+    key element Name: String(32);
+    element Description: String(500); 
+    element Category : String(64);
+    element AttributeSetColumn:  Association To AttributeSet;
+    element ModelTransactions : Association to ModelTransaction;
+    
+    };
+@Catalog.tableType : #COLUMN 
+entity RcaFactor
+     {
+	    key element Name: String(32);
+	    element Description: String(500); 
+	    element FactorType  : String(64);
+	    element CheckListID   :Association to CheckList;
+	    element AttributeSetColumn:  Association To AttributeSet;
+        element ModelTransactions : Association to ModelTransaction;
+     };    
+     
+@Catalog.tableType : #COLUMN 
+entity RcaAttachment
+     {
+	    Key element AttachmentID: Integer;
+	    element TicketID :Integer;
+	    element RcaName: Association to RcaFactor;
+	    element Attachment: LargeBinary;
+	    element FileName: String(100);
+	    element FileType: String(32);
+	    
+     };
+     
+@Catalog.tableType : #COLUMN 
+entity RcaSummary
+     {
+	    key element SummaryID: Integer;
+	    element RcaName: Association to RcaFactor;
+	    element RcaSummary   : LargeString;
+	    element ProblemId    : String(500);
+	    
+     };
+     
+@Catalog.tableType : #COLUMN 
+entity RcaChecklist
+     {
+	    key element ChecklistID: Integer;
+	    element RcaName: Association to RcaFactor;
+	    element RcaChecklist1  : LargeString;
+	    element RcaChecklist2  : LargeString;
+	    element RcaChecklist3  : LargeString;
+	    element RcaChecklist4  : LargeString;
+	    element RcaChecklist5  : LargeString;
+	    element RcaSummary     : LargeString;
+	    element ProblemId  : String(500);
+	    element RecommendedAction  : String(500);
+	    
+     };
+@Catalog.tableType : #COLUMN 
+entity RcaRecommandedAction
+{
+	key element RCARID: Integer;
+	element ProblemId  : String(500);
+	element RcaName: Association to RcaFactor;
+	element RecommendedAction  : LargeString;
+};		
+	 @Catalog.tableType : #COLUMN
+   entity DocumentHistory{
+    key element DocumentHistoryId : Integer;
+    element DocumentId: String(50);
+    element DocumentName: String(500);
+    element UserID: String(50);
+    element Action: String(50);
+    element DateandTime : UTCTimestamp;
+    
+					
+};
+@Catalog.tableType : #COLUMN 
+entity ExternalUser {
+	key element UserId: String (15);
+	element FirstName: String (100) ;
+	element LastName: String (100);
+	element EmailId: String (100);
+	element Password: String (15) ;
+	element LoginStatus:String(15); 
+	element LiveFlag:BooleanString;
+	element ModificationAllowed:BooleanString;
+	element DeletionAllowed:BooleanString;
+	element ModelTransactions : Association to ModelTransaction;
+	element AttributeSetColumn:  Association To AttributeSet;
+};
+@Catalog.tableType : #COLUMN 
+entity ExpensesData{
+	key element ExpensesDataId :Integer;
+	element ProjectName : String(100);
+	element ProjectStage : String(100);
+	element EmployeeName : String(100);
+	element TotalExpenses : String(100);
+	element TravelExPenses : String(100);
+	element FoodExpenses : String(100);
+	element AccomidationExpenses : String(100);
+	element NameOfTheHotel : String(100);
+	element NumberOfDays : String(100);
+	element MiscellanousExpenses : String(100);
+	element VehicleExpenses : String(100);
+	element VehicleTravelDate :String(100);
+	element VehicleType : String(100);
+	element NumberOfKms : String(100);
+	element Comments :String(500);
+	element Status :String(100);
+};
+@Catalog.tableType : #COLUMN 
+entity EmployeeTravelExpenses{
+
+	key element EmployeeTravelExpensesId :Integer;
+	element TraveledFrom : String(100);
+	element TraveledTo : String(100);
+	element TravelStartDate : String(100);
+	element TravelEndDate : String(100);
+	element TraveledBy : String(100);
+	element EmployeeName : String(100);
+	element TravelBillAmount : String(100);
+	element ExpensesDataId : String(100);
+	element Status : String(100);
+	element ClientName : String(100);
+};
+@Catalog.tableType : #COLUMN 
+entity EmployeeFoodExpenses{
+
+	key element EmployeeFoodExpensesId :Integer;
+	element Date : String(100);
+	element FoodType : String(100);
+	element NameOfTheResturant : String(100);
+	element BillAmount : String(100);
+	element EmployeeName : String(100);
+	element ExpensesDataId : String(100);
+	element Status :String(100);
+};
+@Catalog.tableType : #COLUMN 
+entity FoodDataTemp{
+
+	key element FoodDataTempId :Integer;
+	element Date : String(100);
+	element FoodType : String(100);
+	element NameOfTheResturant : String(100);
+	element BillAmount : String(100);
+	element EmployeeName : String(100);
+
+};
+@Catalog.tableType : #COLUMN 
+entity TravelDataTemp{
+
+key element TravelDataTempId :Integer;
+element TraveledFrom : String(100);
+element TraveledTo : String(100);
+element TravelStartDate : String(100);
+element TravelEndDate : String(100);
+element TraveledBy : String(100);
+element EmployeeName : String(100);
+element TravelBillAmount : String(100);
+
+};
+
+@Catalog.tableType : #COLUMN
+   entity Project{
+    key element ProjectName : String(100);
+    element Description: String(500);
+    element CustomerName: String(500);
+    element AddressType: String(500);
+    element StartDate : String(100);
+    element CloseDate : String(100);
+    element AttributeSetColumn:  Association To AttributeSet;
+    element ModelTransactions : Association to ModelTransaction;
+};
+
+@Catalog.tableType : #COLUMN
+entity Task{
+    key element TaskName : String(100);
+    element Description: String(500);
+    element Type: String(10);
+    element Parent: String(100);
+    element ProjectName :association to Project;
+    element AttributeSetColumn:  Association To AttributeSet;
+    element ModelTransactions : Association to ModelTransaction;
+};
+
+@Catalog.tableType : #COLUMN
+entity TimesheetData{
+    key element TimesheetsId : Integer;
+    element WeekNumber: Integer;
+    element StartDate: String(100);
+    element EndDate: String(100);
+    element ProjectName:association to Project;
+    element EmployeeName:association to ApplicationUser;
+    element Status: String(50);
+    element Comments:String(500);
+};
+
+@Catalog.tableType : #COLUMN
+entity TimesheetDataRecord{
+   
+    key element TimesheetRecordId : Integer;
+    element Description: String(500);
+    element ProjectName: association to Project;
+    element TaskName: String(100);
+    element BillableHours: Decimal(10,3);
+    element TimesheetId : association to TimesheetData;
+    element EmployeeName:association to ApplicationUser;
+    element NonBillableHours: Decimal(10,3);
+    element TimesheetDate: String(100);
+    element fromTime:String(100);
+    element ToTime: String(100);
+    element Status: String(100);
+    element Comments:String(500);
+    element TaskDescription: String(500);
+    
+};
+
+
+@Catalog.tableType : #COLUMN
+entity TimesheetHistory{
+
+    key element TimesheetHistory : Integer;
+    element TimesheetRecordId : Integer;
+    element ProjectName: String(100);
+    element TaskName: String(100);
+    element BillableHours: String(10);
+    element TimesheetId : Integer;
+    element EmployeeName: String(100);
+    element NonBillableHours: String(10);
+    element TimesheetDate: String(100);
+    element fromTime:String(100);
+    element ToTime: String(100);
+    element Status: String(100);
+    element Comments:String(500);
+    
+};
+
+@Catalog.tableType : #COLUMN
+   entity DMSCollaboration{
+    key element creation_time : UTCTimestamp;
+    element FolderName: LargeString;
+    element FolderId: LargeString;
+    element OwnerName: LargeString;
+    element CollaboratorName: LargeString;
+    element Permissions: LargeString;
+    element InvitationSentDate:UTCTimestamp;
+    element InvitationAccept:BooleanString;
+    
+					
+};
+
+@Catalog.tableType : #COLUMN
+   entity DocusignHistory{
+    key element DocusignHistoryId : Integer;
+    element DocusignEnvelopeId: String(50);
+    element DocuFileId:LargeString;
+    element DocumentName: String(50);
+    element SignatureRequesteddate: String(50);
+    element SignatureRequestedfrom: String(50);
+ 				
+};
+
+
+	@Catalog.tableType : #COLUMN 
+	entity BmrQC  
+	
+	{		
+            key element BmrName: String(100);
+            element WorkFlowName : String(100);
+            element AttributeSetColumn:  Association To AttributeSet;
+            element ModelTransactions : Association to ModelTransaction;
+	};
+		@Catalog.tableType : #COLUMN 
+	entity BmrItemQC  
+	{		
+            key element BmrItemName: String(100);
+            element BmrName : Association To BmrQC;
+            element OperationName :String(100);
+            element YCR1 :String(100);
+            element YCR2 :String(100);
+            element YCR3 :String(100);
+            element PDS1 :String(100);
+            element PDS2 :String(100);
+            element PDS3 :String(100);
+		 	element DeletionAllowed: BooleanString;
+            element AttributeSetColumn:  Association To AttributeSet;
+            element ModelTransactions : Association to ModelTransaction;
+	};
+	@Catalog.tableType : #COLUMN 
+	entity ProcessDataSetQC  {
+		
+            key element PdsName: String(100);
+            element PdsDescription: String(500); 
+            element PdsType: String(100);
+            element ModificationAllowed: BooleanString;
+		    element DeletionAllowed: BooleanString;
+     		element AttributeSetColumn:  Association To AttributeSet;
+            element ModelTransactions : Association to ModelTransaction;
+           
+	};
+    @Catalog.tableType : #COLUMN 
+	entity YCRQC{		
+            key element YcrName: String(100);
+            element YcrDescription: String(500); 
+            element YcrType: String(100);
+            element ModificationAllowed: BooleanString;
+		    element DeletionAllowed: BooleanString;
+     		element AttributeSetColumn:  Association To AttributeSet;
+            element ModelTransactions : Association to ModelTransaction;           
+	};
+	@Catalog.tableType : #COLUMN 
+	entity OperationQC  {
+		
+            key element OperationName: String(100);
+            element OperationDescription: String(500);
+            element ModificationAllowed: BooleanString;
+		    element DeletionAllowed: BooleanString; 
+            element AttributeSetColumn:  Association To AttributeSet;
+            element ModelTransactions : Association to ModelTransaction;
+	};
+    @Catalog.tableType : #COLUMN
+    entity ProcessSamplingQualityData
+  {
+ 	 key element SampleSequenceId: Integer;
+ 	 element creation_time: UTCTimestamp;
+	 element BatchNumber: String(100);
+	 element ARNo	: String(100);
+	 element Mfgdate:  UTCTimestamp;
+	 element Sampleddate:  UTCTimestamp;
+	 element Expirydate:  UTCTimestamp;
+	 element SampleQuantity:  Decimal(10, 3);
+	 element BatchSize:  Decimal(10, 3);
+	 element QtyReleased:Decimal(10, 3);
+	 element ReceiptDate:UTCTimestamp;
+	 element CompletionDate:UTCTimestamp;
+	 element Status :String(100);
+	 element ProcessStep : String(100);
+    };
+  
+   @Catalog.tableType : #COLUMN
+    entity ProcessSamplingQualityPDSDataMapping
+  {
+ 	 key element creation_time: UTCTimestamp;
+	 element BatchNumber: String(100);
+	 element PDSType	: String(100);
+	 element PDSSet     : String(100);
+	 element PDSHeaders:  LargeString;
+	 element PDSkeyValue:  LargeString;
+	 element PDSkeyStatus:  LargeString;
+	 element SampleId    : Integer;
+	 element ProcessStep : String(100);
+    };
+    
+     @Catalog.tableType : #COLUMN
+    entity ProcessSamplingQualityYCRDataMapping
+  	{
+ 	 key element creation_time: UTCTimestamp;
+	 element BatchNumber: String(100);
+	 element YCRType	: String(100);
+	 element YCRSet     : String(100);
+	 element YCRkeyValue:  LargeString;
+	 element YCRkeyStatus:  LargeString;
+	 element SampleId    : Integer;
+	 element ProcessStep : String(100);
+    };
+	
+	@Catalog.tableType : #COLUMN 
+	entity ProcessDataSetQCAttribute  {		
+			key element PdsName: String(100);	
+            key  element AttributeName: LargeString;
+            element AttributeType: String(100);             
+            element IsHeaderText : BooleanString;
+            element Length: Integer;
+            element Precision: Integer;
+            element LowerLimit :Decimal(10, 3);
+            element UpperLimit :Decimal(10, 3);
+            element DefaultValue:String(100);
+            key element PDSSet :String(100);
+            element ProcessStep:String(100);
+        
+	};
+	@Catalog.tableType : #COLUMN 
+	entity YCRQCAttribute  {		
+			key element YcrName: String(100);	
+            key  element AttributeName: LargeString;
+            element AttributeType: String(100);             
+            element IsCalculatedValue : BooleanString;
+            element Formula: LargeString;
+            element Length: Integer;
+            element Precision: Integer;
+            element LowerLimit :Decimal(10, 3);
+            element UpperLimit :Decimal(10, 3);
+            element DefaultValue:String(100);
+            key element YCRSet :String(100);
+            element ProcessStep:String(100);        
+	};
+	
+	    @Catalog.tableType : #COLUMN
+  entity DMSAccesstoken
+  {
+  
+   key element creation_time: UTCTimestamp;
+	 element last_modified_time: UTCTimestamp;
+	 element access_token: String(5000);
+	 element refresh_token: String(5000);
+	 element Status :String(100);
+    };
+    
+        @Catalog.tableType : #COLUMN
+  entity HumidityData
+  {
+  
+   key element IndexValue: Integer  default 0;
+	 element Date: String(100);
+	 element NextDate: String(100);
+	 element Temperature: String(100);
+	 element chartdata:Decimal(10, 3);
+	 element Time: String(100);
+	 element Chartdate: String(100);
+	 element Charttime: String(100);
+	 element battery:Integer;
+	 element signal: Integer;
+	 element sensorname: String(100);
+	 element sensorid: Integer;
+
+
+    };
+     @Catalog.tableType : #COLUMN
+  entity PulseCounterData1
+  {
+  
+   key element IndexValue: Integer  default 0;
+	 element Date: String(100);
+	 element NextDate: String(100);
+	 element Temperature: Integer;
+	 element Time: String(100);
+	 element Chartdate: String(100);
+	 element Charttime: String(100);
+	 element battery:Integer;
+	 element signal: Integer;
+	 element sensorname: String(100);
+	 element sensorid: Integer;
+     element UtcDate: UTCTimestamp;
+	 element NextUtcDate: UTCTimestamp;
+
+    };
+    
+    
+    @Catalog.tableType : #COLUMN
+  entity ElectricityData
+  {
+  
+   key element IndexValue: Integer  default 0;
+	 element Date: String(100);
+	 element NextDate: String(100);
+	 element Temperature: String(100);
+	 element chartdata:String(100);
+	 element Time: String(100);
+	 element Chartdate: String(100);
+	 element Charttime: String(100);
+	 element battery:Integer;
+	 element signal: Integer;
+	 element sensorname: String(100);
+	 element sensorid: Integer;
+	 element SumTemp: Decimal(10, 4);
+	 element UtcDate: UTCTimestamp;
+	 element NextUtcDate: UTCTimestamp;
+
+
+    };
+    @Catalog.tableType : #COLUMN
+  entity PulseCounterData
+  {
+  
+   key element IndexValue: Integer  default 0;
+	 element Date: String(100);
+	 element NextDate: String(100);
+	 element Temperature: Integer;
+	 element Time: String(100);
+	 element Chartdate: String(100);
+	 element Charttime: String(100);
+	 element battery:Integer;
+	 element signal: Integer;
+	 element sensorname: String(100);
+	 element sensorid: Integer;
+     element UtcDate: UTCTimestamp;
+	 element NextUtcDate: UTCTimestamp;
+
+    };
+    @Catalog.tableType : #COLUMN 
+  entity PulseCounterDataHistory 
+  {
+  
+   key element IndexValue: Integer  default 0;
+	 element Date: String(100);
+	 element NextDate: String(100);
+	 element Temperature: Integer;
+	 element Time: String(100);
+	 element Chartdate: String(100);
+	 element Charttime: String(100);
+	 element battery:Integer;
+	 element signal: Integer;
+	 element sensorname: String(100);
+	 element sensorid: Integer;
+     element UtcDate: UTCTimestamp;
+	 element NextUtcDate: UTCTimestamp;
+	 element Comments: String(100);
+	 
+
+    };
+    @Catalog.tableType : #COLUMN 	
+entity SolutionHistory{	
+	Key element SolutionHistoryID:	Integer;
+	element TicketId :Integer;
+	element SolutionId	:Integer;
+	element Status	:String(100);
+	element Updatedby	:String(100);
+	element UpdatedTimeDate	:UTCTimestamp;
+	};
+	
+	
+	
+	@Catalog.tableType : #COLUMN
+   entity DataCollectionSetLog{
+    key element DataCollectionId : Integer;
+    element Equipmentname: String(50);
+    element PerformSpecks: String(10);
+    element AVGWt: Decimal(10,3);
+    element NoOfCavitiesPlannned : Integer;
+    element NoOfCavitiesActual : Integer;
+	element CycteTimeinSec : Decimal(10,3);
+	element PSC : Decimal(10,3);
+	element PP  : Decimal(10,3);
+	element ASC : Decimal(10,3);
+	element AP  : Decimal(10,3);
+	element PhysicalWeightsA : Decimal(10,3);
+	element PhysicalWeightsB : Decimal(10,3);
+	element PhysicalWeightsR : Decimal(10,3);
+	element PhysicalWeightsL : Decimal(10,3);
+	element NR : String(50);
+	element Shift : String (50);
+	element Unit : String (50);
+	element CollectedOn : LocalDate;
+	//element CollectedOnNew : Date;
+					
+};
+ @Catalog.tableType : #COLUMN 	
+entity DeletedPlanOrders{	
+	Key element DeletedPlanOrdersID:	Integer;
+	element PlanOrderNumber: String(100);
+	element Product:String(100);
+	element SemiFinishedPart:String(100);
+	element Quantity :Decimal(10, 3);
+	element CreatedDate :LocalDate;
+	element DeletedDate :LocalDate;
+	element SessionUser: String(100);
+	
+	};
+	
+entity KepwarePLCData
+ {
+    //key element TrackTime: UTCTimestamp;
+    key element TagID: Integer;
+    element TagName  :LargeString;
+    element Description   : LargeString;
+    element Source: LargeString;
+    element LowerLimit   : Decimal(10, 3);
+    element UpperLimit   : Decimal(10, 3);
+    element Rulekey: Association to Rule;
+    element Persit: BooleanString;
+    element TagType: String(32);
+    element PublishedTime: UTCTimestamp;
+    element Status : String(32);
+    element LastModifiedTime: UTCTimestamp;
+  };
+	@Catalog.tableType : #COLUMN 
+entity KepwarePLCFieldData
+ {
+    key element TagID: Integer;
+    element TagName  :LargeString;
+    element Description   : LargeString;
+    element Source: LargeString;
+    element LowerLimit   : Decimal(10, 3);
+    element UpperLimit   : Decimal(10, 3);
+    element Rulekey: Association to Rule;
+    element Persit: BooleanString;
+    element TagType: String(32);
+    element creation_time: UTCTimestamp;
+  };
+  entity KepwarePLCTagSubscription
+ {
+    Key element TagSequenceId :Integer;
+    element AttributeTagName   : LargeString;
+    element UserName  :LargeString;
+    element creation_time: UTCTimestamp;
+    element Last_Modified_time :UTCTimestamp;
+  };
+  
+    @Catalog.tableType : #COLUMN 
+entity KepwarePLCTagValue
+ {
+    key element creation_time: UTCTimestamp;
+    element TagName   : LargeString;
+    element TagValue  : String(32);  
+    element last_Modified_time :UTCTimestamp;
+  };
+  @Catalog.tableType : #COLUMN
+  entity Humidity1
+  {
+  
+   key element IndexValue: Integer  default 0;
+	 element Date: UTCTimestamp;
+	 element Humidity: String(100);
+	 element Temperature: String(100);
+
+    };
+    @Catalog.tableType : #COLUMN 
+	entity FurnesTempValue
+	{
+	   Key element SerialNumber: Integer;
+	   element Value1: Integer;
+	   
+	};
+	@Catalog.tableType : #COLUMN
+  	entity Pepsi
+   	{
+     key element IndexValue: Integer  default 0;
+     element Status: String(100);
+	 element Date: UTCTimestamp;
+	 element SNO:Integer;
+	
+   	};
+};
+

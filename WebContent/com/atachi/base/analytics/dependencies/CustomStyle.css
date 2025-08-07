@@ -1,0 +1,57 @@
+
+.tallButton {
+	height: 45px;
+	width: 45px;
+	padding-left: 0px;
+    padding-right: 0px;
+}
+
+.tallButton1 {
+	height: 30px;
+	width: 30px;
+}
+
+.buttonAlign{
+    display:flex;		
+    align-items:flex-start;
+}
+
+.SP_EDHR_UnitHistoryTable {
+	color: green;
+}
+
+.myBlueText {
+      color: blue;
+      height: 30px;
+	 width: 30px;
+ }
+
+.bmrDataOk .sapUiPanelHdr {
+/* border: 2px solid #04B404; */
+/* background-color: #80FF00; */
+background-image:-moz-linear-gradient(center top , #81F781 0px, #088A08 4px, #81F781);
+}
+
+.bmrDataNotOk .sapUiPanelHdr {
+
+/* background-color: #F79F81; */
+background-image:-moz-linear-gradient(center top , #F79F81 0px, #B40404 4px, #F79F81);
+}
+
+.bmrData .sapUiPanelHdr {
+/* background-color: #F79F81; */
+background-image:-moz-linear-gradient(center top , #008080 0px, #2E8B57 4px, #008080);
+}
+
+.devData .sapUiPanelHdr {
+/* background-color: #7F462C; */
+background-image:-moz-linear-gradient(center top , #800517 0px, #E77471 4px, #800517);
+}
+
+
+.dcsData .sapUiPanelHdr {
+/* background-color: #7F462C; */
+background-image:-moz-linear-gradient(center top , #C12869 0px, #FCDFFF 4px, #C12869);
+}
+
+

@@ -1,0 +1,224 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+<title>Report Problem</title>
+<link rel="shortcut icon" href="images/logo.png" />
+<meta content="text/html;charset=utf-8" http-equiv="Content-Type">
+<meta content="utf-8" http-equiv="encoding">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<script src="/sap/ui5/1/resources/sap-ui-core.js" id="sap-ui-bootstrap"
+	data-sap-ui-libs="sap.ui.commons,sap.ui.table,sap.viz,sap.ui.ux3"
+	data-sap-ui-theme="sap_platinum"
+	data-sap-ui-modules="sap.ui.commons.MessageBox">
+	
+</script>
+
+<script src="com/atachi/base/designer/properties/validation_messages.js"></script>
+<script src="com/atachi/base/designer/properties/constants.js"></script>
+
+<script src="com/atachi/base/designer/properties/validation_messages.js"></script>
+<script src="com/atachi/base/designer/properties/constants.js"></script>
+<script src="com/atachi/base/shopfloor/datetimepicker.js"></script>
+<link rel="stylesheet" href="css/CustomStyle.css">
+
+<script>
+
+
+	try {
+		sap.ui.getCore().loadLibrary("sap.ui.commons");
+	} catch (e) {
+		alert("This test page requires the library 'sap.ui.commons' which is not available.");
+		throw (e);
+	}
+
+	sap.ui.core.BusyIndicator.attachOpen(function(oEvent) {
+				if (sap.ui.getCore().getConfiguration().getTheme() == "sap_goldreflection") {
+					$Busy = oEvent.getParameter("$Busy");
+					iBusyPageWidth = jQuery(document.body).width();
+					$Busy.css("top", "0").css("width", iBusyPageWidth + "px");
+					bBusyAnimate = true;
+					iBusyLeft = $Busy[0].offsetLeft;
+					window.setTimeout(animationStep, iBusyTimeStep);
+				}
+	});
+	sap.ui.core.BusyIndicator.attachClose(function(oEvent) {
+		bBusyAnimate = false;
+	});
+
+	var bBusyAnimate = false;
+	var iBusyLeft = 0;
+	var iBusyDelta = 60;
+	var iBusyTimeStep = 50;
+	var iBusyWidth = 500;
+	var iBusyPageWidth;
+	var $Busy;
+	
+	//***********************************
+	var schemaPackName = '';
+	var cdsName ='';
+	var packName=window.location.pathname.split("/");
+	console.log('packName-->'+packName[1]);
+	schemaPackName = packName[1];
+	cdsName = 'CDS'+schemaPackName+'.';
+  //***********************************
+
+	function animationStep() {
+		if (bBusyAnimate) {
+			iBusyLeft += iBusyDelta;
+			if (iBusyLeft > iBusyPageWidth) {
+				iBusyLeft = -iBusyWidth;
+			}
+			$Busy.css("background-position", iBusyLeft + "px 0px");
+			window.setTimeout(animationStep, iBusyTimeStep);
+		}
+	}
+	
+	/* Application Header */
+	var oApplicationHeader = new sap.ui.commons.ApplicationHeader("appHeaderAll");
+	//oApplicationHeader.setLogoText("logo");
+	oApplicationHeader.setDisplayLogoff(false);
+    oApplicationHeader.setLogoSrc("images/atachi_12.png");  
+    
+	//oApplicationHeader.setLogoSrc("images/NGIMES_2.png");
+	oApplicationHeader.placeAt("uiApplicationHeader");
+
+	/* Loading Java script views  */
+	sap.ui.localResources("problem");
+
+	/* Global session variable for user id  */
+	var sessionUserId = '';
+	var sessionId = '';
+	var sessionPassword = '';
+	var capaService = '';
+	var capaModel = null;
+	var capaService = '';
+	var capaModel = null;
+	var partNameGlobal = '';
+	//var objectKeyGlobal='';
+	var loginView = sap.ui.view({
+		id : "idlogin1",
+		viewName : "Problem.login",
+		type : sap.ui.core.mvc.ViewType.JS
+	});
+
+	/* Creating Panel and adding login page to the Panel */
+	var container = new sap.ui.commons.Panel("idContainer");
+
+	container.addContent(loginView);
+	container.setCollapsed(true);
+	container.setBorderDesign(sap.ui.commons.enums.BorderDesign.None);
+
+	// The following code added to check the session active or not -- begin
+	$(document).ajaxError(function(event, jqxhr, ajaxOptions, errorThrown) {
+
+		var contentType = jqxhr.getResponseHeader("Content-Type");
+		 if (jqxhr.statusText == 'error') {
+			alert('Your Current Session Has Expired. Please Login Again.');
+			console.log("Session got expired: ", errorThrown);
+			document.location.reload(true);
+		} 
+	});
+	// The following code added to check the session active or not -- end
+
+	container.placeAt("content");
+	
+	function mbox(sIcon, title, errorMessage) {
+		sap.ui.commons.MessageBox.show(errorMessage, sIcon, title,
+				[ sap.ui.commons.MessageBox.Action.OK ]);
+	};
+	function errerMessage(errorBody) {
+		console.log("ErrorBody", errorBody);
+		responseJSON = JSON.parse(errorBody.response.body);
+		respose = "Request Failed: " + responseJSON.error.message.value.type
+				+ " , " + responseJSON.error.message.value.message + " , "
+				+ responseJSON.error.message.value.stack;
+		return respose;
+
+	};
+	
+
+	// this function is use to logout the application.
+	function logoutAndRefresh() {
+		
+		 var createJSONData = {};
+		console.log("sessionId-", sessionId);
+		if(sessionId!=""){
+		createJSONData.userName = sessionUserId;
+		createJSONData.SessionId = sessionId;
+		createJSONData.schemaName = schemaPackName;
+		createJSONData.cdsName = cdsName;
+			$.ajax({
+			type : "POST",
+			url : "/"+schemaPackName+"/xsds/login/LogoutService.xsjs",
+
+			contentType : "application/json",
+			data : JSON.stringify(createJSONData),
+			dataType : "json",
+
+			success : function(response) {
+				console.log("Result==>", response);
+					sap.ui.getCore().applyChanges();
+				
+			}
+		}); 
+		}
+		else{
+			console.log("AtachiNGIMES Application Refreshed !");
+		}
+		
+	};
+	
+	
+		//*** Page Reload / Refresh  ***//
+		 
+	/* 	 $(window).on('beforeunload', function(){
+			 
+			 logoutAndRefresh();
+			 
+		      return 'Are you sure you want to leave this session?';
+		});
+ */
+
+	 
+</script>
+
+<style type="text/css">
+body {
+	background: url('images/Logo1.jpg') no-repeat center center fixed;
+	-webkit-background-size: cover;
+	-moz-background-size: cover;
+	-o-background-size: cover;
+	background-size: cover;
+}
+
+.blue {
+	background-color: #66CCFF;
+}
+.brown {
+	background-color: #A52A2A;
+}
+.GreenYellow {
+	background-color: #ADFF2F;
+}
+
+</style>
+
+</head>
+<body class="sapUiBody" role="application">
+	<div id="uiApplicationHeader"></div>
+	<div id="content"></div>
+	<div id="content1"
+		style="left: 500px; top: 100px; position: absolute; height: 100px; width: 300px; text-align: center"></div>
+
+	<!--  <div class="input-group date form_datetime col-md-5" data-date="2015-09-16T05:25:07Z" data-date-format="dd MM yyyy - HH:ii p" data-link-field="dtp_input1">
+                    <input class="form-control" size="16" type="text" value="" readonly>
+					<span class="input-group-addon"><span class="glyphicon glyphicon-th"></span></span>
+                </div> -->
+</body>
+
+
+
+</html>
+
+
+

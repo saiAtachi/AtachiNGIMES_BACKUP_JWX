@@ -1,0 +1,5 @@
+service {
+	"AtachiNGIMES::CA_EQUIPMENTDEFECTS" as "EQUIPMENTDEFECTS"
+	keys generate local "ID";
+					
+}

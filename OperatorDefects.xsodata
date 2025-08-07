@@ -1,0 +1,6 @@
+service {
+	"AtachiNGIMES::CA_OPERATORDEFECTS" as "OPERATORDEFECTS"
+	keys generate local "ID";
+	
+					
+}

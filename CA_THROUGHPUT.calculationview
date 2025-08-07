@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Calculation:scenario xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" schemaVersion="2.3" id="CA_THROUGHPUT" applyPrivilegeType="ANALYTIC_PRIVILEGE" checkAnalyticPrivileges="true" defaultClient="$$client$$" defaultLanguage="$$language$$" visibility="internal" calculationScenarioType="SCRIPT_BASED" dataCategory="DEFAULT" enforceSqlExecution="false" executionSemantic="UNDEFINED" scriptParametersCaseSensitive="true">
+  <origin/>
+  <descriptions defaultDescription="CA_THROUGHPUT"/>
+  <metadata changedAt="2015-04-08 21:58:44.97"/>
+  <localVariables/>
+  <variableMappings/>
+  <dataSources/>
+  <calculationViews>
+    <calculationView xsi:type="Calculation:SqlScriptView" id="Script_View">
+      <viewAttributes>
+        <viewAttribute datatype="INTEGER" id="UnitCount"/>
+        <viewAttribute datatype="INTEGER" id="ProcessingTime"/>
+        <viewAttribute datatype="VARCHAR" id="ProductionLine" length="40"/>
+        <viewAttribute datatype="DECIMAL" id="AVGProcessingTime"/>
+      </viewAttributes>
+      <calculatedViewAttributes/>
+      <definition> 
+ /********* Begin Procedure Script ************/ 
+ BEGIN 
+	 var_throughput = CE_JOIN_VIEW(&quot;_SYS_BIC&quot;.&quot;AtachiNGIMES/AT_THROUGHPUT&quot;,[&quot;NextOperationName&quot;,&quot;ProductionLine&quot;,&quot;UnitStatusKey&quot;,&quot;ProcessTime&quot;]);
+ 	 var_proj = CE_PROJECTION(:var_throughput,[&quot;NextOperationName&quot;,&quot;ProductionLine&quot;,&quot;UnitStatusKey&quot;,&quot;ProcessTime&quot;],'&quot;NextOperationName&quot;=''End''');
+	 var_out_TMP = CE_AGGREGATION(:var_proj, [COUNT(&quot;UnitStatusKey&quot;) AS &quot;UnitCount&quot;,SUM(&quot;ProcessTime&quot;) AS &quot;ProcessingTime&quot;],[&quot;ProductionLine&quot;]);
+	 VAR_OUT = CE_PROJECTION(:var_out_TMP, [&quot;UnitCount&quot;, &quot;ProcessingTime&quot;, &quot;ProductionLine&quot;, CE_CALC('&quot;ProcessingTime&quot; / &quot;UnitCount&quot;' , INTEGER) AS &quot;AVGProcessingTime&quot; ]);
+END /********* End Procedure Script ************/</definition>
+    </calculationView>
+  </calculationViews>
+  <logicalModel id="Script_View">
+    <attributes>
+      <attribute id="UnitCount" order="1">
+        <descriptions defaultDescription="UnitCount"/>
+        <keyMapping columnObjectName="Script_View" columnName="UnitCount"/>
+      </attribute>
+      <attribute id="ProcessingTime" order="2">
+        <descriptions defaultDescription="ProcessingTime"/>
+        <keyMapping columnObjectName="Script_View" columnName="ProcessingTime"/>
+      </attribute>
+      <attribute id="ProductionLine" order="3">
+        <descriptions defaultDescription="ProductionLine"/>
+        <keyMapping columnObjectName="Script_View" columnName="ProductionLine"/>
+      </attribute>
+      <attribute id="AVGProcessingTime" order="4">
+        <descriptions defaultDescription="AVGProcessingTime"/>
+        <keyMapping columnObjectName="Script_View" columnName="AVGProcessingTime"/>
+      </attribute>
+    </attributes>
+    <calculatedAttributes/>
+    <privateDataFoundation>
+      <tableProxies/>
+      <joins/>
+      <layout>
+        <shapes/>
+      </layout>
+    </privateDataFoundation>
+    <baseMeasures/>
+    <calculatedMeasures/>
+    <restrictedMeasures/>
+    <localDimensions/>
+  </logicalModel>
+  <layout>
+    <shapes>
+      <shape modelObjectName="Output" modelObjectNameSpace="MeasureGroup">
+        <upperLeftCorner x="40" y="85"/>
+      </shape>
+    </shapes>
+  </layout>
+</Calculation:scenario>

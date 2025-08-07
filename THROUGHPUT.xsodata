@@ -1,0 +1,5 @@
+service {
+	"AtachiNGIMES::CA_THROUGHPUT" as "THROUGHPUT"
+	keys generate local "ID";
+					
+}

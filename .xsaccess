@@ -1,0 +1,11 @@
+{
+    "exposed" : true,
+   "exposed":true,
+   "authentication":{"method":"Basic"},
+    "prevent_xsrf": false,
+    "stateful":false,
+    "cache_control" : "no-cache, no-store",
+    "default_file": "index.html",
+    "cors":{ "enabled":true,"allowMethods": ["GET"], "allowOrigin": ["*"] }
+  
+}

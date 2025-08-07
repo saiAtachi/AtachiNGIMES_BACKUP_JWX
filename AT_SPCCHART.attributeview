@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Dimension:dimension xmlns:Dimension="http://www.sap.com/ndb/BiModelDimension.ecore" schemaVersion="1.2" id="AT_SPCCHART" applyPrivilegeType="ANALYTIC_PRIVILEGE" checkAnalyticPrivileges="true" defaultClient="$$client$$" defaultLanguage="$$language$$" visibility="internal" dimensionType="Standard">
+  <origin/>
+  <descriptions defaultDescription="AT_SPCCHART"/>
+  <metadata changedAt="2015-04-08 20:16:43.728"/>
+  <attributes>
+    <attribute id="DcsName" key="true" order="1" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="DcsName"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.DataCollectionSet" columnName="DcsName"/>
+    </attribute>
+    <attribute id="AttributeName" order="2" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="AttributeName"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.DataCollectionSetAttribute" columnName="AttributeName"/>
+    </attribute>
+    <attribute id="AttributeType" order="3" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="AttributeType"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.DataCollectionSetAttribute" columnName="AttributeType"/>
+    </attribute>
+    <attribute id="LowerLimit" order="4" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="LowerLimit"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.DataCollectionSetAttribute" columnName="LowerLimit"/>
+    </attribute>
+    <attribute id="UpperLimit" order="5" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="UpperLimit"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.DataCollectionSetAttribute" columnName="UpperLimit"/>
+    </attribute>
+    <attribute id="DcsDescription" order="6" attributeHierarchyActive="false" displayAttribute="false">
+      <descriptions defaultDescription="DcsDescription"/>
+      <keyMapping schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.DataCollectionSet" columnName="DcsDescription"/>
+    </attribute>
+  </attributes>
+  <calculatedAttributes/>
+  <privateDataFoundation>
+    <tableProxies>
+      <tableProxy>
+        <table schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.DataCollectionSet"/>
+      </tableProxy>
+      <tableProxy>
+        <table schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.DataCollectionSetAttribute"/>
+      </tableProxy>
+    </tableProxies>
+    <joins>
+      <join>
+        <leftTable schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.DataCollectionSet"/>
+        <rightTable schemaName="AtachiNGIMES" columnObjectName="AtachiNGIMES::CDSAtachiNGIMES.DataCollectionSetAttribute"/>
+        <leftColumns>
+          <columnName>DcsName</columnName>
+        </leftColumns>
+        <rightColumns>
+          <columnName>DcsName</columnName>
+        </rightColumns>
+        <properties joinOperator="Equal" joinType="referential"/>
+      </join>
+    </joins>
+    <layout>
+      <shapes>
+        <shape modelObjectName="AtachiNGIMES::CDSAtachiNGIMES.DataCollectionSet" modelObjectNameSpace="AtachiNGIMES" modelObjectType="catalog">
+          <upperLeftCorner x="70" y="30"/>
+        </shape>
+        <shape modelObjectName="AtachiNGIMES::CDSAtachiNGIMES.DataCollectionSetAttribute" modelObjectNameSpace="AtachiNGIMES" modelObjectType="catalog">
+          <upperLeftCorner x="454" y="30"/>
+        </shape>
+        <shape modelObjectName="DataFoundation" modelObjectNameSpace="DataFoundation" modelObjectType="repository">
+          <upperLeftCorner x="40" y="85"/>
+          <rectangleSize/>
+        </shape>
+      </shapes>
+    </layout>
+  </privateDataFoundation>
+  <hierarchies/>
+</Dimension:dimension>

@@ -1,0 +1,269 @@
+sap.ui.jsview("com.atachi.base.designer.checkList.checkList_explore", {
+    getControllerName: function() {
+        return "com.atachi.base.designer.checkList.checkList_explore";
+    },
+    createContent: function(oController) {
+        var trxModel = new sap.ui.model.json.JSONModel();
+        var checkListModel = new sap.ui.model.json.JSONModel();
+        var checkListDataTable = new sap.ui.table.DataTable({
+            visibleRowCount: 5,
+            selectionMode: sap.ui.table.SelectionMode.Single
+        });
+        checkListDataTable.setWidth("680px");
+        var checkListMapCols = null;
+        var modelTrxCols = null;
+        var oSearch = null;
+        var searchLabel = new sap.ui.commons.Label({
+            text: "Search By CheckList Name:",
+        });
+       
+        oSearch = new sap.ui.commons.SearchField({
+            enableListSuggest: false,
+            enableClear: true,
+            startSuggestion: 0,
+            search: function(oEvent) {
+                var filterValue = oEvent.getParameter("query");
+                if (filterValue != "") {
+                    loadAppUserDataFilter(filterValue + "%");
+                } else {
+                    loadAppUserData();
+                }
+            },
+            suggest: function(oEvent) {
+                var filterValue = oEvent.getParameter("value");
+                if (filterValue != "") {
+                    loadAppUserDataFilter(filterValue + "%");
+                } else {
+                    loadAppUserData();
+                }
+            }
+        });
+      
+        var oAttributeMapData = {};
+        oAttributeMapData.EntityName = "AttributeMap";
+        oAttributeMapData.Condition = [{
+            ColumnName: "ObjectType",
+            Value: "ModelTransaction"
+        }];
+        oAttributeMapData.schemaName = schemaPackName;
+        oAttributeMapData.cdsName    = cdsName;
+        $.ajax({
+            type        : "POST",
+            url         : "/" + schemaPackName + "/xsds/designer/SelectByQueryService.xsjs",
+            contentType : "application/json",
+            data        : JSON.stringify(oAttributeMapData),
+            dataType	: "json",
+            success		: function(data) {
+                modelTrxCols = data;
+                for (var index = 0; modelTrxCols.length > index; index++) {
+                    if (modelTrxCols[index].UserAttribute == null || modelTrxCols[index].UserAttribute == "") {
+                        modelTrxCols[index].UserAttribute = modelTrxCols[index].ApplicationAttribute;
+                    }
+                }
+                trxData = {};
+                trxModel.setData({
+                    trxRows: trxData,
+                    trxCols: modelTrxCols
+                });
+                trxTable.setModel(trxModel);
+                trxTable.bindAggregation("columns", "/trxCols", function(sId, oContext) {
+                    var textTF = new sap.ui.commons.TextField();
+                    textTF.setEditable(stringToBoolean(oContext.getProperty("ColumnEditType")));
+                    return new sap.ui.table.Column(sId, {
+                        label: "{UserAttribute}",
+                        template: textTF.bindValue(oContext.getProperty("ApplicationAttribute")),
+                    });
+                });
+                trxTable.bindRows("/trxRows");
+            },
+            error: function(response) {
+                console.log("Request Failed==>", response);
+                if (response.responseText.indexOf('<html>') == -1) ServerResponse.setText(JSON.stringify(response.responseText));
+                else ServerResponse.setText("Invalid Service Name");
+            },
+        });
+       
+        checkListDataTable.attachRowSelect(function(event) {
+            var selectedRow = event.getParameter("rowContext");
+            console.log('selectedRow-' + selectedRow);
+            var checkListKeyParam = checkListModel.getProperty("CheckListName", selectedRow);
+            console.log('checkListKeyParam-' + checkListKeyParam);
+            var viewModelTransactionData = {};
+            viewModelTransactionData.EntityName = "ModelTransaction";
+            viewModelTransactionData.Condition = [{
+                ColumnName: "EntityKey",
+                Value: checkListKeyParam
+            }, ];
+            viewModelTransactionData.OrderBy = [{
+                ColumnName: "TransactionTime",
+                Desc: true
+            }];
+            viewModelTransactionData.TimeZone = [{
+                ColumnName: "TransactionTime"
+            }];
+            viewModelTransactionData.schemaName = schemaPackName;
+            viewModelTransactionData.cdsName = cdsName;
+            viewModelTransactionData.Zone = ACTIVE_CONFIGURATION_OBJ.TimeZone;
+            $.ajax({
+                type		: "POST",
+                url			: "/" + schemaPackName + "/xsds/designer/SelectByQueryService.xsjs",
+                contentType	: "application/json",
+                data		: JSON.stringify(viewModelTransactionData),
+                dataType	: "json",
+                success		: function(trxData) {
+                    trxModel.setData({
+                        trxRows: trxData,
+                        trxCols: modelTrxCols
+                    });
+                    console.log('trxModel-' + trxModel.getJSON());
+                    trxTable.setModel(trxModel);
+                    trxTable.bindRows("/trxRows");
+                },
+                error: function(response) {
+                    console.log("Request Failed==>", response);
+                    if (response.responseText.indexOf('<html>') == -1) ServerResponse.setText(JSON.stringify(response.responseText));
+                    else ServerResponse.setText("Invalid Service Name");
+                },
+            });
+        });
+       
+        var viewAttributeMapData = {};
+        viewAttributeMapData.EntityName = "AttributeMap";
+        viewAttributeMapData.Condition = [{
+            ColumnName: "ObjectType",
+            Value     : "CheckList"
+        }];
+        viewAttributeMapData.schemaName = schemaPackName;
+        viewAttributeMapData.cdsName   = cdsName;
+        $.ajax({
+            type		: "POST",
+            url			: "/" + schemaPackName + "/xsds/designer/SelectByQueryService.xsjs",
+            contentType	: "application/json",
+            data		: JSON.stringify(viewAttributeMapData),
+            dataType	: "json",
+            success		: function(data) {
+                checkListMapCols = data;
+                console.log(checkListMapCols.length);
+                if (checkListMapCols.length > 5) {
+                    checkListDataTable.setWidth(170 * checkListMapCols.length + "px");
+                } else {
+                    checkListDataTable.setWidth("680px");
+                }
+                for (var index = 0; checkListMapCols.length > index; index++) {
+                    if (checkListMapCols[index].UserAttribute == null || checkListMapCols[index].UserAttribute == "") {
+                        checkListMapCols[index].UserAttribute = checkListMapCols[index].ApplicationAttribute;
+                    }
+                }
+                loadAppUserData();
+            },
+            error: function(response) {
+                console.log("Request Failed==>", response);
+                if (response.responseText.indexOf('<html>') == -1) ServerResponse.setText(JSON.stringify(response.responseText));
+                else ServerResponse.setText("Invalid Service Name");
+            },
+        });
+        
+        function loadAppUserData() {
+            var viewData = {};
+            viewData.EntityName = "CheckList";
+            viewData.Condition = {};
+            viewData.Projection = {
+                CheckListName: true,
+                CheckListDataCollection: true,
+                CheckListDescription: true,
+                AttributeSetColumn: ATTR_SET_PROJECTION
+            };
+            viewData.OrderBy = [{
+                ColumnName: "CheckListName",
+                Desc: false
+            }];
+            viewData.schemaName = schemaPackName;
+            viewData.cdsName    = cdsName;
+            viewData.Limit      = 500;
+            $.ajax({
+                type		: "POST",
+                url			: "/" + schemaPackName + "/xsds/designer/SelectByQueryService.xsjs",
+                contentType	: "application/json",
+                data		: JSON.stringify(viewData),
+                dataType	: "json",
+                success		: function(data) {
+                    checkListModel.setData({
+                        checkListMapCols: checkListMapCols,
+                        rows: data
+                    });
+                    console.log("Bom===>", checkListMapCols, data);
+                    checkListDataTable.setModel(checkListModel);
+                    checkListDataTable.bindAggregation("columns", "/checkListMapCols", function(sId, oContext) {
+                        var textTF = new sap.ui.commons.TextField();
+                        var sColumnId = oContext.getProperty("ApplicationAttribute");
+                        return new sap.ui.table.Column(sId, {
+                            label: "{UserAttribute}",
+                            template: textTF.bindValue(oContext.getProperty("ApplicationAttribute")),
+                            sortProperty: sColumnId,
+                            filterProperty: sColumnId
+                        });
+                    });
+                    checkListDataTable.bindRows("/rows");
+                },
+                error: function(response) {
+                    console.log("Request Failed==>", response);
+                    if (response.responseText.indexOf('<html>') == -1) ServerResponse.setText(JSON.stringify(response.responseText));
+                    else ServerResponse.setText("Invalid Service Name");
+                },
+            });
+        }
+        
+        function loadAppUserDataFilter(filterValue) {
+            var viewFilterData = {};
+            viewFilterData.EntityName = "CheckList";
+            viewFilterData.Condition = [{
+                ColumnName: "CheckListName",
+                Value: filterValue,
+                ConType: "like"
+            }];
+            viewFilterData.Projection = {
+                CheckListName          : true,
+                CheckListDataCollection: true,
+                CheckListDescription   : true,
+                AttributeSetColumn     : ATTR_SET_PROJECTION
+            };
+            viewFilterData.schemaName = schemaPackName;
+            viewFilterData.cdsName    = cdsName;
+            $.ajax({
+                type		: "POST",
+                url			: "/" + schemaPackName + "/xsds/designer/SelectByQueryService.xsjs",
+                contentType	: "application/json",
+                data		: JSON.stringify(viewFilterData),
+                dataType	: "json",
+                success		: function(data) {
+                    checkListModel.setData({
+                        checkListMapCols: checkListMapCols,
+                        rows: data
+                    });
+                    checkListDataTable.setModel(checkListModel);
+                    checkListDataTable.bindRows("/rows");
+                },
+                error: function(response) {
+                    console.log("Request Failed==>", response);
+                    if (response.responseText.indexOf('<html>') == -1) ServerResponse.setText(JSON.stringify(response.responseText));
+                    else ServerResponse.setText("Invalid Service Name");
+                },
+            });
+        }
+        var oLayout2 = new sap.ui.commons.layout.MatrixLayout({
+            layoutFixed: true,
+            width: 'auto'
+        });
+       
+        var oLayoutSearch = new sap.ui.commons.layout.MatrixLayout({
+            layoutFixed: true,
+            width: '480px',
+            columns: 2,
+            widths: ['140px', '240px']
+        });
+        oLayoutSearch.createRow(searchLabel, oSearch);
+        oLayout2.createRow(oLayoutSearch);
+        oLayout2.createRow(checkListDataTable);
+        return oLayout2;
+    }
+});

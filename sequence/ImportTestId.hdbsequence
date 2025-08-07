@@ -1,0 +1,8 @@
+schema= "AtachiNGIMES";
+start_with= 1;
+maxvalue= 999999999;
+nomaxvalue=false;
+minvalue= 1;
+nominvalue=true;
+cycles= true;
+depends_on_table= "CapaProd1::CDSAtachiNGIMES.TestBom"; 

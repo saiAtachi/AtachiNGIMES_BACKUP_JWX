@@ -1,0 +1,1686 @@
+sap.ui
+		.jsview(
+				"problem.base.shopfloor.Create_WorkOrder",
+				{
+					getControllerName : function() {
+						return "problem.base.shopfloor.Create_WorkOrder";
+					},
+					createContent : function(oController) {
+						// creating layout for unit history.
+						var layout = new sap.ui.commons.layout.MatrixLayout({
+							layoutFixed : true,
+							width : '1070px',
+							columns : 8,
+							widths : [ '160px', '160px', '160px', '160px',
+									'160px', '130px', '130px', '10px' ]
+						});
+						var sequenceId = null;
+						var bomflag = false;
+						var spflag = false;
+						var workflowflag = false;
+						var plflag = false;
+						var spObject = null;
+						var gobalOrderNumber = null;
+
+						var partLabel = new sap.ui.commons.Label({
+							text : "Select Part Number :",
+							labelFor : "partsDropbox"
+						});
+						// this variable is use to create reasonCodes select
+						// dropdownbox.
+						var partDropBox = new sap.ui.commons.DropdownBox({
+							maxPopupItems : 8
+						});
+						partDropBox.setPlaceholder("Select Part Number");
+
+						var orderNumberLabel = new sap.ui.commons.Label({
+							text : "Order Number Sequence:"
+						});
+
+						var orderNumberTF = new sap.ui.commons.TextField({
+							editable : false,
+							value : "WO-XXXXXXXX"
+						});
+
+						var spNameLabel = new sap.ui.commons.Label({
+							text : "Specification Name:"
+						});
+
+						var spNameTF = new sap.ui.commons.TextField({
+							editable : false
+						});
+
+						var workflowNameLabel = new sap.ui.commons.Label({
+							text : "Workflow Name:"
+						});
+
+						var workflowNameTF = new sap.ui.commons.TextField({
+							editable : false
+						});
+
+						var plNameLabel = new sap.ui.commons.Label({
+							text : "Production Line Name:"
+						});
+
+						var plNameTF = new sap.ui.commons.TextField({
+							editable : false
+						});
+
+						var bomNameLabel = new sap.ui.commons.Label({
+							text : "Bom Name:"
+						});
+
+						var bomNameTF = new sap.ui.commons.TextField({
+							editable : false
+						});
+
+						var quantityLable = new sap.ui.commons.Label({
+							text : "Lot Quantity :"
+						});
+
+						var quantityTF = new sap.ui.commons.TextField({
+
+							editable : true,
+							change : function() {
+								var lotQtyFlag=true;
+								lotQtyFlag = false;
+								var currentValue = this.getValue();
+								this
+										.setValueState(sap.ui.core.ValueState.Error);
+								if (currentValue.trim() == "")
+									mbox(
+											"ERROR",
+											"Lot Quantity",
+											ValidationMessages.ATA_0016_EMPTY);
+
+								else if (!currentValue
+										.match(ValidationRegex.ATA_202_NUMERIC))
+									mbox(
+											"ERROR",
+											"Lot Quantity",
+											ValidationMessages.ATA_009_NUMERIC);
+
+								else {
+									this
+											.setValueState(sap.ui.core.ValueState.Success);
+									lotQtyFlag = true;
+								}
+
+							}
+						
+
+						});
+
+						var serAllowedLable = new sap.ui.commons.Label({
+							text : "Serialize Lot :",
+							labelFor : "serAllowedCB"
+						});
+						// create check box for serAllowed.
+						var serAllowedCB = new sap.ui.commons.CheckBox({
+
+							change : function() {
+
+								if (serAllowedCB.getChecked()) {
+									serAllowedCB.setText("True");
+
+								} else {
+									serAllowedCB.setText("False");
+								}
+
+							}
+
+						});
+
+						if (ACTIVE_CONFIGURATION_OBJ.SerializationLotQuantity != undefined) {
+							quantityTF
+									.setValue(ACTIVE_CONFIGURATION_OBJ.SerializationLotQuantity);
+						}
+
+						if (ACTIVE_CONFIGURATION_OBJ.SerializationAllowed == "TRUE") {
+							serAllowedCB.setChecked(true);
+						} else {
+							serAllowedCB.setChecked(false);
+						}
+
+						// Create App User button
+						var createNewWorkOrder = new sap.ui.commons.Button({
+							text : "New WorkOrder",
+							style : sap.ui.commons.ButtonStyle.Accept,
+							press : createNewWorkOrders
+						});
+
+						// Create App User button
+						var submitWorkOrder = new sap.ui.commons.Button({
+							text : "Submit WorkOrder",
+							style : sap.ui.commons.ButtonStyle.Accept,
+							press : submitWorkOrders
+						});
+
+						var partData = null;
+
+						partDropBox
+								.attachChange(function() {
+									bomflag = false;
+									spflag = false;
+									workflowflag = false;
+									plflag = false;
+
+									var bomData = {};
+									bomData.EntityName = "ConfigurationValues";
+									bomData.Condition = [ {
+										ColumnName : "EntityName",
+										Value : partDropBox.getValue(),
+
+									}, {
+										ColumnName : "ConfigurationName",
+										Value : CONFIGURATION_NAME,
+
+									} ];
+									bomData.Projection = {
+										AttributeValues : true,
+
+									};
+									$
+											.ajax({
+												type : "POST",
+												url : "/AtachiNGIMES/xsds/designer/SelectByQueryService.xsjs",
+
+												contentType : "application/json",
+												data : JSON.stringify(bomData),
+												dataType : "json",
+
+												beforeSend : function(data) {sap.ui.core.BusyIndicator.show(0);},complete : function(data) {sap.ui.core.BusyIndicator.hide();},success : function(data) {
+
+													if (data.length > 0) {
+														var tempValue = data[0].AttributeValues;
+														console.log("tempValue"
+																+ tempValue);
+														var tempArray = tempValue
+																.split(";");
+														if (tempArray[0] != null
+																&& tempArray[0] != "") {
+
+															bomValue = tempArray[0];
+															bomNameTF
+																	.setValue(bomValue);
+															
+															refreshBomItems();
+														} else {
+															mbox(
+																	"ERROR",
+																	"Bom Not Available",
+																	"Bom was not available for the selected Part and Please configure it in Configuration Tab(PartNode).");
+														}
+													} else {
+														mbox(
+																"ERROR",
+																"Part Not Available in Configuration",
+																"Part was not configured in Configuration Tab(Part).");
+													}
+
+												}
+
+											});
+
+									for (var i = 0; i < partData.length; i++) {
+										if (partDropBox.getValue() == (partData[i].PartName
+												+ "__" + partData[i].PartRevision)) {
+											spObject = partData[i].SpecificationName;
+											if (spObject != undefined
+													&& spObject != null) {
+												if (spObject.SpecificationName != undefined
+														&& spObject.SpecificationName != null) {
+													spflag = true;
+													spNameTF
+															.setValue(spObject.SpecificationName);
+												} else {
+													mbox(
+															"ERROR",
+															"SpecificationName Not Available",
+															"SpecificationName was not available for the Specification and Please create it in Designer Tab(Specification).");
+
+												}
+												if (spObject.WorkFlowName != undefined
+														&& spObject.WorkFlowName.WorkflowName != undefined) {
+													workflowflag = true;
+													workflowNameTF
+															.setValue(spObject.WorkFlowName.WorkflowName);
+												} else {
+													mbox(
+															"ERROR",
+															"WorkFlowName Not Available",
+															"WorkFlowName was not available for the Specification and Please create it in Designer Tab(Specification).");
+
+												}
+												if (spObject.ProductionLineObject != undefined
+														&& spObject.ProductionLineObject.ProductionLineName != undefined) {
+													plflag = true;
+													plNameTF
+															.setValue(spObject.ProductionLineObject.ProductionLineName);
+													refreshWCandEquipment();
+												} else {
+													mbox(
+															"ERROR",
+															"ProductionLine Not Available",
+															"ProductionLine was not available for the Specification and Please create it in Designer Tab(Specification).");
+
+												}
+
+											} else {
+												mbox(
+														"ERROR",
+														"Specification Object Not Found ",
+														"Specification Object was not available for the selected Part and Please configure it in Designer Tab(Part).");
+											}
+
+										}
+									}
+
+								});
+						// Loading Parts
+						var oAttributeMapData_part = {};
+						oAttributeMapData_part.EntityName = "Part";
+						oAttributeMapData_part.Condition = [ {
+							ColumnName : "PartType",
+							Value : [ "PRODUCT", "SEMI-FINISHED" ],
+							ConType : "or"
+						} ];
+						oAttributeMapData_part.Projection = {
+							PartName : true,
+							PartRevision : true,
+							UOM : true,
+							SpecificationName : {
+								SpecificationName : true,
+								WorkFlowName : {
+									WorkflowName : true
+								},
+								ProductionLineObject : {
+									ProductionLineName : true
+								},
+								BomName : {
+									BomName : true,
+									BomRevision : true
+								}
+							}
+						};
+						$
+								.ajax({
+									type : "POST",
+									url : "/AtachiNGIMES/xsds/designer/SelectByQueryService.xsjs",
+									contentType : "application/json",
+									data : JSON
+											.stringify(oAttributeMapData_part),
+									dataType : "json",
+									beforeSend : function(data) {sap.ui.core.BusyIndicator.show(0);},complete : function(data) {sap.ui.core.BusyIndicator.hide();},success : function(data) {
+										if (data != "") {
+											partData = data;
+											for (var i = 0; i < data.length; i++) {
+												if (data[i].UOM != "EACH") {
+
+													partDropBox
+															.addItem(new sap.ui.core.ListItem(
+																	{
+																		text : data[i].PartName
+																				+ "__"
+																				+ data[i].PartRevision
+																	}));
+												}
+											}
+											try {
+												partDropBox.fireChange();
+											} catch (e) {
+											}
+										} else {
+
+										}
+									}
+
+								});
+
+						var bomItemCols = {
+							"cols" : [
+
+							{
+								"ColumnName" : "BomItemName",
+								"BindingAttribute" : "BomItemName",
+								"width" : "50px"
+
+							}, {
+								"ColumnName" : "PlannedQty",
+								"BindingAttribute" : "PlannedQty",
+								"width" : "50px"
+
+							}, {
+								"ColumnName" : "Level",
+								"BindingAttribute" : "PlannedQty",
+								"width" : "50px"
+
+							}, {
+								"ColumnName" : "Sequence",
+								"BindingAttribute" : "Sequence",
+								"width" : "50px"
+							} ]
+						};
+
+						var consumptionPlanTable = new sap.ui.table.DataTable({
+							title : "Bill Of Materials",
+							visibleRowCount : 7,
+							selectionMode : sap.ui.table.SelectionMode.Single,
+							editable : true
+						});
+						function refreshBomItems() {
+							var viewData = {};
+							var tempBom = bomValue.split("__");
+							if (tempBom.length == 2) {
+
+								var bomData = {};
+								bomData.EntityName = "BomItem";
+								bomData.Condition = [ {
+									ColumnName : "BomKey.BomName",
+									Value : tempBom[0],
+
+								}, {
+									ColumnName : "BomKey.BomRevision",
+									Value : parseInt(tempBom[1])
+
+								} ];
+								bomData.Projection = {
+									BomItemName : true,
+									Sequence : true,
+									Level : true,
+									PlannedQty : true,
+
+								};
+								$
+										.ajax({
+											type : "POST",
+											url : "/AtachiNGIMES/xsds/designer/SelectByQueryService.xsjs",
+											contentType : "application/json",
+											data : JSON.stringify(bomData),
+											dataType : "json",
+											beforeSend : function(data) {sap.ui.core.BusyIndicator.show(0);},complete : function(data) {sap.ui.core.BusyIndicator.hide();},success : function(Data) {
+												if (Data != null && Data.length>0) {
+													bomflag = true;
+												}else
+												{
+													bomflag = false;
+													
+												}
+													var consumptionoModel = new sap.ui.model.json.JSONModel();
+													consumptionoModel
+															.setData({
+																rows : Data,
+																bomItemCols : bomItemCols
+															});
+													consumptionPlanTable
+															.setModel(consumptionoModel);
+													consumptionPlanTable
+															.bindAggregation(
+																	"columns",
+																	"/bomItemCols/cols",
+																	function(
+																			sId,
+																			oContext) {
+																		var textTV = new sap.ui.commons.TextView();
+																		var bindString = oContext
+																				.getProperty("BindingAttribute");
+																		var bindwidth = oContext
+																				.getProperty("width");
+																		return new sap.ui.table.Column(
+																				sId,
+																				{
+																					label : "{ColumnName}",
+																					template : textTV
+																							.bindText(bindString),
+																					width : bindwidth,
+																					sortProperty : bindString,
+																					filterProperty : bindString
+																				});
+																	});
+													consumptionPlanTable
+															.bindRows("/rows");
+												
+											}
+										});
+							}
+
+						}
+
+						var workCenterEquipmentTable = new sap.ui.table.DataTable(
+								{
+									title : "Available Work Centers And Equipments",
+									visibleRowCount : 7,
+									selectionMode : sap.ui.table.SelectionMode.Single,
+									editable : true
+								});
+
+						var oControl = new sap.ui.commons.TextView()
+								.bindProperty("text", "WorkCenter");
+						workCenterEquipmentTable
+								.addColumn(new sap.ui.table.Column({
+									label : new sap.ui.commons.Label({
+										text : "WorkCenter"
+									}),
+									template : oControl,
+									sortProperty : "WorkCenter",
+									filterProperty : "WorkCenter"
+								}));
+						var oControlEquipment = new sap.ui.commons.TextView().bindProperty(
+								"text", "Equipment");
+						workCenterEquipmentTable
+								.addColumn(new sap.ui.table.Column({
+									label : new sap.ui.commons.Label({
+										text : "Equipment"
+									}),
+									template : oControlEquipment,
+									sortProperty : "Equipment",
+									filterProperty : "Equipment"
+								}));
+
+						function refreshWCandEquipment() {
+							var viewData = {};
+							viewData.EntityName = "ConfigurationValues";
+							viewData.Condition = [ {
+								ColumnName : "ConfigurationName",
+								Value : configNameGlobal,
+								ConType : "and"
+							}, {
+								ColumnName : "EntityName",
+								Value : plNameTF.getValue(),
+								ConType : "and"
+							} ];
+
+							viewData.Projection = {
+								AttributeValues : true,
+
+							};
+							$
+									.ajax({
+										type : "POST",
+										url : "/AtachiNGIMES/xsds/designer/SelectByQueryService.xsjs",
+
+										contentType : "application/json",
+										data : JSON.stringify(viewData),
+										dataType : "json",
+
+										beforeSend : function(data) {sap.ui.core.BusyIndicator.show(0);},complete : function(data) {sap.ui.core.BusyIndicator.hide();},success : function(data) {
+											if (data != null && data.length > 0) {
+
+												var equipmentArray = [];
+
+												var equipmentJSONData = {};
+												var eqArray = [];
+												var workCenters = data[0].AttributeValues;
+												var workCentersArr = workCenters
+														.split(";")
+												for (var index = 0; index < (workCentersArr.length - 1); index++) {
+													if (workCentersArr[index] != "") {
+
+														var eqData = {};
+														eqData.EntityName = "ConfigurationValues";
+														eqData.Condition = [
+																{
+																	ColumnName : "ConfigurationName",
+																	Value : configNameGlobal,
+																	ConType : "and"
+																},
+																{
+																	ColumnName : "EntityName",
+																	Value : workCentersArr[index],
+																	ConType : "and"
+																} ];
+
+														eqData.Projection = {
+															AttributeValues : true,
+															EntityName : true,
+
+														};
+														$
+																.ajax({
+																	type : "POST",
+																	url : "/AtachiNGIMES/xsds/designer/SelectByQueryService.xsjs",
+
+																	contentType : "application/json",
+																	data : JSON
+																			.stringify(eqData),
+																	dataType : "json",
+
+																	beforeSend : function(data) {sap.ui.core.BusyIndicator.show(0);},complete : function(data) {sap.ui.core.BusyIndicator.hide();},success : function(
+																			eqValue) {
+																		if (eqValue != null
+																				&& eqValue.length > 0) {
+																			var equipments = eqValue[0].AttributeValues;
+
+																			var equipmentsArr = equipments
+																					.split(";")
+
+																			for (var indexDCS = 0; indexDCS < (equipmentsArr.length - 1); indexDCS++) {
+
+																				if (equipmentsArr[indexDCS] != ""
+																						&& equipmentArray
+																								.indexOf(equipmentsArr[indexDCS]) == -1) {
+																					equipmentArray[equipmentArray.length] = equipmentsArr[indexDCS];
+
+																					var newData = {};
+																					newData.WorkCenter = eqValue[0].EntityName;
+																					newData.Equipment = equipmentsArr[indexDCS];
+																					eqArray[eqArray.length] = newData;
+																				}
+
+																			}
+																		}
+
+																		equipmentJSONData.rows = eqArray;
+
+																		if (index == (workCentersArr.length - 1)) {
+																			var eqModel = new sap.ui.model.json.JSONModel();
+																			eqModel
+																					.setData(equipmentJSONData);
+																			workCenterEquipmentTable
+																					.setModel(eqModel);
+
+																			workCenterEquipmentTable
+																					.bindRows("/rows");
+
+																		}
+																	}
+																});
+													}
+
+												}
+											}
+
+										}
+									});
+						}
+
+						 function  verifyInputField(){
+							 var lotqtyFlag=true;
+						
+							
+							/*if (!lotqtyFlag
+									|| quantityTF.getValue().trim() == '') {
+								lotQty.setValueState(sap.ui.core.ValueState.Error);
+								mbox("ERROR", "Lot Quantity",
+										ValidationMessages.ATA_0016_EMPTY);
+								return false;
+							}
+							*/
+							 var lotQuantity=quantityTF.getValue().trim();
+							if(quantityTF.getValue()==0){
+								mbox("ERROR","Lot Quantity","This field should not be zero or empty !");
+								quantityTF.setValueState(sap.ui.core.ValueState.Error);
+								return false;
+							}
+							else if (!lotQuantity.match(ValidationRegex.ATA_202_NUMERIC)){
+								mbox("ERROR","Lot Quantity",ValidationMessages.ATA_009_NUMERIC);
+								return false;
+							}
+							else if (lotQuantity.length>7){
+								mbox("ERROR","Lot Quantity","Lot Quantity length must be less or equal to 7 number !");
+								return false;
+							}
+							
+							quantityTF.setValueState(sap.ui.core.ValueState.Success);
+							return true;
+						 }
+						
+						function createNewWorkOrders() {
+
+							if (spObject != null && bomflag && spflag
+									&& workflowflag && plflag
+									&& quantityTF.getValue() != null
+									&& quantityTF.getValue() != "") {
+								if(verifyInputField()){
+									serverResponse.setText("");
+								if (serAllowedCB.getChecked()) {
+									if (parseInt(quantityTF.getValue()) <= ACTIVE_CONFIGURATION_OBJ.SerializationLotQuantity) {
+
+										createNewWorkOrder.setEnabled(false);
+										var partValue = partDropBox.getValue();
+										var partArray = partValue.split("__");
+
+										var bomValue = bomNameTF.getValue();
+										var bomArray = bomValue.split("__");
+										var workflowValue = workflowNameTF
+												.getValue();
+
+										var data = {};
+										var createJSONData = {};
+										data.PartName = partArray[0];
+										data.PartRevision = partArray[1];
+										data.BomName = bomArray[0];
+										data.BomRevision = bomArray[1];
+										data.WorkflowName = workflowValue;
+										data.LotQuantity = parseInt(quantityTF
+												.getValue());
+										data.Originator = sessionUserId;
+										data.SpecificationName = spObject.SpecificationName;
+										data.ProductionLineName = spObject.ProductionLineObject.ProductionLineName;
+										data.Status = "CREATED";
+										createJSONData.cmd = "CreateWOAH";
+										createJSONData.EntityName = "WorkOrderApprovalHistory";
+
+										createJSONData.JSONEntityData = data;
+
+										$
+												.ajax({
+													type : "POST",
+													url : "/AtachiNGIMES/xsds/shopfloor/AddOrUpdateWorkOrderService.xsjs",
+
+													contentType : "application/json",
+													data : JSON
+															.stringify(createJSONData),
+													dataType : "json",
+
+													beforeSend : function(data) {sap.ui.core.BusyIndicator.show(0);},complete : function(data) {sap.ui.core.BusyIndicator.hide();},success : function(
+															orderNumber) {
+														console.log(
+																"Result==>",
+																orderNumber);
+
+														orderNumberTF
+																.setValue(orderNumber);
+														createNewWorkOrder
+																.setEnabled(true);
+														serverResponse
+																.setText("Work Order Approval History Object Created : "+orderNumber);
+														refreshWOAH();
+													}
+
+												});
+
+									} else {
+										mbox(
+												"ERROR",
+												"Entered Lot Quantity Exceeded",
+												"The entered Lot Quantity "
+														+ quantityTF.getValue()
+														+ " exceeded configured Serialize Lot Quantity of "
+														+ ACTIVE_CONFIGURATION_OBJ.SerializationLotQuantity
+														+ ".So please modify Lot Quantity or uncheck Serialize Lot CheckBox.");
+									}
+								} else {
+
+									createNewWorkOrder.setEnabled(false);
+									var partValue = partDropBox.getValue();
+									var partArray = partValue.split("__");
+
+									var bomValue = bomNameTF.getValue();
+									var bomArray = bomValue.split("__");
+									var workflowValue = workflowNameTF
+											.getValue();
+
+									var data = {};
+									var createJSONData = {};
+									data.PartName = partArray[0];
+									data.PartRevision = partArray[1];
+									data.BomName = bomArray[0];
+									data.BomRevision = bomArray[1];
+									data.WorkflowName = workflowValue;
+									data.LotQuantity = parseInt(quantityTF
+											.getValue());
+									data.Originator = sessionUserId;
+									data.SpecificationName = spObject.SpecificationName;
+									data.ProductionLineName = spObject.ProductionLineObject.ProductionLineName;
+									data.Status = "CREATED";
+									createJSONData.cmd = "CreateWOAH";
+									createJSONData.EntityName = "WorkOrderApprovalHistory";
+
+									createJSONData.JSONEntityData = data;
+
+									$
+											.ajax({
+												type : "POST",
+												url : "/AtachiNGIMES/xsds/shopfloor/AddOrUpdateWorkOrderService.xsjs",
+
+												contentType : "application/json",
+												data : JSON
+														.stringify(createJSONData),
+												dataType : "json",
+
+												beforeSend : function(data) {sap.ui.core.BusyIndicator.show(0);},complete : function(data) {sap.ui.core.BusyIndicator.hide();},success : function(orderNumber) {
+													console.log("Result==>",
+															orderNumber);
+
+													orderNumberTF
+															.setValue(orderNumber);
+													createNewWorkOrder
+															.setEnabled(true);
+													serverResponse
+															.setText("Work Order Approval History Object Created : "+orderNumber);
+													refreshWOAH();
+												}
+
+											});
+
+								}
+								}
+							
+							} else {
+								serverResponse
+										.setText("Seleted Part or Linked Bom not valid/Lot Quantity is null");
+							}
+							
+
+						}
+
+						function submitWorkOrders() {
+							if (gobalOrderNumber != null) {
+								submitWorkOrder.setEnabled(false);
+
+								var createJSONData = {};
+								createJSONData.cmd = "SubmitWOAH";
+								createJSONData.OrderNumber = orderNumberTF
+										.getValue();
+								createJSONData.Status = "WAITING_FOR_APPROVAL";
+								$
+										.ajax({
+											type : "POST",
+											url : "/AtachiNGIMES/xsds/shopfloor/AddOrUpdateWorkOrderService.xsjs",
+
+											contentType : "application/json",
+											data : JSON
+													.stringify(createJSONData),
+											dataType : "json",
+
+											beforeSend : function(data) {sap.ui.core.BusyIndicator.show(0);},complete : function(data) {sap.ui.core.BusyIndicator.hide();},success : function(orderNumber) {
+												submitWorkOrder
+														.setEnabled(true);
+
+												refreshWOAH();
+									
+												serverResponse
+														.setText("Work Order Submitted for Approval : "+orderNumber);
+
+											}
+
+										});
+
+							} else {
+								serverResponse
+										.setText("Please Select Work Order and Continue.");
+							}
+
+						}
+
+						var woahCols = {
+							"cols" : [ {
+								"ColumnName" : "OrderNumber",
+								"BindingAttribute" : "OrderNumber",
+								"width" : "70px"
+							}, {
+								"ColumnName" : "PartName",
+								"BindingAttribute" : "PartName",
+								"width" : "70px"
+
+							}, {
+								"ColumnName" : "PartRevision",
+								"BindingAttribute" : "PartRevision",
+								"width" : "70px"
+							}, {
+								"ColumnName" : "Originator",
+								"BindingAttribute" : "Originator",
+								"width" : "60px"
+							}, {
+								"ColumnName" : "Approver",
+								"BindingAttribute" : "Approver",
+								"width" : "60px"
+							}, {
+								"ColumnName" : "CreationTime",
+								"BindingAttribute" : "CreationTime",
+								"width" : "120px"
+							}, {
+								"ColumnName" : "ModifiedTime",
+								"BindingAttribute" : "ModifiedTime",
+								"width" : "120px"
+							}, {
+								"ColumnName" : "Status",
+								"BindingAttribute" : "Status",
+								"width" : "150px"
+							} ]
+						};
+
+						var woahHistoryCols = {
+							"cols" : [ {
+								"ColumnName" : "OrderNumber",
+								"BindingAttribute" : "OrderNumber",
+								"width" : "70px"
+							}, {
+								"ColumnName" : "PartName",
+								"BindingAttribute" : "PartName",
+								"width" : "70px"
+
+							}, {
+								"ColumnName" : "PartRevision",
+								"BindingAttribute" : "PartRevision",
+								"width" : "70px"
+							}, {
+								"ColumnName" : "Originator",
+								"BindingAttribute" : "Originator",
+								"width" : "60px"
+							}, {
+								"ColumnName" : "Approver",
+								"BindingAttribute" : "Approver",
+								"width" : "60px"
+							}, {
+								"ColumnName" : "CreationTime",
+								"BindingAttribute" : "CreationTime",
+								"width" : "120px"
+							}, {
+								"ColumnName" : "ModifiedTime",
+								"BindingAttribute" : "ModifiedTime",
+								"width" : "120px"
+							}, {
+								"ColumnName" : "Status",
+								"BindingAttribute" : "Status",
+								"width" : "80px"
+							}, {
+								"ColumnName" : "CurrentOperationName",
+								"BindingAttribute" : "CurrentOperationName",
+								"width" : "70px"
+							} ]
+						};
+
+						var woahModel = new sap.ui.model.json.JSONModel();
+						var woahPlanTable = new sap.ui.table.DataTable({
+							title : "Pending Work Orders",
+							visibleRowCount : 6,
+							selectionMode : sap.ui.table.SelectionMode.Single,
+							editable : true
+						});
+
+						var woahHistoryModel = new sap.ui.model.json.JSONModel();
+						var woahHistoryTable = new sap.ui.table.DataTable({
+
+							visibleRowCount : 12,
+							selectionMode : sap.ui.table.SelectionMode.Single,
+							editable : true
+						});
+
+						// Create App User button
+						var showHistory = new sap.ui.commons.Button({
+							text : "Show History",
+							style : sap.ui.commons.ButtonStyle.Accept,
+							press : showWOHistory
+						});
+
+						var searchLabel = new sap.ui.commons.Label({
+							text : "Search Work Order:",
+
+						});
+					
+						// this function is use to search result.
+
+						var oSearch = new sap.ui.commons.SearchField({
+							enableListSuggest : false,
+							enableClear : true,
+							startSuggestion : 0,
+							search : function(oEvent) {
+
+								var filterValue = oEvent.getParameter("query");
+								if (filterValue != "") {
+
+									refreshWOHistory(filterValue + "%");
+
+								} else {
+									refreshWOHistory();
+								}
+
+							},
+
+							suggest : function(oEvent) {
+
+								var filterValue = oEvent.getParameter("value");
+								if (filterValue != "") {
+									refreshWOHistory(filterValue + "%");
+								} else {
+									refreshWOHistory();
+								}
+							}
+						});
+
+						var woHistoryDialog = new sap.ui.commons.Dialog();
+						woHistoryDialog.setKeepInWindow(true);
+						woHistoryDialog.setTitle("Work Order Approval History");
+						woHistoryDialog.setWidth("1120px");
+						woHistoryDialog.setHeight("420px");
+
+						woHistoryDialog.setAutoClose(true);
+
+						woHistoryDialog.addButton(buttonClose);
+						var oLayoutSearch = new sap.ui.commons.layout.MatrixLayout(
+								{
+
+									layoutFixed : true,
+									width : '1080px',
+									columns : 2,
+									widths : [ '180px', '900px' ]
+								});
+
+						oLayoutSearch.createRow(searchLabel, oSearch);
+						var unitStatusCellMLC = new sap.ui.commons.layout.MatrixLayoutCell();
+						unitStatusCellMLC.setColSpan(2);
+						unitStatusCellMLC.addContent(woahHistoryTable);
+					
+						var ServerResponse = new sap.ui.commons.TextView({
+
+							design : sap.ui.commons.TextViewDesign.H3
+						});
+						
+						var serverResponseMLC1 = new sap.ui.commons.layout.MatrixLayoutCell();
+						serverResponseMLC1.setColSpan(1);
+						serverResponseMLC1.addContent(ServerResponse);
+						oLayoutSearch.createRow(unitStatusCellMLC);
+						oLayoutSearch.createRow(serverResponseMLC1);
+						woHistoryDialog.addContent(oLayoutSearch);
+					
+						var buttonClose = new sap.ui.commons.Button({
+							text : "Close",
+							style : sap.ui.commons.ButtonStyle.Accept,
+							press : closeDialog
+						});
+						woHistoryDialog.setDefaultButton(buttonClose);
+						function showWOHistory() {
+							refreshWOHistory();
+							woHistoryDialog.open();
+
+						}
+
+						woahPlanTable
+								.attachRowSelect(function(event) {
+									var selectedRowIndex = event
+											.getParameter("rowContext");
+
+									var orderNumber = woahModel.getProperty(
+											"OrderNumber", selectedRowIndex);
+									sequenceId = woahModel.getProperty(
+											"SequenceId", selectedRowIndex);
+									if (orderNumber != null) {
+
+										orderNumberTF.setValue(orderNumber);
+										gobalOrderNumber = orderNumber;
+										console
+												.log("Current Order Number and its SequenceId= "
+														+ orderNumber
+														+ ","
+														+ sequenceId);
+										partDropBox.setValue(woahModel
+												.getProperty("PartName",
+														selectedRowIndex)
+												+ "__"
+												+ woahModel.getProperty(
+														"PartRevision",
+														selectedRowIndex))
+										quantityTF.setValue(woahModel
+												.getProperty("LotQuantity",
+														selectedRowIndex))
+										try {
+											partDropBox.fireChange();
+										} catch (e) {
+
+										}
+									}
+
+								});
+
+						function refreshWOAH() {
+							woahPlanTable.clearSelection();
+							woahPlanTable.unbindRows();
+							var viewData = null;
+							gobalOrderNumber = null;
+
+							if (IS_WOAPPROVER && IS_WOCREATOR) {
+								viewData = {};
+								viewData.Condition = [ {
+									ColumnName : "Status",
+									Value : [ "REQUESTED_FOR_CHANGES",
+											"CREATED", "WAITING_FOR_APPROVAL" ]
+								} ];
+								viewData.EntityName = "WorkOrderApprovalStatus";
+							} else if (IS_WOAPPROVER) {
+								viewData = {};
+								viewData.Condition = [ {
+									ColumnName : "Status",
+									Value : [ "WAITING_FOR_APPROVAL" ]
+								} ];
+								viewData.EntityName = "WorkOrderApprovalStatus";
+								woahPlanTable
+										.setTitle("Pending Work Orders for Approval");
+							} else if (IS_WOCREATOR) {
+								viewData = {};
+								viewData.Condition = [ {
+									ColumnName : "Status",
+									Value : [ "REQUESTED_FOR_CHANGES",
+											"CREATED", ]
+								} ];
+								viewData.EntityName = "WorkOrderApprovalStatus";
+								woahPlanTable
+										.setTitle("Pending Work Orders for Submission");
+							}
+							viewData.OrderBy = [{
+								ColumnName : "CreationTime",
+								Desc : true
+							}];
+							viewData.TimeZone    = [{ColumnName :"CreationTime"},{ColumnName :"ModifiedTime"}];
+							viewData.Zone        = ACTIVE_CONFIGURATION_OBJ.TimeZone;
+							if (viewData != null) {
+								$.ajax({
+											type : "POST",
+											url : "/AtachiNGIMES/xsds/designer/SelectByQueryService.xsjs",
+											contentType : "application/json",
+											data : JSON.stringify(viewData),
+											dataType : "json",
+											beforeSend : function(data) {sap.ui.core.BusyIndicator.show(0);},complete : function(data) {sap.ui.core.BusyIndicator.hide();},success : function(data) {
+												if (data != null && data != "") {
+
+													woahModel.setData({
+														rows : data,
+														woahItems : woahCols
+													});
+													woahPlanTable
+															.setModel(woahModel);
+													woahPlanTable
+															.bindAggregation(
+																	"columns",
+																	"/woahItems/cols",
+																	function(
+																			sId,
+																			oContext) {
+																		var textTV = new sap.ui.commons.TextView();
+																		var bindString = oContext
+																				.getProperty("BindingAttribute");
+																		var bindwidth = oContext
+																				.getProperty("width");
+																		return new sap.ui.table.Column(
+																				sId,
+																				{
+																					label : "{ColumnName}",
+																					template : textTV
+																							.bindText(bindString),
+																					width : bindwidth,
+																					sortProperty : bindString,
+																					filterProperty : bindString
+																				});
+																	});
+													woahPlanTable
+															.bindRows("/rows");
+												}
+											}
+										});
+							}
+
+						}
+
+						function refreshWOHistory(filterValue) {
+
+							var viewData = {};
+							viewData.EntityName = "WorkOrderApprovalHistory";
+
+							if (filterValue != undefined && filterValue != null) {
+								viewData.Condition = [ {
+									ColumnName : "OrderNumber",
+									Value : filterValue,
+									ConType : "like"
+								} ];
+							} else {
+								if (gobalOrderNumber == null) {
+
+								} else {
+									viewData.Condition = [ {
+										ColumnName : "OrderNumber",
+										Value : gobalOrderNumber
+									} ];
+								}
+
+							}
+
+							viewData.OrderBy = [ {
+								ColumnName : "CreationTime",
+								Desc : true
+							} ];
+							viewData.TimeZone    = [{ColumnName :"CreationTime"},{ColumnName :"ModifiedTime"}];
+							 viewData.Zone        = ACTIVE_CONFIGURATION_OBJ.TimeZone;
+							$
+									.ajax({
+										type : "POST",
+										url : "/AtachiNGIMES/xsds/designer/SelectByQueryService.xsjs",
+										contentType : "application/json",
+										data : JSON.stringify(viewData),
+										dataType : "json",
+										async:false,beforeSend : function(data) {sap.ui.core.BusyIndicator.show(0);},complete : function(data) {sap.ui.core.BusyIndicator.hide();},success : function(data) {
+											if (data != null && data != "") {
+												ServerResponse.setText("");
+												woahHistoryModel.setData({
+													rows : data,
+													woahItems : woahHistoryCols
+												});
+												woahHistoryTable
+														.setModel(woahHistoryModel);
+												woahHistoryTable
+														.bindAggregation(
+																"columns",
+																"/woahItems/cols",
+																function(sId,
+																		oContext) {
+																	var textTV = new sap.ui.commons.TextView();
+																	var bindString = oContext
+																			.getProperty("BindingAttribute");
+																	var bindwidth = oContext
+																			.getProperty("width");
+																	return new sap.ui.table.Column(
+																			sId,
+																			{
+																				label : "{ColumnName}",
+																				template : textTV
+																						.bindText(bindString),
+																				width : bindwidth,
+																				sortProperty : bindString,
+																				filterProperty : bindString
+																			});
+																});
+												woahHistoryTable
+														.bindRows("/rows");
+											}else{
+												ServerResponse.setText("Invalid Order Number.");
+												console.log("Invalid OrderNumber.");
+											}
+										}
+									});
+
+						}
+
+						refreshWOAH();
+
+						/** ******************Approvel Code******************* */
+						function approverWOAH() {
+							if (gobalOrderNumber != null) {
+
+								if (serAllowedCB.getChecked()) {
+									if (parseInt(quantityTF.getValue()) <= ACTIVE_CONFIGURATION_OBJ.SerializationLotQuantity) {
+
+										approveWorkOrder.setEnabled(false);
+
+										var createJSONData = {};
+										createJSONData.cmd = "ApproveWOAH";
+										createJSONData.OrderNumber = orderNumberTF
+												.getValue();
+										createJSONData.Status = "APPROVED";
+										createJSONData.Approver = sessionUserId;
+										createJSONData.Serialized = serAllowedCB
+												.getChecked();
+										createJSONData.ContextId = CONTEXT_OBJECT.ContextId;
+										$
+												.ajax({
+													type : "POST",
+													url : "/AtachiNGIMES/xsds/shopfloor/AddOrUpdateWorkOrderService.xsjs",
+
+													contentType : "application/json",
+													data : JSON
+															.stringify(createJSONData),
+													dataType : "json",
+
+													beforeSend : function(data) {sap.ui.core.BusyIndicator.show(0);},complete : function(data) {sap.ui.core.BusyIndicator.hide();},success : function(
+															orderNumber) {
+														approveWorkOrder
+																.setEnabled(true);
+
+														serverResponse
+																.setText("Work Order Approved : "
+																		+ orderNumber);
+														refreshWOAH();
+
+													}
+
+												});
+									} else {
+										mbox(
+												"ERROR",
+												"Entered Lot Quantity Exceeded",
+												"The entered Lot Quantity "
+														+ quantityTF.getValue()
+														+ " exceeded configured Serialize Lot Quantity of "
+														+ ACTIVE_CONFIGURATION_OBJ.SerializationLotQuantity
+														+ ".So please modify Lot Quantity or uncheck Serialize Lot CheckBox.");
+									}
+								} else {
+									approveWorkOrder.setEnabled(false);
+
+									var createJSONData = {};
+									createJSONData.cmd = "ApproveWOAH";
+									createJSONData.OrderNumber = orderNumberTF
+											.getValue();
+									createJSONData.Status = "APPROVED";
+									createJSONData.Approver = sessionUserId;
+									createJSONData.Serialized = serAllowedCB
+											.getChecked();
+									createJSONData.ContextId = CONTEXT_OBJECT.ContextId;
+									$
+											.ajax({
+												type : "POST",
+												url : "/AtachiNGIMES/xsds/shopfloor/AddOrUpdateWorkOrderService.xsjs",
+
+												contentType : "application/json",
+												data : JSON
+														.stringify(createJSONData),
+												dataType : "json",
+
+												beforeSend : function(data) {sap.ui.core.BusyIndicator.show(0);},complete : function(data) {sap.ui.core.BusyIndicator.hide();},success : function(orderNumber) {
+													approveWorkOrder
+															.setEnabled(true);
+
+													serverResponse
+															.setText("Work Order Approved : "
+																	+ orderNumber);
+													refreshWOAH();
+
+												}
+
+											});
+								}
+
+							} else {
+								serverResponse
+										.setText("Please Select Work Order and Continue.");
+							}
+
+						}
+
+						function requestChangesWOAH() {
+							if (gobalOrderNumber != null) {
+								requestChanges.setEnabled(false);
+
+								var createJSONData = {};
+								createJSONData.cmd = "SubmitWOAH";
+								createJSONData.OrderNumber = orderNumberTF
+										.getValue();
+								createJSONData.Status = "REQUESTED_FOR_CHANGES";
+								createJSONData.Approver = sessionUserId;
+								$
+										.ajax({
+											type : "POST",
+											url : "/AtachiNGIMES/xsds/shopfloor/AddOrUpdateWorkOrderService.xsjs",
+
+											contentType : "application/json",
+											data : JSON
+													.stringify(createJSONData),
+											dataType : "json",
+
+											beforeSend : function(data) {sap.ui.core.BusyIndicator.show(0);},complete : function(data) {sap.ui.core.BusyIndicator.hide();},success : function(orderNumber) {
+												requestChanges.setEnabled(true);
+
+												serverResponse
+														.setText("Work Order Sent for Changes : "
+																+ orderNumber);
+												refreshWOAH();
+
+											}
+
+										});
+
+							} else {
+								serverResponse
+										.setText("Please Select Work Order and Continue.");
+							}
+
+						}
+						// Create App User button
+						var approveWorkOrder = new sap.ui.commons.Button({
+							text : "Approve WorkOrder",
+							style : sap.ui.commons.ButtonStyle.Accept,
+							press : approverWOAH
+						});
+
+						// Create App User button
+						var requestChanges = new sap.ui.commons.Button({
+							text : "Request For Changes",
+							style : sap.ui.commons.ButtonStyle.Accept,
+							press : requestChangesWOAH
+						});
+
+						// Create App User button
+						var showWorkflow = new sap.ui.commons.Button({
+							text : "Show Workflow",
+							style : sap.ui.commons.ButtonStyle.Accept,
+							press : function() {
+								initializeDialogBox1();
+
+							}
+						});
+
+						// this function is use to initialize DialogBox.
+						function initializeDialogBox1() {
+							var editorDialog1 = new sap.ui.commons.Dialog();
+							editorDialog1.setKeepInWindow(true);
+							editorDialog1.setModal(false);
+							editorDialog1.setResizable(true);
+
+							editorDialog1.setTitle("Workflow [ "
+									+ workflowNameTF.getValue() + " ]");
+							editorDialog1.setWidth("98%");
+							editorDialog1.setHeight("98%");
+
+							editorDialog1.setAutoClose(false);
+							var buttonClose = new sap.ui.commons.Button({
+								text : "Close",
+								style : sap.ui.commons.ButtonStyle.Accept,
+								press : closeDialog
+							});
+							editorDialog1.addButton(buttonClose);
+
+							editorDialog1.setDefaultButton(buttonClose);
+							editorDialog1.removeAllContent();
+							var editorHTML1 = new sap.ui.core.HTML(
+									{
+										content : '<div>'
+												+ '<object width="100%" height="510px" type="text/html" data="com/atachi/base/jsPlumb/dom1.html?workflowName='
+												+ workflowNameTF.getValue()
+												+ '" name="editorHTML">'
+												+ '<p>Editor was not loaded properly, Please contact Administator.</p>'
+												+ '</object>' + '</div>'
+									});
+
+							editorDialog1.addContent(editorHTML1);
+							editorDialog1.open();
+
+						}
+						/** ********************Comments***************************** */
+
+						var commentsDialog = new sap.ui.commons.Dialog({
+							modal : true
+						});
+
+						commentsDialog.setKeepInWindow(true);
+						commentsDialog.setWidth("550px");
+						commentsDialog.setHeight("320px");
+						commentsDialog.setAutoClose(false);
+
+						var buttonClose = new sap.ui.commons.Button({
+							text : "Close",
+							style : sap.ui.commons.ButtonStyle.Accept,
+							press : function() {
+								commentsDialog.close();
+							}
+						});
+						commentsDialog.setDefaultButton(buttonClose);
+						function closeDialog(oControlEvent) {
+							oControlEvent.getSource().getParent().close();
+						}
+						// creating layout for data collection.
+						var commentsLayout = new sap.ui.commons.layout.MatrixLayout(
+								{
+									layoutFixed : true,
+									width : '490px',
+									columns : 3,
+									widths : [ '150px', '160px', '180px' ]
+								});
+						commentsDialog.addContent(commentsLayout);
+
+						var cmtText = new sap.ui.commons.TextArea({
+							tooltip : 'Comments Area',
+							width : '450px'
+						});
+
+						var cmtValueText = new sap.ui.commons.TextArea({
+							tooltip : 'Overall Comments',
+							width : '450px',
+							height : '150px'
+						});
+
+						cmtValueText.setEnabled(false);
+
+						var saveCmt = new sap.ui.commons.Button({
+							text : "Save Comments",
+							style : sap.ui.commons.ButtonStyle.Accept,
+							press : function() {
+								if (cmtText.getValue().trim() != null
+										&& cmtText.getValue().trim() != "")
+									createComments();
+								else
+									commentResponse
+											.setText(" Please Enter Comments");
+
+							}
+
+						});
+						/*
+						 * var cancelCmt = new sap.ui.commons.Button({ text :
+						 * "Close", style : sap.ui.commons.ButtonStyle.Accept,
+						 * press : closeDialog });
+						 */
+
+						var commentResponse = new sap.ui.commons.TextView({
+							tooltip : "Results"
+						});
+
+						var commentsButton = new sap.ui.commons.Button(
+								{
+									text : "Comments",
+									style : sap.ui.commons.ButtonStyle.Accept,
+									press : function() {
+										if (sequenceId != null) {
+											commentsLayout.removeAllRows();
+											commentsDialog
+													.setTitle("Enter Your Comments");
+											var addCell = new sap.ui.commons.layout.MatrixLayoutCell()
+													.setColSpan(3);
+											commentsLayout.createRow(addCell
+													.addContent(cmtValueText));
+											commentsLayout.createRow(addCell
+													.addContent(cmtText));
+											commentsLayout.createRow(addCell
+													.addContent(saveCmt));
+											commentsLayout.createRow(addCell
+													.addContent(buttonClose));
+											commentsLayout
+													.createRow(addCell
+															.addContent(commentResponse));
+											cmtValueText.setValue("");
+											commentResponse.setText("");
+											commentsDialog.open();
+											getDataCollectionComments();
+										} else
+											sap.ui.commons.MessageBox
+													.alert("Please Select WorkOrder From Pending Items Table.");
+									}
+								});
+						// this function is use to create comments
+						function createComments() {
+
+							if (sequenceId != null) {
+								var newcommentssave = cmtText.getValue().trim();
+								var contextId = CONTEXT_OBJECT.ContextId;
+
+								var commentsData = {};
+								var createJSONData = {};
+								commentsData.SequenceId = sequenceId;
+								commentsData.Comment = newcommentssave;
+								commentsData.ContextId = contextId;
+
+								createJSONData.JSONEntityData = commentsData;
+
+								$
+										.ajax({
+											type : "POST",
+											url : "/AtachiNGIMES/xsds/shopfloor/CreateWOComments.xsjs",
+											contentType : "application/json",
+											data : JSON
+													.stringify(createJSONData),
+											dataType : "json",
+											beforeSend : function(data) {sap.ui.core.BusyIndicator.show(0);},complete : function(data) {sap.ui.core.BusyIndicator.hide();},success : function(data) {
+
+												var enteredcomment = cmtValueText
+														.getValue();
+												var append = sessionUserId
+														.toString()
+														+ " ["
+														+ data
+														+ "] "
+														+ ": "
+														+ newcommentssave
+
+														+ "\n";
+												cmtValueText
+														.setValue(append
+																+ "\n"
+																+ enteredcomment);
+												commentResponse
+														.setText("Comments Sucessfully Saved");
+												cmtText.setValue("");
+
+											},
+											error : function(response) {
+												console.log(
+														"Request Failed==>",
+														response);
+												if (response.responseText
+														.indexOf('<html>') == -1)
+													commentResponse
+															.setText(JSON
+																	.stringify(response.responseText));
+												else
+													commentResponse
+															.setText("Invalid Service Name");
+											},
+										});
+							}
+
+						}
+						// this function is use to get comments.
+						function getDataCollectionComments() {
+
+							cmtValueText.setValue("");
+
+							var viewData1 = {};
+							viewData1.EntityName = "WOApprovalComments";
+							viewData1.Condition = [ {
+								ColumnName : "WOAH.SequenceId",
+								Value : sequenceId
+							} ];
+							viewData1.Projection = {
+								Comment : true,
+								CreationTime : true,
+								ContextObj : {
+									EmployeeName : true
+								}
+							};
+							viewData1.TimeZone    = [{ColumnName :"CreationTime"}];
+							viewData1.Zone        = ACTIVE_CONFIGURATION_OBJ.TimeZone;
+							$.ajax({
+										type : "POST",
+										url : "/AtachiNGIMES/xsds/designer/SelectByQueryService.xsjs",
+										contentType : "application/json",
+										data : JSON.stringify(viewData1),
+										dataType : "json",
+										beforeSend : function(data) {sap.ui.core.BusyIndicator.show(0);},complete : function(data) {sap.ui.core.BusyIndicator.hide();},success : function(finalvalue) {
+											console.log("sample",
+													finalvalue.length);
+											for (var i = 0; i < finalvalue.length; i++) {
+												console.log("finalvalue",
+														finalvalue);
+												var enteredcomment = cmtValueText
+														.getValue();
+												var datevalue = finalvalue[i].CreationTime;
+
+												var splittedValue = datevalue
+														.split("T")[0];
+												var creationDate = new Date(
+														splittedValue);
+												console.log(creationDate);
+												var append = finalvalue[i].ContextObj.EmployeeName
+														+ " ["
+														+ creationDate
+																.toDateString()
+														+ "] "
+														+ ": "
+														+ finalvalue[i].Comment
+
+														+ "\n";
+												cmtValueText
+														.setValue(append
+																+ "\n"
+																+ enteredcomment);
+											}
+										},
+										error : function(response) {
+											console.log("Request Failed==>",
+													response);
+											if (response.responseText
+													.indexOf('<html>') == -1)
+												commentResponse
+														.setText(JSON
+																.stringify(response.responseText));
+											else
+												commentResponse
+														.setText("Invalid Service Name");
+										},
+									});
+
+						}
+
+						var serverResponse = new sap.ui.commons.TextView({
+
+							design : sap.ui.commons.TextViewDesign.H3
+						});
+						var consumptionPlanMLC = new sap.ui.commons.layout.MatrixLayoutCell();
+
+						consumptionPlanMLC.setColSpan(3);
+						consumptionPlanMLC.addContent(consumptionPlanTable);
+
+						var wcEqMLC = new sap.ui.commons.layout.MatrixLayoutCell();
+
+						wcEqMLC.setColSpan(3);
+						wcEqMLC.addContent(workCenterEquipmentTable);
+
+						var conetentMLC = new sap.ui.commons.layout.MatrixLayoutCell();
+
+						conetentMLC.setColSpan(2);
+
+						var layout1 = new sap.ui.commons.layout.MatrixLayout({
+							layoutFixed : true,
+							width : '320px',
+							columns : 2,
+							widths : [ '160px', '160px' ]
+						});
+						layout1.createRow(partLabel, partDropBox);
+						layout1.createRow(orderNumberLabel, orderNumberTF);
+
+						layout1.createRow(bomNameLabel, bomNameTF);
+						layout1.createRow(spNameLabel, spNameTF);
+						layout1.createRow(plNameLabel, plNameTF);
+						layout1.createRow(workflowNameLabel, workflowNameTF);
+						layout1.createRow(workflowNameLabel, workflowNameTF);
+
+						layout1.createRow(serAllowedLable, serAllowedCB);
+						layout1.createRow(quantityLable, quantityTF);
+
+						conetentMLC.addContent(layout1);
+						layout.createRow(conetentMLC, consumptionPlanMLC,
+								wcEqMLC);
+						var woahMLC = new sap.ui.commons.layout.MatrixLayoutCell();
+						woahMLC.setColSpan(8);
+						woahMLC.addContent(woahPlanTable);
+						layout.createRow(woahMLC);
+
+						var serverResponseMLC = new sap.ui.commons.layout.MatrixLayoutCell();
+						serverResponseMLC.setColSpan(4);
+						serverResponseMLC.addContent(serverResponse);
+						layout.createRow(serverResponseMLC);
+
+						if (IS_WOAPPROVER && IS_WOCREATOR) {
+							layout.createRow(createNewWorkOrder,
+									submitWorkOrder, approveWorkOrder,
+									requestChanges, commentsButton,
+									showHistory, showWorkflow);
+						} else if (IS_WOAPPROVER) {
+							layout.createRow(approveWorkOrder, requestChanges,
+									commentsButton, showHistory, showWorkflow);
+						} else if (IS_WOCREATOR) {
+							layout.createRow(createNewWorkOrder,
+									submitWorkOrder, commentsButton,
+									showHistory, showWorkflow);
+						}
+
+						return layout;
+					}
+				});
